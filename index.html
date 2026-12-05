@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湯沢降雪アンサンブル</title>
+<style>
+/*
+VOICE: 自分用の計器。数字が主役、飾りなし。
+IDEA: 八方の降雪表と同じ「日付×3時間」の表をエリア標高ごとに縦に積む。
+PICTURE: 量で色が変わる表そのもの。
+COLOUR/TYPE: 夜の紺、雪は青→金。数字は等幅寄りの Barlow。
+LAYOUT: タブ→エリアカード（要約＋表＋モデル内訳）→設定。
+*/
+:root{--bg:#0d1420;--card:#131d2c;--line:#24324a;--ink:#e8eef7;--sub:#8fa1bb;--s1:#22344f;--s2:#3c6496;--s3:#8a7a3c;--s4:#b08a2e;--acc:#7fb4ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Barlow","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{padding:18px max(4vw,14px) 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+h1{font-size:clamp(22px,5vw,32px);margin:0;line-height:1.1}
+#stamp{color:var(--sub);font-size:13px}
+button{font:inherit;color:var(--ink);background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#reload{margin-left:0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px max(4vw,14px) 10px}
+nav button{flex:none}
+nav button[aria-pressed=true]{background:var(--acc);color:#0d1420;border-color:var(--acc);font-weight:700}
+main{padding:0 max(4vw,14px) 24px;max-width:1100px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.th{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px 6px}
+.th h2{font-size:19px;margin:0}
+.th .el{color:var(--sub);font-size:14px}
+.sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px 14px 10px}
+.sum div.past{background:#1b2638;border:1px dashed #3a4c69}
+@media(max-width:700px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div.past{grid-column:span 1}.sum div:nth-child(3){grid-column:1/-1}}
+.sum div{background:#0f1826;border-radius:10px;padding:8px 10px}
+.sum b{display:block;font-size:clamp(20px,5vw,26px);line-height:1.1;font-variant-numeric:tabular-nums}
+.sum span{color:var(--sub);font-size:12px;display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.grid td,.grid th{padding:7px 4px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-size:14px}
+.grid th{color:var(--sub);font-weight:500;font-size:12px}
+.grid td:first-child,.grid th:first-child{text-align:left;padding-left:12px;color:var(--ink)}
+.grid td.p{opacity:.38}
+.grid td.day,.grid th.day{border-left:1px solid var(--line);padding-left:10px;padding-right:12px;line-height:1.15}
+.grid td.day b{display:block;font-size:15px}
+.grid td.day small{display:block;color:var(--sub);font-size:11px}
+.grid td.day.split small{color:#ffb070;font-weight:700}
+.wind td{line-height:1.1}.wind td small{display:block;font-size:10px;color:var(--sub)}
+.w2{background:#7a6a2a;color:#111}.w2 small,.w3 small{color:#222!important}.w3{background:#b4502e;color:#fff;font-weight:700}
+.risk{font-weight:700}.risk.r1{color:#e6c35a}.risk.r2{color:#ff8a6a}
+.wh{padding:10px 14px 4px;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.wh b{color:var(--ink);font-size:15px}
+.c1{background:var(--s1)}.c2{background:var(--s2)}.c3{background:var(--s3);color:#111}.c4{background:var(--s4);color:#111;font-weight:700}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 14px;color:var(--sub);font-size:13px}
+.models td,.models th{padding:5px 10px;text-align:right;font-size:13px;border-top:1px solid var(--line);white-space:nowrap}
+.models td:first-child,.models th:first-child{text-align:left}
+.models th{color:var(--sub);font-weight:500}
+.bar{display:inline-block;height:8px;background:var(--acc);border-radius:4px;vertical-align:middle;margin-left:6px}
+.err{color:#ff9b8a}
+#settings{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0}
+#settings .body{padding:4px 14px 14px;display:grid;gap:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
+legend{color:var(--sub);font-size:13px;padding:0 4px}
+label{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;font-size:14px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:#0f1826;border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:7em;text-align:right}
+select{width:auto;text-align:left}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px}
+.note{color:var(--sub);font-size:13px;margin:0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;padding:0 max(4vw,14px);color:var(--sub);font-size:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+
+/* タイムライン表示 */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.tl .scroll{overflow-x:auto}
+.tl table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content}
+.tl td,.tl th{padding:6px 2px;overflow:hidden;text-align:center;font-size:14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl .lab{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;padding-left:10px;color:var(--sub);font-size:12px;font-weight:500;border-right:1px solid var(--line)}
+.tl .dsep{border-left:1px solid #33445f}
+.tl .dh{font-size:15px;font-weight:700;color:var(--ink);text-align:left;padding-left:8px}
+.tl .dh small{color:var(--sub);font-weight:500;margin-left:4px}
+.tl .ph{color:var(--sub);font-size:12px}
+.tl .ov td{height:62px;padding:2px 3px;vertical-align:bottom}
+.tl .ovl{cursor:pointer;line-height:1.15}
+.tl .ovl b{display:block;color:var(--ink);font-size:13px}
+.tl .ovl.sel{background:#1c2a40;box-shadow:inset 3px 0 0 var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:48px}
+.bar1{height:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar1 b{display:block;width:26px;flex:none}.bar1 b.sn{border-radius:3px 3px 0 0}.bar1 b.rn{border-radius:0}.bar1 b.sn+b.rn[style^="height:0"]{display:none}
+.bar1 em{font-style:normal;font-size:12px;font-weight:700;line-height:1;margin-bottom:2px}.bar1 .vs{color:#ff8fa3}.bar1 .vr{color:#6cb8ee}
+.bar1 .sn{background:#ff6f8a}.bar1 .rn{background:#4fa6e0}
+.tl .pp{opacity:.4}
+.tl .ic svg{width:24px;height:24px;display:block;margin:auto}
+.wc{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #56657d;font-weight:700;font-size:13px;position:relative}
+.wc.l1{border-color:#e6c35a;color:#f3d77a}.wc.l2{border-color:#ff6a4a;color:#ff8a6a}
+.wc svg{position:absolute;inset:-9px;width:52px;height:52px;pointer-events:none}
+.tl td small{display:block;font-size:10px;color:var(--sub)}
+.rk{font-size:10px;line-height:1.25;text-align:left;display:inline-block}
+.rk b{font-weight:700}.rk .r1{color:#e6c35a}.rk .r2{color:#ff8a6a}
+.tl .dh{cursor:pointer}.tl .dh .hr{display:block;font-size:10px;color:var(--acc);font-weight:500}.tl .on{background:#1c2a40}
+.hourly{border-top:1px solid var(--line)}
+.htab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.htab th,.htab td{padding:5px 6px;text-align:center;font-size:13px;border-top:1px solid var(--line);white-space:nowrap}.htab th{color:var(--sub);font-weight:500;font-size:12px}.htab .ic svg{width:20px;height:20px}.htab .wc{width:30px;height:30px;font-size:12px}.htab .wc svg{inset:-8px;width:46px;height:46px}
+.gr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:14px;font-weight:800;color:#0d1420}.gA{background:#5fd38a}.gB{background:#e6c35a}.gC{background:#ff8a6a}
+.tl .flw,.htab .flw{color:#ffb070;font-weight:700}
+.tlnote{padding:8px 14px 12px;color:var(--sub);font-size:12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.tlnote i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(max-width:600px){.grid td,.grid th{font-size:13px;padding:6px 3px}.sum{gap:6px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <h1>湯沢降雪アンサンブル</h1>
+  <span id="stamp">読み込み中…</span>
+  <span class="span" style="display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap">
+    <label style="font-size:13px;color:var(--sub);gap:4px;padding:0">過去<select id="pdays"><option value="0">なし</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="7">7日</option></select></label>
+    <label style="font-size:13px;color:var(--sub);gap:4px;padding:0">先<select id="fdays"><option value="2">2日</option><option value="3">3日</option><option value="5">5日</option><option value="7">7日</option><option value="10">10日</option><option value="14">14日</option></select></label>
+    <button id="reload" type="button">再取得</button>
+  </span>
+</header>
+<nav id="tabs" aria-label="スキー場"></nav>
+<nav id="viewbar" aria-label="表示" style="padding-top:0"><button type="button" data-v="tl">タイムライン</button><button type="button" data-v="grid">3時間表</button></nav>
+<div class="legend" id="legend"><span><i class="c1"></i>&gt;0</span><span><i class="c2"></i>3cm〜</span><span><i class="c3"></i>6cm〜</span><span><i class="c4"></i>10cm〜</span><span>各列＝その時刻から3時間の降雪(cm)・薄字は過去（観測ではなくモデルの直近予報）・表示する日数は右上で変更・日計の下段はモデルの最小〜最大とその日を丸ごと出しているモデル数、<b style="color:#ffb070">橙</b>はモデルが割れている日。5日目以降は使えるモデルが減り、MSMも入らないので参考程度</span></div>
+<main id="out"></main>
+<main>
+<details id="settings">
+  <summary>設定（換算方法・モデルの重み・標高・座標）</summary>
+  <div class="body">
+    <fieldset><legend>降水量のエリア間の扱い</legend>
+      <label>降水量 <select id="prMode"><option value="mean">3エリア共通（平均）</option><option value="top">3エリア共通（最上段の地点）</option><option value="own">エリアごと（各地点のマス）</option></select></label>
+      <label>標高補正 %/100m <input id="orog" type="number" step="1"></label>
+      <p class="note">モデルは山の地形をならしているので、エリアごとのマスの降水量の差は標高の差を表しません。初期値は3エリアの平均を共通で使い、エリアの差は気温（雨か雪か・雪水比）だけで出します。標高補正は「100m高いごとに降水量を何%増やすか」で、平均の標高（最上段を選んだときは最上段）を基準にします。初期値0%、記録が溜まったら合わせます。</p>
+    </fieldset>
+    <fieldset><legend>雪量の出し方</legend>
+      <label>方式 <select id="method"><option value="own">自前換算（雨雪判別＋雪水比）</option><option value="om">Open-Meteoの snowfall（固定 7:1）</option></select></label>
+      <label>雪水比 0℃ <input id="slr0" type="number" step="0.5"></label>
+      <label>雪水比 −10℃ <input id="slr10" type="number" step="0.5"></label>
+      <label>雨雪判別に使う温度 <select id="tmode"><option value="wb">湿球温度（気温＋湿度）</option><option value="t">気温のみ</option></select></label>
+      <label>完全に雪になる温度 ℃ <input id="tsnow" type="number" step="0.5"></label>
+      <label>完全に雨になる温度 ℃ <input id="train" type="number" step="0.5"></label>
+      <p class="note">自前換算：降水量(mm) × 雪の割合 × 雪水比 ÷ 10 = cm。雪の割合は判別温度（初期値は湿球温度）で、0℃以下で全部雪、1.5℃以上で全部雨、その間は直線。雪水比は気温で0℃〜−10℃の間を直線補間、それより低温は−10℃の値で頭打ち。湿度が取れないモデルは気温で判別。</p>
+    </fieldset>
+    <fieldset><legend>かぐらの運休リスク（仮の基準・各エリアの高さの風速 m/s）</legend>
+      <div class="scroll"><table class="models"><thead><tr><th>エリア</th><th>南寄り 中</th><th>南寄り 高</th><th>その他 中</th><th>その他 高</th></tr></thead><tbody id="thr"></tbody></table></div>
+      <p class="note">「南寄り」は上空の風が南東〜南西（135°〜247.5°）から吹くとき。かぐらは南風に弱く、田代→かぐら上部→みつまたの順で止まりやすいという経験則を、仮の数字に置き換えただけで根拠はまだありません。風はモデルの気圧面（925〜700hPa）の風を各エリアの標高に内挿した値で、田代は「田代〜かぐら下部」、上部は「かぐら上部〜5ロマ」、みつまたは「みつまた」の高さで判定。営業時間（8〜17時）だけを見ます。モデルの地上10mの風は山の地形をならして小さく出るので使いません。運休記録が溜まったら、記録に合わせてこの表を作り直します。</p></fieldset>
+    <fieldset><legend>モデルの重み（0で除外）</legend><div class="wgrid" id="wts"></div>
+      <p class="note">ある時刻にデータのないモデル（MSMの4日目以降など）は、その時刻だけ残りのモデルで重みを配分し直します。</p></fieldset>
+    <fieldset><legend>エリアの代表点</legend><div id="pts"></div>
+      <p class="note">座標は地図から拾った概算です。標高は気温の補正（Open-Meteo の elevation）に使われ、降水量そのものは補正されません。</p></fieldset>
+    <button id="reset" type="button">初期値に戻す</button>
+  </div>
+</details>
+</main>
+<script>
+{
+const MODELS=[
+ {id:'jma_msm',name:'JMA MSM 5km',w:3},
+ {id:'jma_gsm',name:'JMA GSM',w:1},
+ {id:'ecmwf_ifs025',name:'ECMWF IFS',w:2},
+ {id:'icon_seamless',name:'DWD ICON',w:1},
+ {id:'gfs_seamless',name:'NOAA GFS',w:1},
+ {id:'gem_seamless',name:'CMC GEM',w:0.5},
+ {id:'meteofrance_seamless',name:'Météo-France',w:1},
+ {id:'ukmo_seamless',name:'UKMO',w:1},
+ {id:'ecmwf_aifs025_single',name:'ECMWF AIFS (AI)',w:1}
+];
+const RESORTS=[
+ {id:'kagura',name:'かぐら',wind:true,tiers:[
+  {name:'かぐら上部〜5ロマ',risk:'upper',range:'1,550〜1,845m',el:1700,lat:36.858,lon:138.722},
+  {name:'田代〜かぐら下部',risk:'tashiro',range:'1,050〜1,450m',el:1300,lat:36.866,lon:138.752},
+  {name:'みつまた',risk:'mitsu',range:'625〜1,055m',el:900,lat:36.885,lon:138.795}]},
+ {id:'kandatsu',name:'神立',tiers:[
+  {name:'トップ',range:'山頂',el:1000,lat:36.962,lon:138.858},
+  {name:'ミドル',range:'中腹',el:730,lat:36.963,lon:138.850},
+  {name:'ボトム',range:'ベース',el:460,lat:36.964,lon:138.842}]},
+ {id:'maiko',name:'舞子',tiers:[
+  {name:'トップ',range:'ゴンドラ山頂',el:920,lat:37.000,lon:138.815},
+  {name:'ミドル',range:'中腹',el:590,lat:37.003,lon:138.825},
+  {name:'ボトム',range:'ベース',el:260,lat:37.006,lon:138.835}]},
+ {id:'ishiuchi',name:'石打丸山',tiers:[
+  {name:'トップ',range:'山頂',el:920,lat:36.978,lon:138.797},
+  {name:'ミドル',range:'中腹',el:590,lat:36.981,lon:138.806},
+  {name:'ボトム',range:'ベース',el:256,lat:36.984,lon:138.815}]}
+];
+const DEF={view:'tl',prMode:'mean',orog:0,fdays:7,pdays:1,method:'own',tmode:'wb',thr:{tashiro:{sW:8,sS:11,oW:13,oS:17},upper:{sW:10,sS:13,oW:12,oS:16},mitsu:{sW:13,sS:17,oW:15,oS:19}},slr0:7,slr10:15,tsnow:0,train:1.5,weights:Object.fromEntries(MODELS.map(m=>[m.id,m.w])),pts:{}};
+const KEY='yuzawa-snow-v2';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let cfg=clone(DEF);
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){cfg=Object.assign(clone(DEF),s,{weights:Object.assign(clone(DEF.weights),s.weights||{})});cfg.thr=Object.assign(clone(DEF.thr),s.thr||{});}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+let tab='kagura';
+try{tab=localStorage.getItem(KEY+'-tab')||tab}catch(e){}
+const cache={};// resortId -> {modelId:{ok,locs|err}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const point=(r,i)=>Object.assign({},r.tiers[i],(cfg.pts[r.id]||[])[i]||{});
+
+// 時刻文字列 "YYYY-MM-DDTHH:MM"（JST）をタイムゾーンに依存しない数値に
+const tnum=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10),+s.slice(11,13));
+const nowJ=()=>{const d=new Date(Date.now()+9*36e5);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.getUTCHours())};
+
+// 湿球温度（Stull 2011 近似、RH 5〜99%・−20〜50℃で誤差±1℃程度）
+function wetbulb(t,rh){rh=Math.min(99,Math.max(5,rh));return t*Math.atan(0.151977*Math.sqrt(rh+8.313659))+Math.atan(t+rh)-Math.atan(rh-1.676331)+0.00391838*Math.pow(rh,1.5)*Math.atan(0.023101*rh)-4.686035}
+// 降水量のエリア共通化と標高補正。L.pa に補正後の降水量を入れる
+function adjPrecip(r,data){
+ const els=r.tiers.map((_,i)=>+point(r,i).el);
+ for(const m of MODELS){const D=data[m.id];if(!D||!D.ok)continue;const locs=D.locs;
+  const ref=cfg.prMode==='top'?els[0]:els.reduce((a,b)=>a+b,0)/els.length;
+  locs.forEach((L,k)=>{
+   if(cfg.prMode==='own'){L.pa=null;return}
+   const f=Math.max(0,1+(+cfg.orog||0)/100*(els[k]-ref)/100);
+   L.pa=(L.time||[]).map((_,i)=>{let b;
+    if(cfg.prMode==='top')b=locs[0].prcp[i];
+    else{const v=locs.map(x=>x.prcp[i]).filter(x=>x!=null);b=v.length?v.reduce((a,c)=>a+c,0)/v.length:null}
+    return b==null?null:b*f});
+  });
+ }
+}
+const pr=(L,i)=>L.pa?L.pa[i]:L.prcp[i];
+// Open-Meteo の snowfall も、補正後の降水量との比で揃える
+const omSnow=(L,i)=>{if(!L.pa)return L.snow[i];const p=L.prcp[i],s0=L.snow[i];if(s0==null)return null;if(!p)return 0;return s0*(L.pa[i]??0)/p};
+function snowFrac(t,rh){const tj=cfg.tmode==='wb'&&rh!=null?wetbulb(t,rh):t;return tj<=cfg.tsnow?1:tj>=cfg.train?0:(cfg.train-tj)/(cfg.train-cfg.tsnow)}
+function snowOwn(p,t,rh){
+ if(p==null||t==null)return null;
+ const f=snowFrac(t,rh);
+ const k=Math.min(1,Math.max(0,-t/10));
+ const slr=cfg.slr0+(cfg.slr10-cfg.slr0)*k;
+ return p*f*slr/10;
+}
+
+async function getJSON(q){
+ const res=await fetch('https://api.open-meteo.com/v1/forecast?'+q);
+ const j=await res.json();
+ if(!res.ok||j.error)throw new Error(j.reason||('HTTP '+res.status));
+ return Array.isArray(j)?j:[j];
+}
+const LEVELS=[1000,975,950,925,900,850,800,700,600];
+// 気圧面の気温（とジオポテンシャル高度）から0℃になる高さ（海抜m）を求める。逆転で何度もまたぐときは一番高い所
+function freezeAt(lv){
+ const pts=lv.filter(o=>o.z!=null&&o.t!=null).sort((a,b)=>a.z-b.z);
+ if(pts.length<2)return null;
+ for(let i=pts.length-1;i>0;i--){const a=pts[i-1],b=pts[i];if((a.t>=0)!==(b.t>=0)||a.t===0)return a.z+(0-a.t)*(b.z-a.z)/(b.t-a.t)}
+ // またがない：全部氷点下なら一番下の2面の減り方で下へ、全部プラスなら上の2面で上へ外挿
+ const [a,b]=pts[0].t<0?[pts[0],pts[1]]:[pts[pts.length-2],pts[pts.length-1]];
+ const g=(b.t-a.t)/(b.z-a.z);if(g>=-1e-4)return pts[0].t<0?0:null;
+ return Math.max(0,a.z+(0-a.t)/g);
+}
+// 気圧面の風を、ジオポテンシャル高度で各エリアの標高に内挿（u,v で線形内挿、範囲外は端の面）
+function windAt(el,lv){
+ const pts=lv.filter(o=>o.z!=null&&o.s!=null&&o.d!=null).sort((a,b)=>a.z-b.z);
+ if(!pts.length)return[null,null];
+ const uv=o=>{const r=o.d*Math.PI/180;return[o.s*Math.sin(r),o.s*Math.cos(r)]};
+ let u,v;
+ if(el<=pts[0].z)[u,v]=uv(pts[0]);
+ else if(el>=pts[pts.length-1].z)[u,v]=uv(pts[pts.length-1]);
+ else{let i=0;while(pts[i+1].z<el)i++;const a=pts[i],b=pts[i+1],k=(el-a.z)/(b.z-a.z),[ua,va]=uv(a),[ub,vb]=uv(b);u=ua+(ub-ua)*k;v=va+(vb-va)*k}
+ return[Math.hypot(u,v),(Math.atan2(u,v)*180/Math.PI+360)%360];
+}
+async function fetchModel(r,m){
+ const pts=r.tiers.map((_,i)=>point(r,i));
+ const base={latitude:pts.map(p=>p.lat).join(','),longitude:pts.map(p=>p.lon).join(','),elevation:pts.map(p=>p.el).join(','),
+  models:m.id,timezone:'Asia/Tokyo',forecast_days:String(Math.min(16,(+cfg.fdays||7)+1)),past_days:String(+cfg.pdays||0)};
+ const arr=await getJSON(new URLSearchParams({...base,hourly:'snowfall,precipitation,temperature_2m,relative_humidity_2m'}));
+ // 風は別リクエスト：対応していない変数でエラーになっても雪の方は残す
+ const lvVars=LEVELS.flatMap(l=>[`wind_speed_${l}hPa`,`wind_direction_${l}hPa`,`geopotential_height_${l}hPa`,`temperature_${l}hPa`]).join(',')+',freezing_level_height';
+ let warr=null;
+ try{warr=await getJSON(new URLSearchParams({...base,wind_speed_unit:'ms',hourly:lvVars}))}catch(e){
+  try{warr=await getJSON(new URLSearchParams({...base,wind_speed_unit:'ms',hourly:'wind_speed_850hPa,wind_direction_850hPa,geopotential_height_850hPa'}))}catch(e2){warr=null}}
+ return arr.map((loc,k)=>{const h=loc.hourly,g=v=>h[v]||h[v+'_'+m.id]||[];
+  const wh=warr&&warr[k]&&warr[k].hourly,wg=v=>{if(!wh)return[];const a=wh[v]||wh[v+'_'+m.id]||[];
+   // 時刻がずれていたら雪側の時刻に合わせる
+   if(wh.time&&h.time&&wh.time[0]!==h.time[0]){const mp=new Map(wh.time.map((t,i)=>[t,a[i]]));return h.time.map(t=>mp.get(t)??null)}return a};
+  const L={time:h.time,snow:g('snowfall'),prcp:g('precipitation'),temp:g('temperature_2m'),rh:g('relative_humidity_2m'),wz:[],dz:[]};
+  const lv=LEVELS.map(l=>({s:wg(`wind_speed_${l}hPa`),d:wg(`wind_direction_${l}hPa`),z:wg(`geopotential_height_${l}hPa`),t:wg(`temperature_${l}hPa`)})),fln=wg('freezing_level_height');L.fl=[];L.flSrc=[];
+  (h.time||[]).forEach((_,i)=>{const at=lv.map(o=>({s:o.s[i],d:o.d[i],z:o.z[i],t:o.t[i]}));const[sp,dr]=windAt(pts[k].el,at);L.wz.push(sp);L.dz.push(dr);
+   // モデル自身の0℃高度（細かい鉛直層から計算済み）があれば優先、なければ気圧面から内挿
+   if(fln[i]!=null){L.fl.push(fln[i]);L.flSrc.push(1)}else{L.fl.push(freezeAt(at));L.flSrc.push(0)}});
+  return L;});
+}
+
+async function load(r,force){
+ if(cache[r.id]&&!force)return cache[r.id];
+ const out={};
+ await Promise.all(MODELS.map(async m=>{try{out[m.id]={ok:true,locs:await fetchModel(r,m)}}catch(e){out[m.id]={ok:false,err:e.message}}}));
+ cache[r.id]=out;return out;
+}
+
+// 1エリア分：モデルごとの時刻→雪量 Map と、重み付きアンサンブル
+function series(data,ti){
+ const per={},times=new Set();
+ for(const m of MODELS){
+  const d=data[m.id];if(!d||!d.ok)continue;
+  const L=d.locs[ti];if(!L||!L.time)continue;
+  const mp=new Map();
+  L.time.forEach((t,i)=>{const v=cfg.method==='om'?omSnow(L,i):snowOwn(pr(L,i),L.temp[i],L.rh[i]);if(v!=null){mp.set(tnum(t),v);times.add(tnum(t))}});
+  per[m.id]=mp;
+ }
+ const ens=new Map();
+ for(const t of times){let sw=0,s=0;for(const m of MODELS){const w=+cfg.weights[m.id]||0,v=per[m.id]&&per[m.id].get(t);if(w>0&&v!=null){sw+=w;s+=w*v}}if(sw>0)ens.set(t,s/sw)}
+ return{per,ens};
+}
+// (from,to] の合計。欠けた時刻があれば null
+function total(mp,from,to){let s=0;for(let t=from+36e5;t<=to;t+=36e5){const v=mp.get(t);if(v==null)return null;s+=v}return s}
+
+const cls=v=>v>=10?'c4':v>=6?'c3':v>=3?'c2':v>=0.05?'c1':'';
+const f1=v=>v==null?'—':v.toFixed(1);
+const DOW='日月火水木金土';
+
+
+// ---- 風：各エリアの標高に内挿した風を重み付き平均（風向はベクトル平均） ----
+const DIR8=['北','北東','東','南東','南','南西','西','北西'];
+const dir8=d=>d==null?'':DIR8[Math.round(((d%360)+360)%360/45)%8];
+function windSeries(data,ti){
+ const acc=new Map();
+ for(const m of MODELS){const w=+cfg.weights[m.id]||0,D=data[m.id];if(!w||!D||!D.ok)continue;const L=D.locs[ti];if(!L||!L.time)continue;
+  L.time.forEach((ts,i)=>{const sp=L.wz[i],dr=L.dz[i];if(sp==null)return;const t=tnum(ts),a=acc.get(t)||{s:0,sw:0,u:0,v:0};
+   a.s+=w*sp;a.sw+=w;if(dr!=null){const r=dr*Math.PI/180;a.u+=w*sp*Math.sin(r);a.v+=w*sp*Math.cos(r)}acc.set(t,a)})}
+ const out=new Map();
+ for(const [t,a] of acc)out.set(t,{w:a.s/a.sw,d:a.u||a.v?(Math.atan2(a.u,a.v)*180/Math.PI+360)%360:null});
+ return out;
+}
+// 運休リスク：南寄り（135°〜247.5°）かで基準を切り替え、各エリアはそのエリアの標高の風で判定。営業時間（8〜17時）だけ
+const AREAS=[['tashiro','田代','田代'],['upper','かぐら上部','上部'],['mitsu','みつまた','みつ']];
+const isS=d=>d!=null&&d>=135&&d<247.5;
+const lvlA=(k,v,d)=>{if(v==null)return 0;const t=cfg.thr[k],w=isS(d)?t.sW:t.oW,st=isS(d)?t.sS:t.oS;return v>=st?2:v>=w?1:0};
+const OPEN=[8,17];
+const isOpenHour=t=>{const h=new Date(t-36e5).getUTCHours();return h>=OPEN[0]&&h<OPEN[1]};
+// エリアごとの毎時リスク Map<t, {tashiro,upper,mitsu}>（営業時間外は含めない）
+function riskHourly(r,data){
+ const out=new Map();if(!r.wind)return out;
+ r.tiers.forEach((tr,ti)=>{if(!tr.risk)return;for(const [t,o] of windSeries(data,ti)){if(!isOpenHour(t))continue;const c=out.get(t)||{};c[tr.risk]=lvlA(tr.risk,o.w,o.d);out.set(t,c)}});
+ return out;
+}
+function windHTML(r,data,now,t0){
+ const H=36e5,top=windSeries(data,0),rk=riskHourly(r,data),bins=new Map();
+ for(const [t,o] of top){if(t-H<t0)continue;const d=new Date(t-H),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),Math.floor(d.getUTCHours()/3)*3);
+  const c=bins.get(b)||{w:null,d:null,lv:{tashiro:0,upper:0,mitsu:0},open:false};
+  if(c.w==null||o.w>c.w){c.w=o.w;c.d=o.d}
+  const x=rk.get(t);if(x){c.open=true;for(const [a] of AREAS)c.lv[a]=Math.max(c.lv[a],x[a]??0)}
+  bins.set(b,c)}
+ if(!bins.size)return '';
+ const days=[...new Set([...bins.keys()].map(b=>b-new Date(b).getUTCHours()*H))].sort((a,b)=>a-b),RK=['低','中','高'];
+ const rows=days.map(day=>{const d=new Date(day),worst={tashiro:0,upper:0,mitsu:0};let any=false;
+  const cells=[0,3,6,9,12,15,18,21].map(h=>{const b=day+h*H,c=bins.get(b);if(!c)return '<td></td>';
+   const l=c.open?Math.max(c.lv.tashiro,c.lv.upper,c.lv.mitsu):0;if(c.open){any=true;for(const [a] of AREAS)worst[a]=Math.max(worst[a],c.lv[a])}
+   return `<td class="${b+3*H<=now?'p ':''}${l===2?'w3':l===1?'w2':''}">${c.w.toFixed(0)}<small${isS(c.d)?' style="color:#ff9b6a;font-weight:700"':''}>${dir8(c.d)}</small></td>`}).join('');
+  const dayc=any?AREAS.map(([k,,sn])=>`<small>${sn} <b class="risk r${worst[k]}" style="font-size:12px">${RK[worst[k]]}</b></small>`).join(''):'<small>—</small>';
+  return `<tr><td>${d.getUTCMonth()+1}/${d.getUTCDate()}(${DOW[d.getUTCDay()]})</td>${cells}<td class="day" style="text-align:left">${dayc}</td></tr>`}).join('');
+ return `<div class="wh"><b>かぐらの風と運休リスク（仮）</b><span>数字＝かぐら上部（${esc(point(r,0).el)}m）の高さの風速の3時間内最大 m/s・方角は吹いてくる向き（<span style="color:#ff9b6a">橙</span>＝南寄り）・色と右列は営業時間（8〜17時）の判定で、田代・上部・みつまたはそれぞれのエリアの高さの風で判定</span></div>
+ <div class="scroll"><table class="grid wind"><thead><tr><th>日付</th>${[0,3,6,9,12,15,18,21].map(h=>`<th>${h}時</th>`).join('')}<th class="day">営業中</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function tierHTML(r,ti,data){
+ const p=point(r,ti),{per,ens}=series(data,ti);
+ if(!ens.size)return `<section class="tier"><div class="th"><h2>${esc(p.name)}</h2></div><p class="err" style="padding:0 14px 12px">データを取得できませんでした。</p></section>`;
+ const now=nowJ(),H=36e5;
+ const d0=new Date(now);let am=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),d0.getUTCDate(),9);if(am<=now)am+=24*H;
+ const td9=Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),d0.getUTCDate(),9);
+ const wins=[['過去24時間',now-24*H,now,1],['昨夕17時〜今朝9時',td9-16*H,td9,1],['翌朝9時まで',now,am],['今後24時間',now,now+24*H],['今後72時間',now,now+72*H]];
+ const sum=wins.map(([lb,from,to,past])=>{const e=total(ens,from,to);const ms=MODELS.map(m=>per[m.id]&&+cfg.weights[m.id]>0?total(per[m.id],from,to):null).filter(v=>v!=null);
+  const rg=ms.length>1?`${Math.min(...ms).toFixed(0)}〜${Math.max(...ms).toFixed(0)}`:'—';
+  return `<div class="${past?'past':''}"><span>${lb}</span><b>${e==null?'—':e.toFixed(0)}<small style="font-size:13px"> cm</small></b><span>幅 ${rg}</span></div>`}).join('');
+ // 3時間ビン：値の時刻Tは (T-1h,T] の量 → 開始時刻 T-1h が属する3時間枠へ
+ const bins=new Map(),t0=Math.min(...ens.keys());
+ for(const [t,v] of ens){if(t-H<t0)continue;const s=t-H,d=new Date(s),b=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),Math.floor(d.getUTCHours()/3)*3);bins.set(b,(bins.get(b)||0)+v)}
+ const days=[...new Set([...bins.keys()].map(b=>b-new Date(b).getUTCHours()*H))].sort((a,b)=>a-b);
+ // 日計：アンサンブルと、その日24時間分そろっているモデルの最小〜最大
+ const dayOf=t=>{const d=new Date(t-H);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+ const mday=MODELS.filter(m=>per[m.id]&&+cfg.weights[m.id]>0).map(m=>{const a=new Map();for(const [t,v] of per[m.id]){if(t-H<t0)continue;const k=dayOf(t),o=a.get(k)||{s:0,n:0};o.s+=v;o.n++;a.set(k,o)}return a});
+ const dayCell=day=>{let e=0,n=0;for(const [t,v] of ens){if(t-H>=t0&&dayOf(t)===day){e+=v;n++}}
+  const ms=mday.map(a=>a.get(day)).filter(o=>o&&o.n===24).map(o=>o.s);
+  const lo=ms.length>1?Math.min(...ms):null,hi=ms.length>1?Math.max(...ms):null;
+  const split=hi!=null&&hi>=5&&(hi-lo)>e+3;
+  return `<td class="day${split?' split':''}"><b>${e.toFixed(0)}${n<24?'*':''}</b><small>${hi==null?'—':lo.toFixed(0)+'–'+hi.toFixed(0)}${split?' 割れ':''}</small><small>${ms.length?ms.length+'モデル':''}</small></td>`};
+ const rows=days.map(day=>{const d=new Date(day);
+  const cells=[0,3,6,9,12,15,18,21].map(h=>{const b=day+h*H,v=bins.get(b);if(v==null)return '<td></td>';const past=b+3*H<=now;return `<td class="${past?'p ':''}${cls(v)}">${v.toFixed(1)}</td>`}).join('');
+  return `<tr><td>${d.getUTCMonth()+1}/${d.getUTCDate()}(${DOW[d.getUTCDay()]})</td>${cells}${dayCell(day)}</tr>`}).join('');
+ const mrows=MODELS.map(m=>{const D=data[m.id];
+  if(!D||!D.ok)return `<tr><td>${esc(m.name)}</td><td colspan="5" class="err">取得失敗: ${esc(D?D.err:'—')}</td></tr>`;
+  const vals=wins.map(([,from,to])=>per[m.id]?total(per[m.id],from,to):null);const v72=vals[4]??vals[3];
+  return `<tr><td>${esc(m.name)}${+cfg.weights[m.id]>0?'':' <span class="note">(除外)</span>'}</td>${vals.map(v=>`<td>${f1(v)}</td>`).join('')}<td style="text-align:left"><span class="bar" style="width:${Math.min(120,(v72||0)*2)}px"></span></td></tr>`}).join('');
+ return `<section class="tier"><div class="th"><h2>${esc(p.name)}</h2><span class="el">代表標高 ${esc(p.el)}m・${esc(p.range)}</span></div>
+ <div class="sum">${sum}</div>
+ <div class="scroll"><table class="grid"><thead><tr><th>日付</th>${[0,3,6,9,12,15,18,21].map(h=>`<th>${h}時</th>`).join('')}<th class="day">日計</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${r.wind&&ti===0?windHTML(r,data,now,t0):''}
+ <details><summary>モデル別の合計（cm）</summary><div class="scroll"><table class="models"><thead><tr><th>モデル</th><th>過去24h</th><th>昨夕〜今朝</th><th>翌朝9時</th><th>24h</th><th>72h</th><th></th></tr></thead><tbody>${mrows}</tbody></table></div></details></section>`;
+}
+
+
+// ---- タイムライン表示（Snow-Forecast風：横に時間、エリア別の降水バー＋午前/午後/夜の詳細、日付タップで1時間ごと） ----
+const selTier={},openDay={};
+function ensHourly(data,ti){
+ const acc=new Map();
+ for(const m of MODELS){const w=+cfg.weights[m.id]||0,D=data[m.id];if(!w||!D||!D.ok)continue;const L=D.locs[ti];if(!L||!L.time)continue;
+  L.time.forEach((ts,i)=>{const t=tnum(ts),a=acc.get(t)||{sn:0,snw:0,rn:0,rnw:0,tp:0,tpw:0,rh:0,rhw:0,fl:0,flw:0,fls:[]};
+   const p=pr(L,i),T=L.temp[i],rh=L.rh[i];
+   const sv=cfg.method==='om'?omSnow(L,i):snowOwn(p,T,rh);
+   if(sv!=null){a.sn+=w*sv;a.snw+=w}
+   if(p!=null&&T!=null){a.rn+=w*p*(1-snowFrac(T,rh));a.rnw+=w}
+   if(T!=null){a.tp+=w*T;a.tpw+=w}
+   if(rh!=null){a.rh+=w*rh;a.rhw+=w}
+   const fz=L.fl&&L.fl[i];if(fz!=null){a.fl+=w*fz;a.flw+=w;a.fls.push(fz)}
+   acc.set(t,a)})}
+ const ws=windSeries(data,ti),out=new Map();
+ for(const [t,a] of acc){const x=ws.get(t);out.set(t,{snow:a.snw?a.sn/a.snw:null,rain:a.rnw?a.rn/a.rnw:null,temp:a.tpw?a.tp/a.tpw:null,rh:a.rhw?a.rh/a.rhw:null,w:x?x.w:null,d:x?x.d:null,fl:a.flw?a.fl/a.flw:null,flLo:a.fls.length>1?Math.min(...a.fls):null,flHi:a.fls.length>1?Math.max(...a.fls):null})}
+ return out;
+}
+const SNOWC='#ff6f8a',RAINC='#4fa6e0';
+const ICON={
+ snow:`<svg viewBox="0 0 24 24" fill="none" stroke="${SNOWC}" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg>`,
+ rain:`<svg viewBox="0 0 24 24"><path d="M12 3c3.5 5 6 8.2 6 11.2A6 6 0 0 1 6 14.2C6 11.2 8.5 8 12 3z" fill="${RAINC}"/></svg>`,
+ mix:`<svg viewBox="0 0 24 24"><path d="M8 4c2.2 3.2 3.8 5.2 3.8 7.2a3.8 3.8 0 0 1-7.6 0C4.2 9.2 5.8 7.2 8 4z" fill="${RAINC}"/><path d="M17 10v11M12.5 12.7l9 5.6M12.5 18.3l9-5.6" stroke="${SNOWC}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+ dry:'<svg viewBox="0 0 24 24"><path d="M7 17h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 17z" fill="#56657d"/></svg>'
+};
+const tcol=t=>{if(t==null)return '';const x=Math.max(-12,Math.min(12,t));const h=x<=0?210-(x+12)*2.5:120-x*10;return `background:hsl(${h} 55% ${x<=0?34:32}%)`};
+const scls=v=>v>=20?'c4':v>=10?'c3':v>=5?'c2':v>=0.5?'c1':'';
+const RK=['低','中','高'];
+const fmtFL=z=>z<=0?'0':String(Math.round(z/50)*50);
+const icon=c=>c.sn>=0.5&&c.rn>=0.5?ICON.mix:c.sn>=0.5?ICON.snow:c.rn>=0.5?ICON.rain:ICON.dry;
+const windCell=(w,d,l)=>w==null?'—':`<span class="wc l${l}">${w.toFixed(0)}${d==null?'':`<svg viewBox="0 0 52 52" style="transform:rotate(${(d+180)%360}deg)"><path d="M26 1l5 8h-10z" fill="${l===2?'#ff6a4a':l===1?'#e6c35a':'#8fa1bb'}"/></svg>`}</span><small${isS(d)?' style="color:#ff9b6a;font-weight:700"':''}>${dir8(d)}</small>`;
+const riskCell=lv=>lv?`<span class="rk">${AREAS.map(([a,,sn])=>`${sn.slice(0,1)} <b class="r${lv[a]??0}">${RK[lv[a]??0]}</b>`).join('<br>')}</span>`:'<small>営業外</small>';
+function timelineHTML(r,data){
+ const H=36e5,now=nowJ(),sel=Math.min(selTier[r.id]??0,r.tiers.length-1),selArea=r.tiers[sel].risk;
+ const per=r.tiers.map((_,i)=>ensHourly(data,i)),rk=riskHourly(r,data);
+ const allT=[...per[0].keys()];if(!allT.length)return '<p class="err">データを取得できませんでした。</p>';
+ const t0=Math.min(...allT),dayOf=t=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())};
+ const days=[...new Set(allT.filter(t=>t-H>=t0).map(t=>dayOf(t-H)))].sort((a,b)=>a-b);
+ const bin3=per.map(mp=>{const b=new Map();for(const [t,o] of mp){if(t-H<t0)continue;const s=t-H,d=new Date(s),k=dayOf(s)+Math.floor(d.getUTCHours()/3)*3*H;const c=b.get(k)||{sn:0,rn:0};c.sn+=o.snow||0;c.rn+=o.rain||0;b.set(k,c)}return b});
+ const PB=[[6,9],[12,15],[18,21,24,27]];
+ // 各エリア×各列（午前・午後・夜）の合計
+ const psum=(ti,d,i)=>{let sn=0,rn=0,any=false;for(const h of PB[i]){const c=bin3[ti].get(d+h*H);if(c){sn+=c.sn;rn+=c.rn;any=true}}return any?{sn,rn}:null};
+ let mx=0;for(let ti=0;ti<r.tiers.length;ti++)for(const d of days)for(const i of [0,1,2]){const c=psum(ti,d,i);if(c)mx=Math.max(mx,c.sn+c.rn)}
+ mx=[5,10,15,20,30,40,50,75,100,150,200].find(x=>x>=mx)||Math.ceil(mx/50)*50;
+ const pkey=s=>{const d=new Date(s),h=d.getUTCHours(),day=dayOf(s);return h<6?[day-24*H,2]:h<12?[day,0]:h<18?[day,1]:[day,2]};
+ const P=new Map(),mp=per[sel],el=point(r,sel).el;
+ for(const [t,o] of mp){if(t-H<t0)continue;const [d,i]=pkey(t-H),k=d+'_'+i;
+  const c=P.get(k)||{sn:0,rn:0,tmax:null,tmin:null,rh:0,rhn:0,w:null,wd:null,lv:null,n:0,end:0,fl:null,flLo:null,flHi:null};
+  c.sn+=o.snow||0;c.rn+=o.rain||0;c.n++;c.end=Math.max(c.end,t);
+  if(o.temp!=null){c.tmax=c.tmax==null?o.temp:Math.max(c.tmax,o.temp);c.tmin=c.tmin==null?o.temp:Math.min(c.tmin,o.temp)}
+  if(o.rh!=null){c.rh+=o.rh;c.rhn++}
+  if(o.fl!=null&&(c.fl==null||o.fl>c.fl)){c.fl=o.fl;c.flLo=o.flLo;c.flHi=o.flHi}
+  if(o.w!=null&&(c.w==null||o.w>c.w)){c.w=o.w;c.wd=o.d}
+  const x=rk.get(t);if(x){c.lv=c.lv||{tashiro:0,upper:0,mitsu:0};for(const [a] of AREAS)c.lv[a]=Math.max(c.lv[a],x[a]??0)}
+  P.set(k,c)}
+ // 予報信頼度：モデル別の同じ時間帯の量のばらつき・そろっているモデル数・何時間先か で A/B/C
+ const MPm=new Map();
+ for(const m of MODELS){const w=+cfg.weights[m.id]||0,D=data[m.id];if(!w||!D||!D.ok)continue;const L=D.locs[sel];if(!L||!L.time)continue;
+  L.time.forEach((ts,ix)=>{const t=tnum(ts);if(t-H<t0)return;const p=pr(L,ix),T=L.temp[ix],rh=L.rh[ix];if(p==null||T==null)return;
+   const sv=cfg.method==='om'?omSnow(L,ix):snowOwn(p,T,rh),rv=p*(1-snowFrac(T,rh));
+   const [d,pi]=pkey(t-H),k=d+'_'+pi,a=MPm.get(k)||new Map(),o=a.get(m.id)||{sn:0,rn:0,n:0};
+   o.sn+=sv||0;o.rn+=rv;o.n++;a.set(m.id,o);MPm.set(k,a)})}
+ const grade=(d,i,c)=>{
+  const need=i===2?12:6,vals=[...(MPm.get(d+'_'+i)||new Map()).values()].filter(o=>o.n===need),n=vals.length;
+  if(!c||n<2)return{g:'C',n,why:'モデル不足'};
+  let g,why;
+  const useSnow=c.sn>=0.5,useRain=!useSnow&&c.rn>=0.5;
+  if(!useSnow&&!useRain){const wet=vals.filter(o=>o.sn>=1||o.rn>=1).length/n;g=wet===0?'A':wet<=0.34?'B':'C';why=wet===0?'全モデル降らない':`${Math.round(wet*n)}/${n}モデルが降らせる`}
+  else{const xs=vals.map(o=>useSnow?o.sn:o.rn),mu=xs.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(xs.reduce((a,b)=>a+(b-mu)**2,0)/n),R=sd/(mu+1);
+   g=R<=0.35?'A':R<=0.7?'B':'C';why=`ばらつき${Math.round(R*100)}%`}
+  return{g,n,why}};
+ const cols=days.flatMap(d=>[0,1,2].map(i=>({d,i,c:P.get(d+'_'+i)})));
+ const PN=['午前','午後','夜'],sep=i=>i===0?' dsep':'',od=openDay[r.id];
+ const head1=days.map(d=>{const x=new Date(d);return `<th colspan="3" class="dh dsep${od===d?' on':''}" data-day="${d}" role="button" tabindex="0">${x.getUTCDate()}<small>${DOW[x.getUTCDay()]}</small><span class="hr">1時間▾</span></th>`}).join('');
+ const ov=r.tiers.map((_,ti)=>{const p=point(r,ti);
+  return `<tr class="ov"><td class="lab ovl${ti===sel?' sel':''}" data-tier="${ti}" role="button" tabindex="0"><b>${esc(p.el)}m</b>${esc(p.name.length>6?p.name.slice(0,6)+'…':p.name)}</td>${cols.map(({d,i})=>{
+   // 列の時間帯（午前6-12・午後12-18・夜18-翌6）と同じ3時間枠だけを、その列の中に描く
+   const c=psum(ti,d,i),cc=P.get(d+'_'+i),past=cc&&cc.end<=now;
+   if(!c)return `<td class="${sep(i)}"></td>`;
+   const hs=c.sn/mx*40,hr=c.rn/mx*40,lab=c.sn>=0.5?`<em class="vs">${c.sn.toFixed(c.sn>=10?0:1)}</em>`:c.rn>=0.5?`<em class="vr">${c.rn.toFixed(c.rn>=10?0:1)}</em>`:'';
+   return `<td class="${sep(i)}${od===d?' on':''}${past?' pp':''}"><div class="bar1">${lab}<b class="sn" style="height:${hs.toFixed(1)}px"></b><b class="rn" style="height:${hr.toFixed(1)}px"></b></div></td>`}).join('')}</tr>`}).join('');
+ const rowC=(lab,fn,clsFn)=>`<tr><td class="lab">${lab}</td>${cols.map(({i,c})=>{const past=c&&c.end<=now;return `<td class="${past?'pp ':''}${c&&clsFn?clsFn(c):''}${sep(i)}">${c?fn(c):''}</td>`}).join('')}</tr>`;
+ const tempRow=(lab,k)=>`<tr><td class="lab">${lab}</td>${cols.map(({i,c})=>{const past=c&&c.end<=now;const v=c?c[k]:null;return `<td class="${past?'pp':''}${sep(i)}" style="${tcol(v)}">${v==null?'':v.toFixed(0)}</td>`}).join('')}</tr>`;
+ const body=[
+  `<tr><td class="lab">天気</td>${cols.map(({i,c})=>`<td class="ic${c&&c.end<=now?' pp':''}${sep(i)}">${c?icon(c):''}</td>`).join('')}</tr>`,
+  `<tr><td class="lab">信頼度</td>${cols.map(({d,i,c})=>{const past=c&&c.end<=now;if(!c)return `<td class="${sep(i)}"></td>`;const q=grade(d,i,c);return `<td class="${past?'pp':''}${sep(i)}"><b class="gr g${q.g}">${q.g}</b><small>${q.n}モデル</small></td>`}).join('')}</tr>`,
+  rowC('雪 cm',c=>c.sn>=0.05?c.sn.toFixed(c.sn>=10?0:1):'-',c=>scls(c.sn)),
+  rowC('雨 mm',c=>c.rn>=0.05?c.rn.toFixed(c.rn>=10?0:1):'-'),
+  tempRow('最高 ℃','tmax'),tempRow('最低 ℃','tmin'),
+  rowC('湿度 %',c=>c.rhn?Math.round(c.rh/c.rhn):'—'),
+  rowC(`風 m/s<br><small>${esc(el)}mの高さ</small>`,c=>windCell(c.w,c.wd,c.lv&&selArea?c.lv[selArea]:0)),
+  r.wind?rowC('運休リスク<br><small>営業8〜17時</small>',c=>riskCell(c.lv)):'',
+  rowC('0℃高度 m<br><small>時間帯の最高</small>',c=>c.fl==null?'—':`${fmtFL(c.fl)}${c.flLo!=null?`<small>${fmtFL(c.flLo)}–${fmtFL(c.flHi)}</small>`:''}`,c=>c.fl!=null&&c.fl>=el?'flw':'')
+ ].join('');
+ // 1時間ごとの詳細（日付タップで開閉）
+ let hourly='';
+ if(od!=null&&days.includes(od)){const x=new Date(od);
+  const rows=[...Array(24)].map((_,h)=>{const t=od+(h+1)*H,o=mp.get(t);if(!o)return '';const c={sn:o.snow||0,rn:o.rain||0},lv=rk.get(t);
+   return `<tr class="${t<=now?'pp':''}"><td>${h}時</td><td class="ic">${icon(c)}</td><td class="${scls(c.sn*3)}">${c.sn>=0.05?c.sn.toFixed(1):'-'}</td><td>${c.rn>=0.05?c.rn.toFixed(1):'-'}</td><td style="${tcol(o.temp)}">${o.temp==null?'':o.temp.toFixed(1)}</td><td>${o.rh==null?'':Math.round(o.rh)}</td><td>${windCell(o.w,o.d,lv&&selArea?lv[selArea]??0:0)}</td><td class="${o.fl!=null&&o.fl>=el?'flw':''}">${o.fl==null?'—':fmtFL(o.fl)}</td>${r.wind?`<td>${lv?riskCell(lv):'<small>営業外</small>'}</td>`:''}</tr>`}).join('');
+  hourly=`<div class="hourly"><div class="th" style="padding:10px 14px 4px"><h2 style="font-size:16px;margin:0">${x.getUTCMonth()+1}/${x.getUTCDate()}(${DOW[x.getUTCDay()]}) 1時間ごと</h2><span class="el">${esc(point(r,sel).name)}（${esc(el)}m）・各行はその時刻から1時間</span><button type="button" data-day="${od}" style="margin-left:auto;min-height:34px;padding:4px 12px">閉じる</button></div>
+  <div class="scroll"><table class="htab"><thead><tr><th>時刻</th><th>天気</th><th>雪cm</th><th>雨mm</th><th>気温℃</th><th>湿度%</th><th>風m/s</th><th>0℃高度</th>${r.wind?'<th>リスク</th>':''}</tr></thead><tbody>${rows}</tbody></table></div></div>`}
+ return `<section class="tl"><div class="th" style="padding:12px 14px 6px"><h2 style="font-size:18px;margin:0">${esc(r.name)}</h2><span class="el">左の標高をタップで詳細のエリアを切り替え・日付をタップで1時間ごと・詳細は ${esc(point(r,sel).name)}（${esc(el)}m）</span></div>
+ <div class="scroll"><table style="width:${74+52*cols.length}px"><colgroup><col style="width:74px">${cols.map(()=>'<col style="width:52px">').join('')}</colgroup>
+  <thead><tr><th class="lab"></th>${head1}</tr></thead>
+  <tbody>${ov}
+  <tr><td class="lab" style="font-size:10px;line-height:1.2">棒の上端<br>＝${mx}cm/mm</td>${cols.map(({i})=>`<td class="ph${sep(i)}">${PN[i]}</td>`).join('')}</tr>
+  ${body}</tbody></table></div>
+ ${hourly}
+ <div class="tlnote"><span><i style="background:${SNOWC}"></i>雪</span><span><i style="background:${RAINC}"></i>雨</span><span>棒は午前・午後・夜ごとの合計（雪を上、雨を下に積み上げ）。上の数字は雪cm（雪がなければ雨mm）。縮尺は左の「棒の上端」の値が天井。夜は12時間分なので長く出やすい</span><span>午前6〜12時・午後12〜18時・夜18〜翌6時（夜はその日付の列に、翌朝6時までを含む）</span><span>風＝そのエリアの標高の高さの風（モデルの気圧面の風を高さで内挿）の最大、矢印は吹いていく向き</span>${r.wind?'<span>運休リスク：田＝田代・上＝かぐら上部・み＝みつまた。それぞれのエリアの高さの風で、営業時間（8〜17時）だけ判定（基準は仮）</span>':''}<span>0℃高度（海抜）＝モデル自身の0℃高度があればそれを、なければ上空の各気圧面の気温から0℃をまたぐ高さを内挿（逆転で何度もまたぐときは一番高い所）。各モデルの重み付き平均で、時間帯の中の最高値。小さい数字はモデル間の最小〜最大。<b style="color:#ffb070">橙</b>はこのエリアの標高より上＝このエリアは0℃以上になりうる</span><span>信頼度：その時間帯のモデルごとの量（雪があれば雪cm、なければ雨mm）のばらつきで判定。標準偏差÷(平均+1)が35%以下でA、70%以下でB、それより大きいとC。降らない時間帯は、1以上降らせるモデルが0ならA、3分の1以下ならB、それより多いとC。全期間・モデル数に関係なく同じ基準（比べられるモデルが2未満の時間帯だけC）</span><span>薄字は過去（モデルの直近予報）</span></div></section>`;
+}
+
+let lastRendered=null;
+async function render(force){
+ const r=RESORTS.find(x=>x.id===tab)||RESORTS[0];
+ $('tabs').innerHTML=RESORTS.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x.id===r.id}">${esc(x.name)}</button>`).join('');
+ $('stamp').textContent='取得中…';
+ const data=await load(r,force);
+ adjPrecip(r,data);
+ const keep=lastRendered===r.id,sc=document.querySelector('.tl .scroll'),left=sc?sc.scrollLeft:0,y=window.scrollY;
+ const ok=MODELS.filter(m=>data[m.id]&&data[m.id].ok).length;
+ const d=new Date();
+ $('stamp').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')} 取得・${ok}/${MODELS.length}モデル・${cfg.method==='own'?'自前換算':'Open-Meteo snowfall'}`;
+ document.querySelectorAll('#viewbar button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===cfg.view)));
+ $('legend').hidden=cfg.view==='tl';
+ $('out').innerHTML=cfg.view==='tl'?timelineHTML(r,data):r.tiers.map((_,i)=>tierHTML(r,i,data)).join('');
+ // 同じスキー場の再描画（エリア・日付の切り替え等）では横スクロールと縦位置を保つ
+ if(keep){const n=document.querySelector('.tl .scroll');if(n)n.scrollLeft=left;window.scrollTo(0,y)}
+ lastRendered=r.id;
+}
+
+function settingsUI(){
+ $('method').value=cfg.method;$('tmode').value=cfg.tmode;$('prMode').value=cfg.prMode;$('orog').value=cfg.orog;['slr0','slr10','tsnow','train'].forEach(k=>$(k).value=cfg[k]);
+ $('thr').innerHTML=AREAS.map(([k,n])=>`<tr><td>${n}</td>${['sW','sS','oW','oS'].map(f=>`<td><input type="number" step="1" data-thr="${k}.${f}" value="${esc(cfg.thr[k][f])}" style="width:4.5em"></td>`).join('')}</tr>`).join('');
+ $('wts').innerHTML=MODELS.map(m=>`<label>${esc(m.name)} <input type="number" step="0.5" min="0" data-w="${m.id}" value="${esc(cfg.weights[m.id])}"></label>`).join('');
+ $('pts').innerHTML=RESORTS.map(r=>`<p class="note" style="margin-top:8px">${esc(r.name)}</p>`+r.tiers.map((_,i)=>{const p=point(r,i);
+  return `<label>${esc(p.name)} <span style="display:flex;gap:4px"><input aria-label="標高" data-r="${r.id}" data-i="${i}" data-k="el" type="number" value="${esc(p.el)}" style="width:5em"><input aria-label="緯度" data-r="${r.id}" data-i="${i}" data-k="lat" type="number" step="0.001" value="${esc(p.lat)}" style="width:6.5em"><input aria-label="経度" data-r="${r.id}" data-i="${i}" data-k="lon" type="number" step="0.001" value="${esc(p.lon)}" style="width:7em"></span></label>`}).join('')).join('');
+}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.id;try{localStorage.setItem(KEY+'-tab',tab)}catch(_){}render()});
+$('reload').addEventListener('click',()=>render(true));
+$('viewbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg.view=b.dataset.v;save();render()});
+$('out').addEventListener('click',e=>{const t=e.target.closest('[data-tier]');if(t){selTier[tab]=+t.dataset.tier;render();return}
+ const d=e.target.closest('[data-day]');if(d){const v=+d.dataset.day;openDay[tab]=openDay[tab]===v?null:v;render()}});
+$('fdays').value=String(cfg.fdays);$('pdays').value=String(cfg.pdays);
+for(const id of ['fdays','pdays'])$(id).addEventListener('change',e=>{cfg[id]=+e.target.value;save();for(const k in cache)delete cache[k];render()});
+$('settings').addEventListener('change',e=>{const t=e.target;
+ if(t.id==='method')cfg.method=t.value;
+ else if(t.id==='tmode')cfg.tmode=t.value;
+ else if(t.id==='prMode')cfg.prMode=t.value;
+ else if(t.id==='orog')cfg.orog=+t.value;
+ else if(['slr0','slr10','tsnow','train'].includes(t.id))cfg[t.id]=+t.value;
+ else if(t.dataset.thr){const [k,f]=t.dataset.thr.split('.');cfg.thr[k][f]=+t.value}
+ else if(t.dataset.w)cfg.weights[t.dataset.w]=+t.value;
+ else if(t.dataset.r){const a=cfg.pts[t.dataset.r]=cfg.pts[t.dataset.r]||[];a[t.dataset.i]=Object.assign(a[t.dataset.i]||{},{[t.dataset.k]:+t.value});delete cache[t.dataset.r];render();save();return}
+ else return;
+ save();render();});
+$('reset').addEventListener('click',()=>{cfg=clone(DEF);save();$('fdays').value=String(cfg.fdays);$('pdays').value=String(cfg.pdays);for(const k in cache)delete cache[k];settingsUI();render()});
+settingsUI();render().catch(e=>{$('stamp').textContent='エラー: '+e.message});
+}
+</script>
+</body>
+</html>
