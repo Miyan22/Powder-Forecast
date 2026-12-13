@@ -22,7 +22,7 @@ button:disabled{opacity:.45}
 <body>
 <h1>テスト用データの取得</h1>
 <p>今のページ（index.html）をこのブラウザの中で動かし、5スキー場ぶんの Open-Meteo の応答をそのまま1つのファイルにまとめます。作り直しの回帰テストに使います。</p>
-<p>通信は約200回、数MBです。Wi-Fi 推奨。表示の設定（この端末に保存した設定）は使わず、初期設定で取得します。保存した設定は変わりません。</p>
+<p>通信は約200回、数MBです。Open-Meteo の「1分あたりの上限」にかからないよう、スキー場ごとに1分ずつあけるので、全部で6〜7分かかります。画面を開いたまま待ってください。Wi-Fi 推奨。表示の設定（この端末に保存した設定）は使わず、初期設定で取得します。保存した設定は変わりません。</p>
 <button id="go" type="button">取得を始める</button>
 <div id="log">待機中</div>
 <div id="done" hidden>
@@ -38,10 +38,20 @@ const lines = [];
 const log = (s, cls) => { lines.push(cls ? `<span class="${cls}">${esc(s)}</span>` : esc(s)); $('log').innerHTML = lines.join('\n'); };
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const clock = () => performance.now(); // 経過時間は performance.now で測る
 async function waitFor(fn, ms = 180000) {
-  const t = Date.now();
-  while (Date.now() - t < ms) { try { if (fn()) return; } catch {} await sleep(250); }
+  const t = clock();
+  while (clock() - t < ms) { try { if (fn()) return; } catch {} await sleep(250); }
   throw new Error('時間切れ');
+}
+// Open-Meteo の無料枠は 600回/分・5,000回/時・10,000回/日（変数の数・地点数・日数で重み付けして数える）。
+// 旧版は1スキー場で数百回ぶんになるので、スキー場ごとに1分あける。?gap=ミリ秒 で変更（テスト用）
+const GAP = +(new URLSearchParams(location.search).get('gap') ?? 62000);
+async function cooldown(since, what) {
+  let left = GAP - (clock() - since);
+  if (left <= 0) return;
+  log(`${what}：1分あたりの上限を避けるため ${Math.ceil(left / 1000)} 秒待ちます`);
+  while ((left = GAP - (clock() - since)) > 0) await sleep(Math.min(1000, left));
 }
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const jst = (t) => new Date(t + 9 * 36e5).toISOString().slice(0, 16).replace(':', '');
@@ -89,11 +99,7 @@ async function capture() {
   const sha = crypto.subtle ? hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src))) : null; // https でのみ使える
   log(`index.html ${src.length} 字${sha ? `（SHA-256 ${sha.slice(0, 12)}…）` : ''}`);
   const requests = [];
-  let limit = false;
-  window.__rec = (r) => {
-    requests.push(r);
-    if (/limit exceeded/i.test(r.body)) limit = true;
-  };
+  window.__rec = (r) => requests.push(r);
   // ページの fetch を包んで応答を記録し、localStorage は使わない（初期設定で動かし、この端末の保存設定に触れない）
   const shim = `<script>(function(){var P=parent,f=window.fetch.bind(window),m={};
 window.__mem={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}};
@@ -101,6 +107,7 @@ window.fetch=async function(u,o){var url=String(u);var res;try{res=await f(u,o)}
 if(/open-meteo\\.com\\//.test(url)){var body=await res.clone().text();P.__rec({url:url,status:res.status,body:body})}return res};})()<\/script>`;
   const html = src.replace(/localStorage/g, '__mem').replace('<head>', '<head>' + shim);
   const fr = $('fr');
+  let segStart = 0, lastStart = clock();
   fr.srcdoc = html;
   const doc = () => fr.contentDocument;
   const stamp = () => doc().getElementById('stamp').textContent;
@@ -109,13 +116,28 @@ if(/open-meteo\\.com\\//.test(url)){var body=await res.clone().text();P.__rec({u
   const tabs = [...doc().querySelectorAll('#tabs button')].map((b) => ({ id: b.dataset.id, name: b.textContent }));
   const done = (name) => stamp().includes('取得・') && pressed() === name;
   // 最初のタブの読み込みが終わってから順に切り替える（二重取得を避ける）
-  await waitFor(() => done(tabs[0].name) || /エラー/.test(stamp()));
-  for (const t of tabs) {
-    doc().querySelector(`#tabs button[data-id="${t.id}"]`).click();
-    await waitFor(() => done(t.name) || /エラー/.test(stamp()));
-    log(`${t.name}：${stamp()}`);
-    if (limit) throw new Error('Open-Meteo の利用上限にかかりました（Daily API request limit exceeded）。時間をおいて再度お試しください。');
+  // 1つ目のスキー場はページを開いた時点で読み込み始める。上限の応答があれば、1分待ってそのスキー場を取り直す
+  // （同じ URL は後の応答で上書きされる）
+  for (let i = 0; i < tabs.length; i++) {
+    const t = tabs[i];
+    for (let attempt = 0; ; attempt++) {
+      if (i > 0 || attempt > 0) {
+        await cooldown(lastStart, t.name);
+        segStart = requests.length;
+        lastStart = clock();
+        if (attempt === 0) doc().querySelector(`#tabs button[data-id="${t.id}"]`).click();
+        else doc().getElementById('reload').click();
+      }
+      await waitFor(() => done(t.name) || /エラー/.test(stamp()));
+      const lim = requests.slice(segStart).filter((r) => /limit exceeded/i.test(r.body));
+      if (!lim.length) { log(`${t.name}：${stamp()}`); break; }
+      const reason = (JSON.parse(lim[0].body).reason || '').slice(0, 80);
+      if (!/minutely/i.test(reason)) throw new Error(`Open-Meteo の利用上限にかかりました（${reason}）。時間をおいて再度お試しください。`);
+      if (attempt >= 3) throw new Error(`${t.name}：1分あたりの上限が続きます（${reason}）`);
+      log(`${t.name}：1分あたりの上限（${lim.length}件）→ 取り直します`, 'ng');
+    }
   }
+  await cooldown(lastStart, '代替 id の確認');
   log(`応答 ${requests.length} 件（失敗 ${requests.filter((r) => r.status !== 200).length} 件）`);
 
   // 旧版が試さなかった代替の model id も確かめる（1地点・3日分）
@@ -145,7 +167,10 @@ if(/open-meteo\\.com\\//.test(url)){var body=await res.clone().text();P.__rec({u
   }
   log(`代替 id の確認 ${idcheck.forecast.length + idcheck.ensemble.length} 件`);
   fr.srcdoc = '';
-  return { format: 'powder-forecast-capture/1', capturedAt, finishedAt: Date.now(), indexSha256: sha, userAgent: navigator.userAgent, requests, idcheck };
+  const limited = requests.filter((r) => /limit exceeded/i.test(r.body)).map((r) => r.url);
+  // 同じ URL は最後の応答を使う。上限で失敗した回にだけ試された URL（取り直した回では不要だったもの）は捨てる
+  const final = [...new Map(requests.map((r) => [r.url, r])).values()].filter((r) => !/limit exceeded/i.test(r.body));
+  return { format: 'powder-forecast-capture/1', capturedAt, retriedAfterLimit: limited.length, finishedAt: Date.now(), indexSha256: sha, userAgent: navigator.userAgent, requests: final, idcheck };
 }
 </script>
 </body>
