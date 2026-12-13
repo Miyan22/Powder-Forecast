@@ -63,8 +63,13 @@ export function timelineHTML(ctx, ui) {
     grp('降雪'),
     row('信頼度', (c, col) => ({ html: `${gradeChip(col.grade.g)}<small>${col.grade.ens ? 'ENS' + col.grade.n : col.grade.n + 'モデル'}</small>` })),
     row('天気', (c) => ({ html: icon(c.sn, c.rn), cls: 'ic' })),
-    row('雪 cm<small>モデル平均</small>', (c) => ({ html: c.sn >= 0.05 ? amt(c.sn) : '-', cls: scls(c.sn) }), { tap: true }),
-    pers.hasEns ? row('ENS 雪 cm<small>中央・10–90%</small>', (c, col) => (col.ens ? { html: `${col.ens.p50 < 0.05 && col.ens.p90 < 0.05 ? '-' : amt(col.ens.p50)}<small>${amt(col.ens.p10)}–${amt(col.ens.p90)}</small>`, cls: scls(col.ens.p50) } : ''), { tap: true }) : '',
+    // 雪：大きい数字はモデル平均（日別カードと同じ）、下に小さく ENS の中央値と 10–90%
+    row(`雪 cm<small>モデル平均${pers.hasEns ? '<br>下：ENS' : ''}</small>`, (c, col) => {
+      const main = c.sn >= 0.05 ? amt(c.sn) : '-';
+      const e = col.ens;
+      const sub = e ? `<small>ENS ${e.p50 < 0.05 && e.p90 < 0.05 ? '-' : amt(e.p50)}</small><small>${amt(e.p10)}–${amt(e.p90)}</small>` : '';
+      return { html: main + sub, cls: 'snr ' + scls(c.sn) };
+    }, { tap: true }),
     pers.hasEns ? row(`${esc(cfg.pthr)}cm以上<small>の確率</small>`, (c, col) => {
       if (!col.ens) return '';
       const pp = col.ens.prob * 100;

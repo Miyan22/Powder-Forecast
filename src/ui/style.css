@@ -83,6 +83,7 @@ small{font-size:10px}
 .tlt .grp th.lab{background:#0f1826;font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.08em;padding-left:8px}
 .tlt .dayrow td{font-size:13px;line-height:1.2}.tlt .dayrow b{font-size:15px;padding:0 5px;border-radius:5px}.tlt .dayrow small{display:block;color:var(--sub)}
 .tlt td small{display:block;font-size:10px;color:var(--sub)}
+.tlt td.snr small{font-size:9px;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}
 .tlt td.flr small{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap}
 .tlt .ic svg{width:24px;height:24px;display:block;margin:auto}
 .tlt .pt{font-size:11px;padding:1px 4px}
