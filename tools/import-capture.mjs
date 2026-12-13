@@ -38,5 +38,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!file) { console.error('使い方: node tools/import-capture.mjs <ファイル>'); process.exit(1); }
   const { dir, manifest, shaMatch } = importBundle(readBundle(file));
   console.log('取り込み:', dir, manifest.requests.length, '件', '失敗', manifest.requests.filter((r) => r.status !== 200).length, '件');
-  if (!shaMatch) console.warn('注意: 取得時の index.html が legacy/index.html と一致しません（本番が旧版から変わった後の取得）');
+  if (!shaMatch) console.warn('注意: 取得時の index.html が legacy/index.html と一致しません。本番が旧版から変わった後の取得か、配信側の違い。再生して URL が揃うかで確かめること');
 }

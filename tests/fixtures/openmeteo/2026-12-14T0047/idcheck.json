@@ -1,0 +1,456 @@
+{
+ "checkedAt": "2026-12-13T15:54:01.696Z",
+ "point": {
+  "latitude": "36.858",
+  "longitude": "138.722",
+  "elevation": "1700",
+  "timezone": "Asia/Tokyo",
+  "forecast_days": "3"
+ },
+ "forecast": [
+  {
+   "key": "jma_msm",
+   "id": "jma_msm",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 0.889,
+     "precipitation": 0.889,
+     "temperature_2m": 0.889,
+     "relative_humidity_2m": 0.889
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 0.917,
+     "wind_direction_850hPa": 0.917,
+     "geopotential_height_850hPa": 0.917,
+     "temperature_850hPa": 0.917,
+     "temperature_700hPa": 0.917,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "jma_gsm",
+   "id": "jma_gsm",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ecmwf_ifs025",
+   "id": "ecmwf_ifs",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 0,
+     "wind_direction_850hPa": 0,
+     "geopotential_height_850hPa": 0,
+     "temperature_850hPa": 0,
+     "temperature_700hPa": 0,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ecmwf_ifs025",
+   "id": "ecmwf_ifs025",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "icon_seamless",
+   "id": "icon_seamless",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 1
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "gfs_seamless",
+   "id": "gfs_seamless",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 1
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "gem_seamless",
+   "id": "gem_seamless",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "meteofrance_seamless",
+   "id": "meteofrance_seamless",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ukmo_seamless",
+   "id": "ukmo_seamless",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ecmwf_aifs025_single",
+   "id": "ecmwf_aifs025_single",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "cma_grapes_global",
+   "id": "cma_grapes_global",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 1
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ncep_aigfs025",
+   "id": "ncep_aigfs025",
+   "snow": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "snowfall": 1,
+     "precipitation": 1,
+     "temperature_2m": 1,
+     "relative_humidity_2m": 0
+    },
+    "hours": 72
+   },
+   "upper": {
+    "status": 200,
+    "reason": null,
+    "nonNull": {
+     "wind_speed_850hPa": 1,
+     "wind_direction_850hPa": 1,
+     "geopotential_height_850hPa": 1,
+     "temperature_850hPa": 1,
+     "temperature_700hPa": 1,
+     "freezing_level_height": 0
+    },
+    "hours": 72
+   }
+  },
+  {
+   "key": "ncep_aigfs025",
+   "id": "gfs_aigfs025",
+   "snow": {
+    "status": 400,
+    "reason": "Invalid value: Cannot initialize MultiDomains from invalid String value gfs_aigfs025",
+    "nonNull": null,
+    "hours": null
+   },
+   "upper": {
+    "status": 400,
+    "reason": "Invalid value: Cannot initialize MultiDomains from invalid String value gfs_aigfs025",
+    "nonNull": null,
+    "hours": null
+   }
+  }
+ ],
+ "ensemble": [
+  {
+   "key": "ecmwf",
+   "id": "ecmwf_ifs025",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 51,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  },
+  {
+   "key": "gfs",
+   "id": "gfs025",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 31,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  },
+  {
+   "key": "gfs",
+   "id": "gfs_seamless",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 31,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  },
+  {
+   "key": "icon",
+   "id": "icon_seamless",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 40,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  },
+  {
+   "key": "icon",
+   "id": "icon_global",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 40,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  },
+  {
+   "key": "gem",
+   "id": "gem_global",
+   "status": 200,
+   "reason": null,
+   "hours": 72,
+   "members": 21,
+   "sampleKeys": [
+    "precipitation",
+    "precipitation_member01",
+    "precipitation_member02",
+    "precipitation_member03"
+   ],
+   "nonNullMin": 1
+  }
+ ]
+}

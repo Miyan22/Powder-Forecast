@@ -1,0 +1,924 @@
+{
+ "capturedAt": 1797176867884,
+ "capturedAtJST": "2026-12-14T00:47:47.884+09:00",
+ "synthetic": false,
+ "source": "capture.html",
+ "note": "旧版 legacy/index.html を初期設定（過去1日・先7日・アンサンブルあり）で5スキー場とも表示したときのリクエストと応答。テストはこの capturedAt に時計を固定して再生する。 スマホのブラウザで capture.html を使って取得。",
+ "userAgent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+ "finishedAt": 1797177283373,
+ "indexSha256": "df6d86c937b388e8ed4db8db4e0975a7cb519f0accca49d7e2b637d2b52601c6",
+ "indexMatchesLegacy": false,
+ "pageErrors": [],
+ "requests": [
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ecmwf_ifs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/ishiuchi/ecmwf_ifs025.json",
+   "bytes": 446253,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gem_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/ishiuchi/gem_global.json",
+   "bytes": 192243,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/ishiuchi/gfs025.json",
+   "bytes": 276853,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/ishiuchi/icon_seamless.json",
+   "bytes": 357121,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ecmwf_ifs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kagura/ecmwf_ifs025.json",
+   "bytes": 458307,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gem_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kagura/gem_global.json",
+   "bytes": 198153,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kagura/gfs025.json",
+   "bytes": 283334,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kagura/icon_seamless.json",
+   "bytes": 367234,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ecmwf_ifs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kandatsu/ecmwf_ifs025.json",
+   "bytes": 448834,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gem_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kandatsu/gem_global.json",
+   "bytes": 192778,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kandatsu/gfs025.json",
+   "bytes": 278431,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kandatsu/icon_seamless.json",
+   "bytes": 358391,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ecmwf_ifs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kawaba/ecmwf_ifs025.json",
+   "bytes": 461782,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gem_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kawaba/gem_global.json",
+   "bytes": 199803,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kawaba/gfs025.json",
+   "bytes": 284480,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/kawaba/icon_seamless.json",
+   "bytes": 370078,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ecmwf_ifs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/maiko/ecmwf_ifs025.json",
+   "bytes": 446254,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gem_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/maiko/gem_global.json",
+   "bytes": 192230,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/maiko/gfs025.json",
+   "bytes": 276853,
+   "reason": null
+  },
+  {
+   "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=precipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "ensemble/maiko/icon_seamless.json",
+   "bytes": 356886,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/cma_grapes_global.snow.json",
+   "bytes": 25437,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/cma_grapes_global.upper.json",
+   "bytes": 143693,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/ecmwf_aifs025_single.snow.json",
+   "bytes": 24875,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/ecmwf_aifs025_single.upper.json",
+   "bytes": 144736,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/ecmwf_ifs.snow.json",
+   "bytes": 24676,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/ecmwf_ifs.upper.json",
+   "bytes": 139739,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/gem_seamless.snow.json",
+   "bytes": 24791,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/gem_seamless.upper.json",
+   "bytes": 146274,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/gfs_seamless.snow.json",
+   "bytes": 24716,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/gfs_seamless.upper.json",
+   "bytes": 147716,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/icon_seamless.snow.json",
+   "bytes": 25027,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/icon_seamless.upper.json",
+   "bytes": 146275,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/jma_gsm.snow.json",
+   "bytes": 24677,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/jma_gsm.upper.json",
+   "bytes": 144288,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/jma_msm.snow.json",
+   "bytes": 25784,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/jma_msm.upper.json",
+   "bytes": 141720,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/meteofrance_seamless.snow.json",
+   "bytes": 25472,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/meteofrance_seamless.upper.json",
+   "bytes": 142844,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/ncep_aigfs025.snow.json",
+   "bytes": 26049,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/ncep_aigfs025.upper.json",
+   "bytes": 144267,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/ishiuchi/ukmo_seamless.snow.json",
+   "bytes": 25056,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.978%2C36.981%2C36.984&longitude=138.797%2C138.806%2C138.815&elevation=920%2C590%2C256&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/ishiuchi/ukmo_seamless.upper.json",
+   "bytes": 145089,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/cma_grapes_global.snow.json",
+   "bytes": 25545,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/cma_grapes_global.upper.json",
+   "bytes": 144007,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/ecmwf_aifs025_single.snow.json",
+   "bytes": 25043,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/ecmwf_aifs025_single.upper.json",
+   "bytes": 144877,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/ecmwf_ifs.snow.json",
+   "bytes": 24923,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/ecmwf_ifs.upper.json",
+   "bytes": 139744,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/gem_seamless.snow.json",
+   "bytes": 25015,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/gem_seamless.upper.json",
+   "bytes": 146263,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/gfs_seamless.snow.json",
+   "bytes": 25061,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/gfs_seamless.upper.json",
+   "bytes": 147987,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/icon_seamless.snow.json",
+   "bytes": 25222,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/icon_seamless.upper.json",
+   "bytes": 146799,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/jma_gsm.snow.json",
+   "bytes": 24940,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/jma_gsm.upper.json",
+   "bytes": 144195,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/jma_msm.snow.json",
+   "bytes": 25876,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/jma_msm.upper.json",
+   "bytes": 142255,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/meteofrance_seamless.snow.json",
+   "bytes": 25572,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/meteofrance_seamless.upper.json",
+   "bytes": 142917,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/ncep_aigfs025.snow.json",
+   "bytes": 26322,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/ncep_aigfs025.upper.json",
+   "bytes": 144322,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kagura/ukmo_seamless.snow.json",
+   "bytes": 25333,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.858%2C36.866%2C36.885&longitude=138.722%2C138.752%2C138.795&elevation=1700%2C1300%2C900&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kagura/ukmo_seamless.upper.json",
+   "bytes": 145372,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/cma_grapes_global.snow.json",
+   "bytes": 25455,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/cma_grapes_global.upper.json",
+   "bytes": 143944,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/ecmwf_aifs025_single.snow.json",
+   "bytes": 24885,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/ecmwf_aifs025_single.upper.json",
+   "bytes": 144849,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/ecmwf_ifs.snow.json",
+   "bytes": 24724,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/ecmwf_ifs.upper.json",
+   "bytes": 139738,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/gem_seamless.snow.json",
+   "bytes": 24795,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/gem_seamless.upper.json",
+   "bytes": 146468,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/gfs_seamless.snow.json",
+   "bytes": 24759,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/gfs_seamless.upper.json",
+   "bytes": 147727,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/icon_seamless.snow.json",
+   "bytes": 25041,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/icon_seamless.upper.json",
+   "bytes": 146524,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/jma_gsm.snow.json",
+   "bytes": 24710,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/jma_gsm.upper.json",
+   "bytes": 144289,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/jma_msm.snow.json",
+   "bytes": 25800,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/jma_msm.upper.json",
+   "bytes": 141709,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/meteofrance_seamless.snow.json",
+   "bytes": 25460,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/meteofrance_seamless.upper.json",
+   "bytes": 142842,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/ncep_aigfs025.snow.json",
+   "bytes": 26091,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/ncep_aigfs025.upper.json",
+   "bytes": 144268,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kandatsu/ukmo_seamless.snow.json",
+   "bytes": 25116,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.962%2C36.963%2C36.964&longitude=138.858%2C138.85%2C138.842&elevation=1000%2C730%2C460&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kandatsu/ukmo_seamless.upper.json",
+   "bytes": 145279,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/cma_grapes_global.snow.json",
+   "bytes": 25614,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/cma_grapes_global.upper.json",
+   "bytes": 144035,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/ecmwf_aifs025_single.snow.json",
+   "bytes": 25040,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/ecmwf_aifs025_single.upper.json",
+   "bytes": 144882,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/ecmwf_ifs.snow.json",
+   "bytes": 25033,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/ecmwf_ifs.upper.json",
+   "bytes": 139746,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/gem_seamless.snow.json",
+   "bytes": 25096,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/gem_seamless.upper.json",
+   "bytes": 146039,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/gfs_seamless.snow.json",
+   "bytes": 25261,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/gfs_seamless.upper.json",
+   "bytes": 147528,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/icon_seamless.snow.json",
+   "bytes": 25265,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/icon_seamless.upper.json",
+   "bytes": 146621,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/jma_gsm.snow.json",
+   "bytes": 25114,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/jma_gsm.upper.json",
+   "bytes": 144209,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/jma_msm.snow.json",
+   "bytes": 25922,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/jma_msm.upper.json",
+   "bytes": 142001,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/meteofrance_seamless.snow.json",
+   "bytes": 25646,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/meteofrance_seamless.upper.json",
+   "bytes": 142417,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/ncep_aigfs025.snow.json",
+   "bytes": 26384,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/ncep_aigfs025.upper.json",
+   "bytes": 143705,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/kawaba/ukmo_seamless.snow.json",
+   "bytes": 25298,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=36.763%2C36.753%2C36.743&longitude=139.133%2C139.136%2C139.141&elevation=1870%2C1620%2C1250&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/kawaba/ukmo_seamless.upper.json",
+   "bytes": 145211,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/cma_grapes_global.snow.json",
+   "bytes": 25450,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=cma_grapes_global&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/cma_grapes_global.upper.json",
+   "bytes": 143802,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/ecmwf_aifs025_single.snow.json",
+   "bytes": 24876,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ecmwf_aifs025_single&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/ecmwf_aifs025_single.upper.json",
+   "bytes": 144733,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/ecmwf_ifs.snow.json",
+   "bytes": 24679,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ecmwf_ifs&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/ecmwf_ifs.upper.json",
+   "bytes": 139740,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/gem_seamless.snow.json",
+   "bytes": 24734,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gem_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/gem_seamless.upper.json",
+   "bytes": 146301,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/gfs_seamless.snow.json",
+   "bytes": 24720,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=gfs_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/gfs_seamless.upper.json",
+   "bytes": 147726,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/icon_seamless.snow.json",
+   "bytes": 25009,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=icon_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/icon_seamless.upper.json",
+   "bytes": 146403,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/jma_gsm.snow.json",
+   "bytes": 24679,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=jma_gsm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/jma_gsm.upper.json",
+   "bytes": 144287,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/jma_msm.snow.json",
+   "bytes": 25797,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=jma_msm&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/jma_msm.upper.json",
+   "bytes": 141708,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/meteofrance_seamless.snow.json",
+   "bytes": 25473,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=meteofrance_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/meteofrance_seamless.upper.json",
+   "bytes": 142838,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/ncep_aigfs025.snow.json",
+   "bytes": 26049,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ncep_aigfs025&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/ncep_aigfs025.upper.json",
+   "bytes": 144267,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&hourly=snowfall%2Cprecipitation%2Ctemperature_2m%2Crelative_humidity_2m",
+   "status": 200,
+   "file": "forecast/maiko/ukmo_seamless.snow.json",
+   "bytes": 25054,
+   "reason": null
+  },
+  {
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=37%2C37.003%2C37.006&longitude=138.815%2C138.825%2C138.835&elevation=920%2C590%2C260&models=ukmo_seamless&timezone=Asia%2FTokyo&forecast_days=8&past_days=1&wind_speed_unit=ms&hourly=wind_speed_1000hPa%2Cwind_direction_1000hPa%2Cgeopotential_height_1000hPa%2Ctemperature_1000hPa%2Cwind_speed_975hPa%2Cwind_direction_975hPa%2Cgeopotential_height_975hPa%2Ctemperature_975hPa%2Cwind_speed_950hPa%2Cwind_direction_950hPa%2Cgeopotential_height_950hPa%2Ctemperature_950hPa%2Cwind_speed_925hPa%2Cwind_direction_925hPa%2Cgeopotential_height_925hPa%2Ctemperature_925hPa%2Cwind_speed_900hPa%2Cwind_direction_900hPa%2Cgeopotential_height_900hPa%2Ctemperature_900hPa%2Cwind_speed_850hPa%2Cwind_direction_850hPa%2Cgeopotential_height_850hPa%2Ctemperature_850hPa%2Cwind_speed_800hPa%2Cwind_direction_800hPa%2Cgeopotential_height_800hPa%2Ctemperature_800hPa%2Cwind_speed_700hPa%2Cwind_direction_700hPa%2Cgeopotential_height_700hPa%2Ctemperature_700hPa%2Cwind_speed_600hPa%2Cwind_direction_600hPa%2Cgeopotential_height_600hPa%2Ctemperature_600hPa%2Cfreezing_level_height",
+   "status": 200,
+   "file": "forecast/maiko/ukmo_seamless.upper.json",
+   "bytes": 144876,
+   "reason": null
+  }
+ ]
+}
