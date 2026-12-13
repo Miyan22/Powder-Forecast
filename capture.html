@@ -21,7 +21,7 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <h1>テスト用データの取得</h1>
-<p>今のページ（index.html）をこのブラウザの中で動かし、5スキー場ぶんの Open-Meteo の応答をそのまま1つのファイルにまとめます。作り直しの回帰テストに使います。</p>
+<p>旧版のページ（legacy/index.html）をこのブラウザの中で動かし、5スキー場ぶんの Open-Meteo の応答をそのまま1つのファイルにまとめます。新しい版だけが使う応答（ECMWF の上空・気圧配置）も足します。作り直しの回帰テストに使います。</p>
 <p>通信は約200回、数MBです。Open-Meteo の「1分あたりの上限」にかからないよう、スキー場ごとに1分ずつあけるので、全部で6〜7分かかります。画面を開いたまま待ってください。Wi-Fi 推奨。表示の設定（この端末に保存した設定）は使わず、初期設定で取得します。保存した設定は変わりません。</p>
 <button id="go" type="button">取得を始める</button>
 <div id="log">待機中</div>
@@ -93,11 +93,35 @@ $('share').addEventListener('click', async () => {
   } catch (e) { if (e.name !== 'AbortError') log(e.message, 'ng'); }
 });
 
+// 新しい版（src/）だけが出すリクエスト（ECMWF の上空を ecmwf_ifs025 から・気圧配置）を足す。
+// 旧版で取得済みの URL は記録した応答を返し、未取得の URL だけ実際に取る
+async function extras(requests) {
+  const { DEF, MODELS, ENS, RESORTS, clone } = await import('./src/config.js');
+  const { loadResort } = await import('./src/fetch.js');
+  const ok = new Map(requests.filter((r) => r.status === 200).map((r) => [r.url, r]));
+  let n = 0;
+  const fetchFn = async (url) => {
+    const hit = ok.get(url);
+    if (hit) return new Response(hit.body, { status: hit.status });
+    for (let attempt = 0; ; attempt++) {
+      let status = 0, body;
+      try { const res = await fetch(url); status = res.status; body = await res.text(); } catch (e) { body = JSON.stringify({ error: true, reason: 'network: ' + e.message }); }
+      if (/minutely/i.test(body) && attempt < 2) { log('追加分：1分あたりの上限 → 1分待ちます', 'ng'); await sleep(GAP); continue; }
+      const r = { url, status, body };
+      requests.push(r); n++;
+      if (status === 200) ok.set(url, r);
+      return new Response(body, { status });
+    }
+  };
+  for (const r of RESORTS) await loadResort(fetchFn, clone(DEF), r, { models: MODELS, ens: ENS });
+  log(`新しい版だけが使う応答 ${n} 件`);
+}
+
 async function capture() {
   const capturedAt = Date.now();
-  const src = await (await fetch('./index.html', { cache: 'no-store' })).text();
+  const src = await (await fetch('./legacy/index.html', { cache: 'no-store' })).text();
   const sha = crypto.subtle ? hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src))) : null; // https でのみ使える
-  log(`index.html ${src.length} 字${sha ? `（SHA-256 ${sha.slice(0, 12)}…）` : ''}`);
+  log(`legacy/index.html ${src.length} 字${sha ? `（SHA-256 ${sha.slice(0, 12)}…）` : ''}`);
   const requests = [];
   window.__rec = (r) => requests.push(r);
   // ページの fetch を包んで応答を記録し、localStorage は使わない（初期設定で動かし、この端末の保存設定に触れない）
@@ -167,6 +191,7 @@ if(/open-meteo\\.com\\//.test(url)){var body=await res.clone().text();P.__rec({u
   }
   log(`代替 id の確認 ${idcheck.forecast.length + idcheck.ensemble.length} 件`);
   fr.srcdoc = '';
+  await extras(requests);
   const limited = requests.filter((r) => /limit exceeded/i.test(r.body)).map((r) => r.url);
   // 同じ URL は最後の応答を使う。上限で失敗した回にだけ試された URL（取り直した回では不要だったもの）は捨てる
   const final = [...new Map(requests.map((r) => [r.url, r])).values()].filter((r) => !/limit exceeded/i.test(r.body));

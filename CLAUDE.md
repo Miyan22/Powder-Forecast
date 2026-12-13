@@ -44,10 +44,12 @@
 ## リポジトリの構成（現状）
 
 ```
-index.html                 … 本番（GitHub Pages）。作り直しが終わるまでは旧版のまま
+index.html                 … 新しい画面（src/ui/app.js を読む）。main は Mi の確認後に切り替える。それまで main は旧版
+src/config.js fetch.js physics.js aggregate.js snapshot.js … 計算（旧版と同じ入力・設定で正解値と一致）
+src/ui/*.js style.css      … 画面（タイムライン・日別カード・内訳・1時間・3時間表・設定）
 legacy/index.html          … 旧版の凍結コピー。回帰テストの基準。編集しない
 docs/HANDOFF.md            … 引き継ぎ書（正）
-capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。本番 index.html を初期設定で動かして記録）
+capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。legacy/index.html を初期設定で動かして記録し、新しい版だけが使う応答も足す）
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
 tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
@@ -58,7 +60,7 @@ tests/fixtures/openmeteo/<JST時刻>/ … 実 API の応答（manifest.json に 
 tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic と実応答ごと）
 ```
 
-目標の構成（`src/config.js` `fetch.js` `physics.js` `aggregate.js` `ui/*.js`、`data/`、`weights.json`、`.github/workflows/`）は HANDOFF §5.1。ビルド不要の ES Modules。
+目標の構成（`data/`、`weights.json`、`.github/workflows/` を含む）は HANDOFF §5.1。ビルド不要の ES Modules。テストは `tests/legacy`（旧版）、`tests/src`（新しい計算と正解値の一致）、`tests/app`（新しい画面のスモーク：360px・エラーなし・タップ 44px）。
 
 ## コマンド
 
@@ -80,8 +82,8 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 
 1. ✅ 旧版を `legacy/` に保存、回帰テスト（合成データ＋実応答 2026-12-14T0047）
 2. 🔶 実 API で model id・ensemble id・変数の有無を確認 → [`docs/api-check-2026-12-14.md`](docs/api-check-2026-12-14.md)。表への反映は未（ECMWF の上空の扱いを要相談）
-3. ロジックをモジュールに分割（回帰テストが通ること）
-4. 画面構成の作り直し（§4）と改善（§3）
+3. ✅ ロジックをモジュールに分割（回帰テストが通ること）。ECMWF の上空は ecmwf_ifs025 から（Mi 承認済み）
+4. 🔶 画面構成の作り直し（§4）と改善（§3）：ブランチで実装済み、Mi の確認待ち。main への反映は確認後
 5. GitHub Actions：deploy → snapshot → verify
 6. 実績データの移行方針をユーザーと決め、`data/obs/` を整備
 7. Muse 向けの `data/latest.json`

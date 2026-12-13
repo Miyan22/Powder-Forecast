@@ -107,6 +107,7 @@ export function synthResponse(url, now) {
   if (FAIL[model]) return err(`${FAIL[model]} '${model}' (synthetic)`);
   const hourly = q.get('hourly').split(',');
   if (!isEns && UPPER_FAIL.has(model) && hourly.includes('wind_speed_1000hPa')) return err(`Unsupported variable (synthetic) for ${model}`);
+  if (hourly.includes('pressure_msl')) return synoptic(q, now);
   const lats = q.get('latitude').split(','), lons = q.get('longitude').split(','), els = q.get('elevation').split(',');
   const { day0, times } = timeAxis(now, +q.get('past_days') || 0, +q.get('forecast_days') || 7);
   const suf = SUFFIX.has(model) ? '_' + model : '';
@@ -144,4 +145,21 @@ export function synthResponse(url, now) {
     return { latitude: +lat, longitude: +lons[k], elevation: el, utc_offset_seconds: 32400, timezone: 'Asia/Tokyo', hourly: h };
   });
   return { status: 200, body: JSON.stringify(locs.length > 1 ? locs : locs[0]) };
+}
+
+// 気圧配置（海面気圧・500hPa 高度）。冬型の強さ（筋書きの 850hPa の冷え方）に合わせて東西の気圧差と 500hPa 高度を動かす
+function synoptic(q, now) {
+  const lats = q.get('latitude').split(','), lons = q.get('longitude').split(',');
+  const { day0, times } = timeAxis(now, +q.get('past_days') || 0, +q.get('forecast_days') || 7);
+  const locs = lats.map((lat, k) => {
+    const lon = +lons[k], msl = [], z500 = [];
+    for (const ts of times) {
+      const h = (Date.UTC(+ts.slice(0, 4), +ts.slice(5, 7) - 1, +ts.slice(8, 10), +ts.slice(11, 13)) - day0) / H;
+      const cold = Math.max(0, -scene(h).t850 - 2); // 0〜10 程度
+      msl.push(r1(lon < 135 ? (+lat > 42 ? 1040 + 2 * cold : 1018 + 2.2 * cold) : 1012 - 1.2 * cold));
+      z500.push(Math.round(5640 - 22 * cold));
+    }
+    return { latitude: +lat, longitude: lon, utc_offset_seconds: 32400, timezone: 'Asia/Tokyo', hourly: { time: times, pressure_msl: msl, geopotential_height_500hPa: z500 } };
+  });
+  return { status: 200, body: JSON.stringify(locs) };
 }

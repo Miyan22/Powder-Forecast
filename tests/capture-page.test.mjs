@@ -10,6 +10,9 @@ import { synthResponse } from '../tools/synth-openmeteo.mjs';
 import { importBundle } from '../tools/import-capture.mjs';
 import { SYNTH_NOW, goldenPath, extractAll } from './legacy/extract.mjs';
 import { firstDiff } from './legacy/diff.mjs';
+import { sourceFetch } from './src/helpers.mjs';
+import { DEF, MODELS, ENS, RESORTS, clone } from '../src/config.js';
+import { loadResort } from '../src/fetch.js';
 
 const BASE = 'https://pages.local/Powder-Forecast/'; // https でないと crypto.subtle が使えない
 
@@ -22,9 +25,13 @@ it('capture.html：上限にかかったスキー場を取り直し、全リク�
     const seenKandatsu = new Set();
     await page.route('**/*', (route) => {
       const url = route.request().url();
-      if (url.startsWith(BASE + 'capture.html')) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(ROOT, 'capture.html')) });
-      // 本番の index.html の代わりに旧版を配信（取り込み時に一致を確かめる）
-      if (url.startsWith(BASE + 'index.html')) return route.fulfill({ contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(ROOT, 'legacy/index.html')) });
+      // リポジトリをそのまま配信（capture.html・legacy/index.html・src/）
+      if (url.startsWith(BASE)) {
+        const rel = new URL(url).pathname.slice('/Powder-Forecast/'.length);
+        const f = path.join(ROOT, rel);
+        if (!rel || !f.startsWith(ROOT) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: 'not found' });
+        return route.fulfill({ contentType: f.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/javascript; charset=utf-8', body: fs.readFileSync(f) });
+      }
       // 2つ目のスキー場（神立）は、各 URL の1回目だけ「1分あたりの上限」を返す（待って取り直す処理の確認）
       if (OM_RE.test(url) && url.includes('latitude=36.962') && !seenKandatsu.has(url)) {
         seenKandatsu.add(url);
@@ -55,6 +62,18 @@ it('capture.html：上限にかかったスキー場を取り直し、全リク�
     expect(run.jsErrors).toEqual([]);
     const golden = JSON.parse(fs.readFileSync(goldenPath('synthetic', 'default'), 'utf8'));
     expect(firstDiff(JSON.parse(JSON.stringify(run.result.default)), golden)).toBeNull();
+
+    // 新しい版（src/）だけが使う応答も入っていて、新しい版も欠けなく再生できる
+    const files = manifest.requests.map((r) => r.file);
+    expect(files).toContain('forecast/synoptic/gfs_seamless.json');
+    for (const r of RESORTS) expect(files).toContain(`forecast/${r.id}/ecmwf_ifs025.upper.json`);
+    const sf = sourceFetch(path.join(tmp, 'phone'));
+    for (const r of RESORTS) {
+      const d = await loadResort(sf.fetch, clone(DEF), r, { models: MODELS, ens: ENS });
+      expect(d.synopticErr).toBeNull();
+      expect(d.models.ecmwf_ifs025.locs.upperUsed).toBe('ecmwf_ifs025');
+    }
+    expect(sf.missing).toEqual([]);
   } finally {
     await browser.close();
   }

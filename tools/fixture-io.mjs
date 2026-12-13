@@ -12,6 +12,7 @@ export function fileFor(url) {
   const model = q.get('models');
   if (u.hostname.startsWith('ensemble')) return `ensemble/${resort}/${model}.json`;
   const hourly = q.get('hourly') || '';
+  if (hourly.includes('pressure_msl')) return `forecast/synoptic/${model}.json`;
   const kind = hourly.startsWith('snowfall') ? 'snow' : hourly.includes('1000hPa') ? 'upper' : 'upper850';
   return `forecast/${resort}/${model}.${kind}.json`;
 }
