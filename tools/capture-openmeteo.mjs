@@ -46,7 +46,15 @@ const lists = await page.evaluate(() => ({
   ens: window.__legacy.ENS.map((e) => ({ key: e.key, ids: e.ids })),
 }));
 await waitRendered(page, lists.resorts[0].name); // 最初のタブの読み込みが終わってから切り替える（二重取得を避ける）
+// 旧版は1スキー場で重み付き約300〜400回ぶんの取得になるので、600回/分の上限を避けてスキー場ごとに1分あける
+const GAP = SYNTH ? 0 : 62000;
+let last = Date.now();
 for (const r of lists.resorts) {
+  if (r !== lists.resorts[0]) {
+    const wait = GAP - (Date.now() - last);
+    if (wait > 0) { console.log(`wait ${Math.ceil(wait / 1000)}s`); await new Promise((ok) => setTimeout(ok, wait)); }
+    last = Date.now();
+  }
   await page.click(`#tabs button[data-id="${r.id}"]`);
   await waitRendered(page, r.name);
   console.log(r.id, await page.textContent('#stamp'));
@@ -55,6 +63,7 @@ await close();
 
 // ---- 代替 id の確認（旧版は最初に取れた id で止まるので、残りの候補はここで直接確かめる） ----
 async function idcheck() {
+  if (!SYNTH) await new Promise((ok) => setTimeout(ok, GAP));
   const P = { latitude: '36.858', longitude: '138.722', elevation: '1700', timezone: 'Asia/Tokyo', forecast_days: '3' };
   const SNOW = 'snowfall,precipitation,temperature_2m,relative_humidity_2m';
   const UPPER = 'wind_speed_850hPa,wind_direction_850hPa,geopotential_height_850hPa,temperature_850hPa,temperature_700hPa,freezing_level_height';
