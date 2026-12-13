@@ -41,7 +41,10 @@
 index.html                 … 本番（GitHub Pages）。作り直しが終わるまでは旧版のまま
 legacy/index.html          … 旧版の凍結コピー。回帰テストの基準。編集しない
 docs/HANDOFF.md            … 引き継ぎ書（正）
+capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。本番 index.html を初期設定で動かして記録）
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
+tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
+tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
 tools/synth-openmeteo.mjs  … 分岐を通すための合成応答（実際の天気ではない）
 tools/make-legacy-golden.mjs … 旧版の計算結果（正解値）を書き出す
 tests/legacy/              … 旧版を動かすハーネス・正解値の抽出・回帰テスト
@@ -55,6 +58,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 
 - `npm test` … Vitest（旧版の回帰テスト＋描画スモークテスト。Chromium は Playwright 1.63.0）
 - `npm run capture` … 実 API の応答を `tests/fixtures/openmeteo/<JST時刻>/` に保存（約170リクエスト）。続けて `node tools/make-legacy-golden.mjs <その名前>` で正解値を作る
+- スマホで取る場合（共有 IP の日次上限を避ける）：`https://miyan22.github.io/Powder-Forecast/capture.html` で取得 → 保存した `.json.gz` をチャットに添付してもらう → `node tools/import-capture.mjs <ファイル>` → `node tools/make-legacy-golden.mjs <JST時刻>`
 - `npm run capture:synthetic` … 合成応答を `tests/fixtures/openmeteo/synthetic/` に書き出す（確認用。git には入れない）
 - `npm run golden:legacy` … 正解値をすべて作り直す（旧版は凍結なので、新しい元を足したときだけ）
 

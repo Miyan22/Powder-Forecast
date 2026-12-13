@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>テスト用データの取得（Open-Meteo）</title>
+<style>
+:root{--bg:#0d1420;--card:#131d2c;--line:#24324a;--ink:#e8eef7;--sub:#8fa1bb;--acc:#7fb4ff;--ok:#5fd38a;--ng:#ff8a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding:18px max(4vw,14px) 40px;max-width:720px}
+h1{font-size:22px;margin:0 0 8px}
+p{margin:6px 0;color:var(--sub);font-size:14px}
+button{font:inherit;font-weight:700;color:#0d1420;background:var(--acc);border:0;border-radius:12px;padding:12px 18px;min-height:48px;width:100%;margin:8px 0;cursor:pointer}
+button.sub{background:#22344f;color:var(--ink);border:1px solid var(--line);font-weight:500}
+button:disabled{opacity:.45}
+#log{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:12px 0;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all;min-height:3em}
+.ok{color:var(--ok)}.ng{color:var(--ng)}
+#fr{position:absolute;left:-10000px;top:0;width:390px;height:800px;border:0}
+</style>
+</head>
+<body>
+<h1>テスト用データの取得</h1>
+<p>今のページ（index.html）をこのブラウザの中で動かし、5スキー場ぶんの Open-Meteo の応答をそのまま1つのファイルにまとめます。作り直しの回帰テストに使います。</p>
+<p>通信は約200回、数MBです。Wi-Fi 推奨。表示の設定（この端末に保存した設定）は使わず、初期設定で取得します。保存した設定は変わりません。</p>
+<button id="go" type="button">取得を始める</button>
+<div id="log">待機中</div>
+<div id="done" hidden>
+  <button id="dl" type="button">ファイルを保存（.json.gz）</button>
+  <button id="share" class="sub" type="button">共有…</button>
+  <button id="dlraw" class="sub" type="button">圧縮しないで保存（.json・大きい）</button>
+  <p>保存したファイルを Claude のチャットに添付してください。</p>
+</div>
+<iframe id="fr" title="取得用" aria-hidden="true"></iframe>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const lines = [];
+const log = (s, cls) => { lines.push(cls ? `<span class="${cls}">${esc(s)}</span>` : esc(s)); $('log').innerHTML = lines.join('\n'); };
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function waitFor(fn, ms = 180000) {
+  const t = Date.now();
+  while (Date.now() - t < ms) { try { if (fn()) return; } catch {} await sleep(250); }
+  throw new Error('時間切れ');
+}
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const jst = (t) => new Date(t + 9 * 36e5).toISOString().slice(0, 16).replace(':', '');
+
+let gz = null, raw = null, fname = '';
+
+$('go').addEventListener('click', async () => {
+  $('go').disabled = true;
+  lines.length = 0;
+  try {
+    window.__bundle = await capture();
+    raw = new Blob([JSON.stringify(window.__bundle)], { type: 'application/json' });
+    if ('CompressionStream' in window) gz = await new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+    fname = `openmeteo-capture-${jst(window.__bundle.capturedAt)}`;
+    log(`完了：${(raw.size / 1e6).toFixed(1)} MB${gz ? `（圧縮 ${(gz.size / 1e6).toFixed(1)} MB）` : ''}`, 'ok');
+    $('done').hidden = false;
+    if (!gz) $('dl').hidden = true;
+  } catch (e) {
+    log('失敗：' + e.message, 'ng');
+    $('go').disabled = false;
+  }
+});
+
+function save(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+}
+$('dl').addEventListener('click', () => save(gz, fname + '.json.gz'));
+$('dlraw').addEventListener('click', () => save(raw, fname + '.json'));
+$('share').addEventListener('click', async () => {
+  const f = new File([gz || raw], fname + (gz ? '.json.gz' : '.json'), { type: gz ? 'application/gzip' : 'application/json' });
+  try {
+    if (!navigator.canShare || !navigator.canShare({ files: [f] })) throw new Error('この端末ではファイルの共有に対応していません。保存ボタンを使ってください。');
+    await navigator.share({ files: [f], title: fname });
+  } catch (e) { if (e.name !== 'AbortError') log(e.message, 'ng'); }
+});
+
+async function capture() {
+  const capturedAt = Date.now();
+  const src = await (await fetch('./index.html', { cache: 'no-store' })).text();
+  const sha = crypto.subtle ? hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(src))) : null; // https でのみ使える
+  log(`index.html ${src.length} 字${sha ? `（SHA-256 ${sha.slice(0, 12)}…）` : ''}`);
+  const requests = [];
+  let limit = false;
+  window.__rec = (r) => {
+    requests.push(r);
+    if (/limit exceeded/i.test(r.body)) limit = true;
+  };
+  // ページの fetch を包んで応答を記録し、localStorage は使わない（初期設定で動かし、この端末の保存設定に触れない）
+  const shim = `<script>(function(){var P=parent,f=window.fetch.bind(window),m={};
+window.__mem={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}};
+window.fetch=async function(u,o){var url=String(u);var res;try{res=await f(u,o)}catch(e){if(/open-meteo\\.com\\//.test(url))P.__rec({url:url,status:0,body:JSON.stringify({error:true,reason:'network: '+e.message})});throw e}
+if(/open-meteo\\.com\\//.test(url)){var body=await res.clone().text();P.__rec({url:url,status:res.status,body:body})}return res};})()<\/script>`;
+  const html = src.replace(/localStorage/g, '__mem').replace('<head>', '<head>' + shim);
+  const fr = $('fr');
+  fr.srcdoc = html;
+  const doc = () => fr.contentDocument;
+  const stamp = () => doc().getElementById('stamp').textContent;
+  const pressed = () => doc().querySelector('#tabs button[aria-pressed=true]')?.textContent;
+  await waitFor(() => doc().querySelectorAll('#tabs button').length > 0, 30000);
+  const tabs = [...doc().querySelectorAll('#tabs button')].map((b) => ({ id: b.dataset.id, name: b.textContent }));
+  const done = (name) => stamp().includes('取得・') && pressed() === name;
+  // 最初のタブの読み込みが終わってから順に切り替える（二重取得を避ける）
+  await waitFor(() => done(tabs[0].name) || /エラー/.test(stamp()));
+  for (const t of tabs) {
+    doc().querySelector(`#tabs button[data-id="${t.id}"]`).click();
+    await waitFor(() => done(t.name) || /エラー/.test(stamp()));
+    log(`${t.name}：${stamp()}`);
+    if (limit) throw new Error('Open-Meteo の利用上限にかかりました（Daily API request limit exceeded）。時間をおいて再度お試しください。');
+  }
+  log(`応答 ${requests.length} 件（失敗 ${requests.filter((r) => r.status !== 200).length} 件）`);
+
+  // 旧版が試さなかった代替の model id も確かめる（1地点・3日分）
+  const MODELS = [['jma_msm'], ['jma_gsm'], ['ecmwf_ifs', 'ecmwf_ifs025'], ['icon_seamless'], ['gfs_seamless'], ['gem_seamless'], ['meteofrance_seamless'], ['ukmo_seamless'], ['ecmwf_aifs025_single'], ['cma_grapes_global'], ['ncep_aigfs025', 'gfs_aigfs025']];
+  const ENS = [['ecmwf', ['ecmwf_ifs025']], ['gfs', ['gfs025', 'gfs_seamless']], ['icon', ['icon_seamless', 'icon_global']], ['gem', ['gem_global']]];
+  const P = { latitude: '36.858', longitude: '138.722', elevation: '1700', timezone: 'Asia/Tokyo', forecast_days: '3' };
+  const SNOW = 'snowfall,precipitation,temperature_2m,relative_humidity_2m';
+  const UPPER = 'wind_speed_850hPa,wind_direction_850hPa,geopotential_height_850hPa,temperature_850hPa,temperature_700hPa,freezing_level_height';
+  const nonNull = (j) => Object.fromEntries(Object.entries(j.hourly || {}).filter(([k]) => k !== 'time').map(([k, v]) => [k, +(v.filter((x) => x != null).length / v.length).toFixed(3)]));
+  const ask = async (base, params) => {
+    let status = 0, j = {};
+    try { const res = await fetch(base + new URLSearchParams(params)); status = res.status; j = await res.json(); } catch (e) { j = { reason: 'network: ' + e.message }; }
+    return { status, reason: j.reason ?? null, nonNull: status === 200 ? nonNull(j) : null, hours: j.hourly?.time?.length ?? null };
+  };
+  const idcheck = { checkedAt: new Date().toISOString(), point: P, forecast: [], ensemble: [] };
+  for (const ids of MODELS) for (const id of ids) {
+    idcheck.forecast.push({ key: ids[ids.length - 1] === 'ecmwf_ifs025' ? 'ecmwf_ifs025' : ids[0], id,
+      snow: await ask('https://api.open-meteo.com/v1/forecast?', { ...P, models: id, hourly: SNOW }),
+      upper: await ask('https://api.open-meteo.com/v1/forecast?', { ...P, models: id, wind_speed_unit: 'ms', hourly: UPPER }) });
+  }
+  for (const [key, ids] of ENS) for (const id of ids) {
+    const r = await ask('https://ensemble-api.open-meteo.com/v1/ensemble?', { ...P, models: id, hourly: 'precipitation,temperature_2m,relative_humidity_2m' });
+    const keys = r.nonNull ? Object.keys(r.nonNull) : [];
+    idcheck.ensemble.push({ key, id, status: r.status, reason: r.reason, hours: r.hours,
+      members: keys.filter((k) => k.startsWith('precipitation')).length, sampleKeys: keys.slice(0, 4),
+      nonNullMin: r.nonNull ? Math.min(...Object.values(r.nonNull)) : null });
+  }
+  log(`代替 id の確認 ${idcheck.forecast.length + idcheck.ensemble.length} 件`);
+  fr.srcdoc = '';
+  return { format: 'powder-forecast-capture/1', capturedAt, finishedAt: Date.now(), indexSha256: sha, userAgent: navigator.userAgent, requests, idcheck };
+}
+</script>
+</body>
+</html>

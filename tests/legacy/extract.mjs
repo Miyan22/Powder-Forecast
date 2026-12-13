@@ -47,7 +47,7 @@ export function listSources() {
 
 function sourceApi(source) {
   if (source === 'synthetic') return { now: SYNTH_NOW, handle: async (url) => synthResponse(url, SYNTH_NOW), missing: [] };
-  const fx = fixtureApi(path.join(FIXTURE_ROOT, source));
+  const fx = fixtureApi(path.isAbsolute(source) ? source : path.join(FIXTURE_ROOT, source));
   return { now: fx.manifest.capturedAt, handle: fx.handle, missing: fx.missing };
 }
 
