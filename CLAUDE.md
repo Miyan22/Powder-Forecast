@@ -1,0 +1,82 @@
+# CLAUDE.md — スキー場降雪アンサンブル（Powder-Forecast）
+
+湯沢周辺5スキー場（かぐら・神立・舞子・石打丸山・川場）の降雪予報ページ。Open-Meteo をブラウザから直接叩く静的ページで、GitHub Pages（`https://miyan22.github.io/Powder-Forecast/`）で公開している。
+今は1枚の `index.html` を、テスト付き・自動デプロイのプロジェクトに作り直している途中。
+
+**経緯・計算式・データ形式の正は [`docs/HANDOFF.md`](docs/HANDOFF.md)。作業前に該当する節を読むこと。** このファイルはその要約と作業ルール。
+
+## 作業ルール
+
+- **機能は減らさない。** 作り直しの目的は画面・構成の整理と保守できるコードへの置き換え。旧版にある機能・設定はすべて残す（HANDOFF §1）。
+- HANDOFF の「決定事項」は理由ごと尊重する。**変えるときはユーザーに確認してから。** 「実績で決める」とされた値（重み・補正係数・SLR 方式・標高補正・運休基準・信頼度閾値）は仮置きなので、勝手に調整しない。
+- 報告は日本語で、短く、結論から。数字の根拠と不確かさを隠さない（率直な評価を好む）。
+- 利用者は Mi（個人・趣味）。主にスマホ（Android Chrome）。UI はすべて日本語、数字が主役の暗い計器風。**幅 360px で崩れない・タップ領域 44px 以上。**
+- 画面を変えたら、スマホ幅のスクリーンショットをユーザーに見せる。
+- 回避しないこと：かぐら公式などのボット対策の突破、非公開 API の利用。
+
+## 計算の決定事項（要点。詳細と理由は HANDOFF §2）
+
+- 時刻：Open-Meteo の毎時値は「その時刻までの1時間」＝ 時刻 T の値は (T−1h, T]。JST 文字列を `Date.UTC` で数値化して TZ 非依存に扱う。
+- 降水量：初期値は **3エリアの平均を共通で使う**（格子の偶然で下段が多くなる逆転を防ぐ）。標高補正 %/100m は初期値 0。
+- 雨雪判別：湿球温度（Stull 2011）。0℃以下で全部雪、1.5℃以上で全部雨、間は直線。
+- 雪水比：直線（0℃→7、−10℃→15、頭打ち）が初期値、Kuchera は選択。どちらが合うかは実績で決める。
+- 風：**地上10m風は使わない**。気圧面の風を各エリア標高へ u,v で線形内挿（範囲外は端の面）。
+- 0℃高度：モデルの `freezing_level_height` 優先、無ければ気圧面から内挿（複数回またぐなら一番高い所）。「標高＋気温から逆算」は廃止済み。
+- モデル重み：36h まで `w`、72h から `wl`、間は直線。データの無い時刻は残りで配り直す。
+- かぐら運休リスク：各エリアは自分の標高の風、営業 8〜17時のみ、南寄り（135°〜247.5°）で基準切替。数字は根拠なしの仮。
+- 信頼度 A/B/C：ばらつき（標準偏差÷(平均+1)：≤0.35 A、≤0.7 B）。予報時間・モデル数による格下げは**入れない**（ユーザー指示）。
+- 実績の正解に **ERA5 等の再解析を使わない**（山の降雪を過小に出す）。スキー場発表・Mi の手入力・アメダス積雪深を使う。
+
+## データの書き手（HANDOFF §5.3, §6）
+
+書き手ごとにディレクトリを分け、他の書き手のファイルは編集しない。`data/muse/` は Muse（Mi が使う別 AI）だけが書く。`data/forecast/`・`data/obs/all.csv`・`data/latest.json`・`data/verify/` は GitHub Actions。`data/obs/daily/` は Claude の定期実行（Mi の手入力を含む）。`weights.json` は Actions が候補を出すだけで、本番の重みを自動で書き換えない。
+
+## Open-Meteo の利用制限
+
+無料枠・非商用。共有 IP（このクラウド環境の出口、GitHub Actions のランナー）は **"Daily API request limit exceeded"** になりやすい（予報 API とアンサンブル API は別々に上限がかかる）。表示用の取得はブラウザから。Actions は1日数回の保存・集計だけにし、失敗したら次回に回す。テストでは実 API を叩かず、保存した応答を使う。
+
+## リポジトリの構成（現状）
+
+```
+index.html                 … 本番（GitHub Pages）。作り直しが終わるまでは旧版のまま
+legacy/index.html          … 旧版の凍結コピー。回帰テストの基準。編集しない
+docs/HANDOFF.md            … 引き継ぎ書（正）
+tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
+tools/synth-openmeteo.mjs  … 分岐を通すための合成応答（実際の天気ではない）
+tools/make-legacy-golden.mjs … 旧版の計算結果（正解値）を書き出す
+tests/legacy/              … 旧版を動かすハーネス・正解値の抽出・回帰テスト
+tests/fixtures/openmeteo/<JST時刻>/ … 実 API の応答（manifest.json に URL・状態・ファイル）
+tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic と実応答ごと）
+```
+
+目標の構成（`src/config.js` `fetch.js` `physics.js` `aggregate.js` `ui/*.js`、`data/`、`weights.json`、`.github/workflows/`）は HANDOFF §5.1。ビルド不要の ES Modules。
+
+## コマンド
+
+- `npm test` … Vitest（旧版の回帰テスト＋描画スモークテスト。Chromium は Playwright 1.63.0）
+- `npm run capture` … 実 API の応答を `tests/fixtures/openmeteo/<JST時刻>/` に保存（約170リクエスト）。続けて `node tools/make-legacy-golden.mjs <その名前>` で正解値を作る
+- `npm run capture:synthetic` … 合成応答を `tests/fixtures/openmeteo/synthetic/` に書き出す（確認用。git には入れない）
+- `npm run golden:legacy` … 正解値をすべて作り直す（旧版は凍結なので、新しい元を足したときだけ）
+
+## 回帰テストの考え方
+
+- 正解値は旧版をブラウザで動かし、内部関数を `window.__legacy` に公開して取り出す（配信時に1行足すだけで、`legacy/index.html` は書き換えない）。時計は保存時刻に固定。
+- 取り出すもの：エリアごとの毎時の加重平均（雪・雨・気温・湿度・風・0℃高度）、モデル別の毎時の雪と風、運休リスク、時間帯ごとの ENS 分位点と確率、タイムラインと3時間表の全セル（文字・class・style）、物理関数の格子値。
+- 設定の組 10 通り（初期値、降水の扱い top/own、標高補正、Open-Meteo snowfall、Kuchera、気温判別、重み変更、ENS なし、低い運休基準）。
+- 新しいコード（フェーズ3以降）は、同じ入力・同じ設定でこの正解値と一致することを確かめる。表示を作り直した部分は DOM ではなく計算値（hourly / ensP / risk と、表の数値）で比べる。
+- 旧版の小さな癖（例：最高気温 `-0` 表示）も正解値に入っている。直すときは意図した変更としてユーザーに伝える。
+
+## 進め方（HANDOFF §9）と現状
+
+1. ✅ 旧版を `legacy/` に保存、回帰テスト（合成データ）。⏳ 実 API の応答の保存（日次上限で保留中）
+2. 実 API で model id・ensemble id・変数の有無を確認し、表に反映（`idcheck.json` を capture が出す）
+3. ロジックをモジュールに分割（回帰テストが通ること）
+4. 画面構成の作り直し（§4）と改善（§3）
+5. GitHub Actions：deploy → snapshot → verify
+6. 実績データの移行方針をユーザーと決め、`data/obs/` を整備
+7. Muse 向けの `data/latest.json`
+
+## 未確認事項（HANDOFF §8）
+
+- `ecmwf_ifs`、`cma_grapes_global`、`ncep_aigfs025` / `gfs_aigfs025`、ensemble の各 id は実 API で未確認。
+- エリア座標は概算。運休基準・信頼度閾値・SLR は仮。

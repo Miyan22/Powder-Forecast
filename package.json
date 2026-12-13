@@ -1,0 +1,15 @@
+{
+  "name": "powder-forecast",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "capture": "NODE_USE_ENV_PROXY=1 node tools/capture-openmeteo.mjs",
+    "capture:synthetic": "node tools/capture-openmeteo.mjs --synthetic",
+    "golden:legacy": "node tools/make-legacy-golden.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "vitest": "^5.1.2"
+  }
+}
