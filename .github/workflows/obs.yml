@@ -10,6 +10,10 @@ on:
     branches: [main]
     paths: ['data/obs/daily/**']
   workflow_dispatch:
+    inputs:
+      days:
+        description: アメダスを取り直す日数（気象庁に残っているのは約8日）
+        default: '3'
 
 permissions:
   contents: write
@@ -31,7 +35,7 @@ jobs:
           node-version: 22
       - name: アメダス
         if: github.event_name != 'push'
-        run: node tools/amedas.mjs --out data --days 3 || echo "アメダスの取り込みに失敗（次回に回す）"
+        run: node tools/amedas.mjs --out data --days ${{ inputs.days || 3 }} || echo "アメダスの取り込みに失敗（次回に回す）"
       - run: node tools/obs-all.mjs --data data
       - name: commit
         run: |
