@@ -4,6 +4,7 @@ name: test
 on:
   push:
     branches-ignore: [muse-data] # Muse のデータ置き場はコードを含まないので対象外
+    paths-ignore: ['data/**']   # 予報の保存・実績の記録だけのコミットでは動かさない
   pull_request:
   workflow_dispatch:
 

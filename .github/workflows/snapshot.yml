@@ -1,0 +1,44 @@
+# 予報のスナップショットを1日2回保存する（HANDOFF §5.2）。
+#   data/forecast/snapshots/YYYY-MM-DD_HH.json と data/latest.json を main にコミットする。
+# ランナーは IP を共有していて Open-Meteo の上限にかかりやすい。失敗したスキー場は次回に回し、全部失敗なら何もコミットしない。
+name: snapshot
+
+on:
+  schedule:
+    - cron: '23 20 * * *' # 05:23 JST（朝イチの判断用）
+    - cron: '23 9 * * *'  # 18:23 JST（Muse の 19:40 の監視より前）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 依存パッケージは使わない（src/ と tools/snapshot.mjs だけ）。スキー場ごとに約1分あけるので5〜6分かかる
+      - run: node tools/snapshot.mjs --out data
+      - name: commit
+        run: |
+          git add data/forecast data/latest.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "予報のスナップショット $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          # 他の書き手（data/obs/daily など）と重なったら取り込み直して再送
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

@@ -50,6 +50,7 @@ src/ui/*.js style.css      … 画面（タイムライン・日別カード・�
 legacy/index.html          … 旧版の凍結コピー。回帰テストの基準。編集しない
 docs/HANDOFF.md            … 引き継ぎ書（正）
 capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。legacy/index.html を初期設定で動かして記録し、新しい版だけが使う応答も足す）
+tools/snapshot.mjs         … 予報の保存（Actions の snapshot.yml から1日2回。data/forecast/snapshots/ と data/latest.json）
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
 tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
@@ -69,6 +70,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 - スマホで取る場合（共有 IP の日次上限を避ける）：`https://miyan22.github.io/Powder-Forecast/capture.html` で取得 → 保存した `.json.gz` をチャットに添付してもらう → `node tools/import-capture.mjs <ファイル>` → `node tools/make-legacy-golden.mjs <JST時刻>`
 - `npm run capture:synthetic` … 合成応答を `tests/fixtures/openmeteo/synthetic/` に書き出す（確認用。git には入れない）
 - `npm run golden:legacy` … 正解値をすべて作り直す（旧版は凍結なので、新しい元を足したときだけ）
+- `node tools/snapshot.mjs --out <dir>` … 予報を取ってスナップショットを書く（実 API・約6分）。`--fixture <名前|synthetic>` で保存した応答から
 
 ## 回帰テストの考え方
 
@@ -84,7 +86,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 2. 🔶 実 API で model id・ensemble id・変数の有無を確認 → [`docs/api-check-2026-12-14.md`](docs/api-check-2026-12-14.md)。表への反映は未（ECMWF の上空の扱いを要相談）
 3. ✅ ロジックをモジュールに分割（回帰テストが通ること）。ECMWF の上空は ecmwf_ifs025 から（Mi 承認済み）
 4. 🔶 画面構成の作り直し（§4）と改善（§3）：ブランチで実装済み、Mi の確認待ち。main への反映は確認後
-5. GitHub Actions：deploy → snapshot → verify
+5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は作成済み（main に入ってから動く）。verify は実績の方針（6）の後
 6. 実績データの移行方針をユーザーと決め、`data/obs/` を整備
 7. Muse 向けの `data/latest.json`
 
