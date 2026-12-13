@@ -1,0 +1,47 @@
+# 実績データの整備（HANDOFF §5.3）
+#   毎朝：アメダスの毎時値（積雪深など）を data/obs/amedas/ に取り込む（気象庁は約8日分しか残さないので毎日、過去3日分を取り直す）
+#   data/obs/daily/ が更新されたとき（Claude の定期実行のコミット）と毎朝：data/obs/all.csv を作り直す
+name: obs
+
+on:
+  schedule:
+    - cron: '47 21 * * *' # 06:47 JST
+  push:
+    branches: [main]
+    paths: ['data/obs/daily/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obs
+  cancel-in-progress: false
+
+jobs:
+  obs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: アメダス
+        if: github.event_name != 'push'
+        run: node tools/amedas.mjs --out data --days 3 || echo "アメダスの取り込みに失敗（次回に回す）"
+      - run: node tools/obs-all.mjs --data data
+      - name: commit
+        run: |
+          git add data/obs/amedas data/obs/all.csv 2>/dev/null || true
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "実績データの更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-04",
+ "recorded_at": "2026-12-04T14:25:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "かぐら上部",
+   "new_snow_cm": 5,
+   "new_snow_window": "",
+   "depth_cm": null,
+   "depth_diff_cm": null,
+   "status": "営業中",
+   "source_type": "manual",
+   "source": "Mi（手入力）",
+   "reported_at": "12/04（時刻なし）",
+   "note": "Mi入力「12/4 かぐら上部5cm」＝昨日からの新雪（Mi確認済み）。積雪の深さは入力なし。参考：湯沢町観光協会みつまた欄（12/04 07:13）は「昨日からの降雪は約５cm」。12/2〜4はかぐら第1高速まで営業（初期営業の範囲）。",
+   "recorded_by": "mi"
+  },
+  {
+   "resort": "kagura",
+   "area": "みつまた",
+   "new_snow_cm": 2,
+   "new_snow_window": "",
+   "depth_cm": 50,
+   "depth_diff_cm": 0,
+   "status": "営業中",
+   "source_type": "other",
+   "source": "https://www.e-yuzawa.gr.jp/sys/ski-print/",
+   "reported_at": "12/04 07:13",
+   "note": "newSnow 2cmはMi入力（昨日からの新雪、Mi確認済み）。depth 50は湯沢町観光協会みつまたステーション欄（12/04 07:13、雪・-4℃・北西の風5m、「みつまたロープウェーは8時より営業開始」）。観光協会のコメントは「昨日からの降雪は約５cm」でMi入力の2cmと食い違うが、Mi入力を採用（5cmは上部の値の可能性）。depthDiffは記録から計算（12/03同情報源50cm）。",
+   "recorded_by": "mi"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-04T14:25:00+09:00",
+   "source": "https://www.e-yuzawa.gr.jp/sys/ski-print/",
+   "note": "昼の再確認。湯沢町観光協会みつまた欄は朝07:13のまま更新なし（雪・北西の風5m・滑走一部可能、「みつまたロープウェーは8時より営業開始いたします。」強風・運休の記載なし）。田代は12/19営業開始予定でオープン前。公式お知らせ一覧はbot遮断で読めず、公式12/01オープン案内（かぐら第1高速のみ8:30〜15:00）に当日の運行情報なし。SURF&SNOWは12/04未掲載（12/03は一部滑走可）。WebSearch（強風 運休 12月4日／田代 みつまた ロープウェー 風 運休）でも該当情報なし。日中の運行状況を信頼できる情報源で確認できないため「確認できず」のまま。",
+   "recorded_by": "claude"
+  }
+ ]
+}

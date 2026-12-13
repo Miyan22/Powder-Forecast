@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-03",
+ "recorded_at": "2026-12-04T09:15:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "みつまた",
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": 50,
+   "depth_diff_cm": null,
+   "status": "営業中",
+   "source_type": "other",
+   "source": "https://www.e-yuzawa.gr.jp/sys/ski-print/",
+   "reported_at": "12/03 06:55",
+   "note": "情報源を変更：SURF&SNOWは9:2x時点で12/03の列が未掲載（最新12/02）、公式はbot遮断で読めず。湯沢町観光協会のみつまたステーション欄の値（地点値・平均ではない）。滑走「一部可能」、晴、気温0℃、南の風3m。コメント「昨日からの降雪はありません。」（新雪欄は掲載なしのためnewSnowはnull）。前日の記録は別情報源のためdepthDiffはnull。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "強風運休なし（確認済み）",
+   "checked_at": "2026-12-04T09:15:00+09:00",
+   "source": "Mi（手入力）",
+   "note": "Mi入力：12/2〜4はかぐら第1高速まで営業（初期営業の範囲で、強風による運休ではない）。ボットの確認（朝・昼）は公式bot遮断のため「確認できず」だった。参考：湯沢町観光協会みつまた欄（06:55）「一部可能」・南の風3m、強風・運休の記載なし。田代エリアは12/19営業開始予定でシーズン前。",
+   "recorded_by": "mi"
+  }
+ ]
+}

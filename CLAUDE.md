@@ -51,6 +51,9 @@ legacy/index.html          … 旧版の凍結コピー。回帰テストの基�
 docs/HANDOFF.md            … 引き継ぎ書（正）
 capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。legacy/index.html を初期設定で動かして記録し、新しい版だけが使う応答も足す）
 tools/snapshot.mjs         … 予報の保存（Actions の snapshot.yml から1日2回。data/forecast/snapshots/ と data/latest.json）
+tools/amedas.mjs           … アメダスの毎時値（積雪深など7地点）を data/obs/amedas/<地点>/YYYY-MM.csv へ（obs.yml から毎朝）
+tools/obs-daily.mjs        … 記録アーティファクトの obs/lift/liftcheck（db_list の as_file 出力）→ data/obs/daily/YYYY-MM-DD.json
+tools/obs-all.mjs          … data/obs/daily → data/obs/all.csv（obs.yml）
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
 tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
@@ -87,7 +90,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 3. ✅ ロジックをモジュールに分割（回帰テストが通ること）。ECMWF の上空は ecmwf_ifs025 から（Mi 承認済み）
 4. ✅ 画面構成の作り直し（§4）と改善（§3）。main に反映済み
 5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は 05:23・18:23 JST に動く（実 API での初回の成否を確認すること）。verify は実績の方針（6）の後
-6. 実績データの移行方針をユーザーと決め、`data/obs/` を整備
+6. 🔶 実績データ（Mi 承認済みの方針）：記録アーティファクトは手入力の画面として残し、定期実行「湯沢降雪実績ログ」が書いた後に `data/obs/daily/` へコミット。アメダスは Actions（気象庁の表示用 JSON の利用は Mi 承認済み）。12/2〜12/6 の既存記録は移行済み
 7. Muse 向けの `data/latest.json`
 
 ## 未確認事項（HANDOFF §8）

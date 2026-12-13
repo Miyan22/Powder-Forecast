@@ -1,0 +1,87 @@
+// 記録アーティファクト「湯沢降雪実績ログ」のデータベース（obs・lift・liftcheck）を
+// data/obs/daily/YYYY-MM-DD.json（HANDOFF §5.3 の形）に書き出す。書き手は Claude（定期実行と手作業）。
+//
+//   node tools/obs-daily.mjs --obs <obs.jsonl> --lift <lift.jsonl> --liftcheck <liftcheck.jsonl> [--out data] [--since 2026-12-10]
+//
+// 入力は db_list の as_file の出力（1行1文書：{data, id, version, updatedAt}）か、その配列の JSON。
+// 入力にある日付のファイルだけを作り直す。渡さなかったコレクションの欄は既存ファイルの値を残す。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const COLLECTIONS = ['obs', 'lift', 'liftcheck'];
+
+/** db_list の出力（JSONL か JSON 配列）→ data の配列（updatedAt を補う） */
+export function readDocs(text) {
+  const t = text.trim();
+  if (!t) return [];
+  const items = t.startsWith('[') ? JSON.parse(t) : t.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+  return items.map((x) => ({ ...(x.data || x), _updatedAt: x.updatedAt || (x.data || x).updatedAt || null }));
+}
+
+/** 情報源の URL・文言 → source_type（official|surfsnow|manual|amedas|other） */
+export function sourceType(src, recordedBy) {
+  const s = String(src || '');
+  if (/surfsnow\.jp/.test(s)) return 'surfsnow';
+  if (/jma\.go\.jp|アメダス/.test(s)) return 'amedas';
+  if (/princehotels|kagura|kandatsu|maiko|ishiuchi|kawaba/i.test(s) && /^https?:/.test(s)) return 'official';
+  if (/手入力|^Mi/.test(s) || (!/^https?:/.test(s) && recordedBy === 'mi')) return 'manual';
+  return 'other'; // 湯沢町観光協会など
+}
+
+const nul = (v) => (v === undefined ? null : v);
+const jstISO = (s) => { if (!s) return null; const t = Date.parse(s); return Number.isNaN(t) ? null : new Date(t + 9 * 36e5).toISOString().slice(0, 19) + '+09:00'; };
+
+export const mapObs = (d) => ({
+  resort: d.resort, area: d.area, new_snow_cm: nul(d.newSnow), new_snow_window: d.newSnowWindow || '', depth_cm: nul(d.depth), depth_diff_cm: nul(d.depthDiff),
+  status: d.status, source_type: sourceType(d.source, d.recordedBy), source: d.source || '', reported_at: d.reportedAt || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
+});
+export const mapLift = (d) => ({
+  resort: d.resort || 'kagura', kind: d.kind, areas: d.areas || [], stated_dir: d.statedDir || '記載なし', decided: d.decided || '不明',
+  lifts: d.lifts || '', period: d.period || '', cause: d.cause || '強風', source: d.source || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
+});
+export const mapCheck = (d) => ({
+  resort: d.resort || 'kagura', result: d.result, checked_at: jstISO(d.checkedAt) || d.checkedAt || '', source: d.source || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
+});
+const MAP = { obs: mapObs, lift: mapLift, liftcheck: mapCheck };
+const ORDER = { obs: (a, b) => (a.resort + a.area).localeCompare(b.resort + b.area), lift: (a, b) => a.resort.localeCompare(b.resort), liftcheck: (a, b) => a.resort.localeCompare(b.resort) };
+
+/**
+ * @param {{obs?:object[], lift?:object[], liftcheck?:object[]}} docs 渡したコレクションだけ置き換える
+ * @returns {string[]} 書いた日付
+ */
+export function writeDaily(outDir, docs, { since } = {}) {
+  const dir = path.join(outDir, 'obs', 'daily');
+  const byDate = new Map();
+  for (const c of COLLECTIONS) for (const d of docs[c] || []) {
+    if (!d.date || (since && d.date < since)) continue;
+    if (!byDate.has(d.date)) byDate.set(d.date, { obs: [], lift: [], liftcheck: [], times: [] });
+    const e = byDate.get(d.date);
+    e[c].push(MAP[c](d));
+    e.times.push(d.updatedAt || d._updatedAt);
+  }
+  fs.mkdirSync(dir, { recursive: true });
+  const written = [];
+  for (const [date, e] of [...byDate].sort()) {
+    const f = path.join(dir, `${date}.json`);
+    let old = {};
+    try { old = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {}
+    const out = { date };
+    for (const c of COLLECTIONS) out[c] = docs[c] ? e[c].sort(ORDER[c]) : old[c] || [];
+    const times = [...e.times, old.recorded_at].map((t) => Date.parse(t)).filter((t) => !Number.isNaN(t)); // 残した欄の時刻も含める
+    out.recorded_at = times.length ? jstISO(new Date(Math.max(...times)).toISOString()) : old.recorded_at || null;
+    const ordered = { date: out.date, recorded_at: out.recorded_at, obs: out.obs, lift: out.lift, liftcheck: out.liftcheck };
+    const text = JSON.stringify(ordered, null, 1) + '\n';
+    if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== text) { fs.writeFileSync(f, text); written.push(date); }
+  }
+  return written;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]]] : a), []));
+  const docs = {};
+  for (const c of COLLECTIONS) if (args[c]) docs[c] = readDocs(fs.readFileSync(args[c], 'utf8'));
+  if (!Object.keys(docs).length) { console.error('--obs / --lift / --liftcheck のどれかを渡してください'); process.exit(1); }
+  const written = writeDaily(path.resolve(args.out || 'data'), docs, { since: args.since });
+  console.log(written.length ? `更新：${written.join(', ')}` : '変更なし');
+}

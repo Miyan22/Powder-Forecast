@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-06",
+ "recorded_at": "2026-12-06T14:25:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "みつまた",
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": 20,
+   "depth_diff_cm": -30,
+   "status": "営業中",
+   "source_type": "other",
+   "source": "https://www.e-yuzawa.gr.jp/sys/ski-print/",
+   "reported_at": "12/06 07:20",
+   "note": "湯沢町観光協会みつまたステーション欄（地点値）。雨・5℃・南の風8m、滑走「一部可能」、「みつまたロープウェーは8時より営業開始いたします。」。備考「昨日からの降雪はありません。」（新雪欄の数値掲載なしのためnewSnowはnull）。積雪は前日50→20cmと大きく減少（雨による沈降・融雪とみられるが情報源の値のまま記録）。depthDiffは記録から計算（12/05同情報源50cm）。",
+   "recorded_by": "claude"
+  },
+  {
+   "resort": "kagura",
+   "area": "全体",
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": null,
+   "depth_diff_cm": null,
+   "status": "取得失敗",
+   "source_type": "surfsnow",
+   "source": "https://surfsnow.jp/guide/htm/r0070we.htm",
+   "reported_at": "",
+   "note": "SURF&SNOWは取得できた版が12/05時点のもので12/06の列なし（最新12/05：平均50cm・差0）。今日の値と確信できないため数値null。公式はbot遮断で読めず。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-06T14:25:00+09:00",
+   "source": "https://www.e-yuzawa.gr.jp/sys/ski-print/",
+   "note": "昼の再確認。観光協会みつまた欄は朝07:20のまま更新なし（雨・5℃・南の風8m・滑走一部可能・「みつまたロープウェーは8時より営業開始いたします。」強風・運休の記載なし）。田代は12/19営業開始予定でオープン前。公式お知らせ（2026winter_open）は12/01付で当日の運行情報なし。SURF&SNOW 12/06は一部滑走可（原因記載なし）。WebSearch（強風 運休 12月6日／みつまたロープウェー 第1高速 風 運転見合わせ）で該当情報なし。日中の運行状況を信頼できる情報源で確認できないため「確認できず」のまま。",
+   "recorded_by": "claude"
+  }
+ ]
+}
