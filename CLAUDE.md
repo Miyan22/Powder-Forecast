@@ -1,7 +1,7 @@
 # CLAUDE.md — スキー場降雪アンサンブル（Powder-Forecast）
 
 湯沢周辺5スキー場（かぐら・神立・舞子・石打丸山・川場）の降雪予報ページ。Open-Meteo をブラウザから直接叩く静的ページで、GitHub Pages（`https://miyan22.github.io/Powder-Forecast/`）で公開している。
-今は1枚の `index.html` を、テスト付き・自動デプロイのプロジェクトに作り直している途中。
+1枚の `index.html` だった旧版を、テスト付き・自動デプロイのプロジェクトに作り直した（2026-12-13 に main を新しい画面へ切り替え。旧版は `legacy/` で見られる）。
 
 **経緯・計算式・データ形式の正は [`docs/HANDOFF.md`](docs/HANDOFF.md)。作業前に該当する節を読むこと。** このファイルはその要約と作業ルール。
 
@@ -44,7 +44,7 @@
 ## リポジトリの構成（現状）
 
 ```
-index.html                 … 新しい画面（src/ui/app.js を読む）。main は Mi の確認後に切り替える。それまで main は旧版
+index.html                 … 新しい画面（src/ui/app.js を読む）。本番
 src/config.js fetch.js physics.js aggregate.js snapshot.js … 計算（旧版と同じ入力・設定で正解値と一致）
 src/ui/*.js style.css      … 画面（タイムライン・日別カード・内訳・1時間・3時間表・設定）
 legacy/index.html          … 旧版の凍結コピー。回帰テストの基準。編集しない
@@ -83,10 +83,10 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 ## 進め方（HANDOFF §9）と現状
 
 1. ✅ 旧版を `legacy/` に保存、回帰テスト（合成データ＋実応答 2026-12-14T0047）
-2. 🔶 実 API で model id・ensemble id・変数の有無を確認 → [`docs/api-check-2026-12-14.md`](docs/api-check-2026-12-14.md)。表への反映は未（ECMWF の上空の扱いを要相談）
+2. ✅ 実 API で model id・ensemble id・変数の有無を確認 → [`docs/api-check-2026-12-14.md`](docs/api-check-2026-12-14.md)
 3. ✅ ロジックをモジュールに分割（回帰テストが通ること）。ECMWF の上空は ecmwf_ifs025 から（Mi 承認済み）
-4. 🔶 画面構成の作り直し（§4）と改善（§3）：ブランチで実装済み、Mi の確認待ち。main への反映は確認後
-5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は作成済み（main に入ってから動く）。verify は実績の方針（6）の後
+4. ✅ 画面構成の作り直し（§4）と改善（§3）。main に反映済み
+5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は 05:23・18:23 JST に動く（実 API での初回の成否を確認すること）。verify は実績の方針（6）の後
 6. 実績データの移行方針をユーザーと決め、`data/obs/` を整備
 7. Muse 向けの `data/latest.json`
 
