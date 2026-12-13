@@ -26,6 +26,7 @@ for (const source of ['synthetic', '2026-12-14T0047']) {
           // 実応答は旧版の取得なので、新しい版だけが使う応答（ECMWF 上空・気圧配置）は無い。無くても表示が崩れないこと
           expect(app.missing.every((u) => /ecmwf_ifs025|pressure_msl/.test(u))).toBe(true);
           expect(await page.textContent('#stamp')).toContain('気圧配置なし');
+          expect(await page.textContent('#stamp')).toMatch(/^0:47 取得/); // 取得時刻は JST（ブラウザのタイムゾーンによらない）
         }
       } finally { await app.close(); }
     });

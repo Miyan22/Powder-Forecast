@@ -13,6 +13,9 @@ import { loadConfig, saveConfig, loadTab, saveTab, loadSnaps, saveSnap, clearSna
 
 const $ = (id) => document.getElementById(id);
 const fetchFn = (u) => fetch(u);
+/** 実時刻 ms → JST の Date（getUTC* で読む。端末のタイムゾーンに依存しない） */
+const jst = (ms = Date.now()) => new Date(ms + 9 * 36e5);
+const hm = (d) => `${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
 
 let cfg = loadConfig();
 let tab = loadTab('kagura');
@@ -29,8 +32,8 @@ const clearCache = () => { for (const k in cache) delete cache[k]; syn = null; }
 function snapInfo() {
   const s = loadSnaps();
   if (!s.length) return '保存した予報はまだありません。';
-  const last = new Date(s[s.length - 1].savedAt);
-  return `保存した予報 ${s.length} 件（最新 ${last.getMonth() + 1}/${last.getDate()} ${last.getHours()}:${String(last.getMinutes()).padStart(2, '0')}）`;
+  const last = jst(s[s.length - 1].savedAt);
+  return `保存した予報 ${s.length} 件（最新 ${last.getUTCMonth() + 1}/${last.getUTCDate()} ${hm(last)}）`;
 }
 
 async function render(force = false) {
@@ -46,8 +49,8 @@ async function render(force = false) {
   const sc = $('tlscroll'), left = sc ? sc.scrollLeft : 0, cl = $('cards') ? $('cards').scrollLeft : 0, y = window.scrollY;
 
   const ok = MODELS.filter((m) => data.models[m.id]?.ok).length, eok = ENS.filter((e) => data.ens[e.key]?.ok);
-  const eM = eok.reduce((n, e) => n + data.ens[e.key].locs[0].mem.length, 0), d = new Date();
-  $('stamp').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} 取得・${ok}/${MODELS.length}モデル・${cfg.ens ? `ENS ${eok.length}系統${eM}メンバー・` : ''}${cfg.method === 'own' ? '自前換算' : 'Open-Meteo snowfall'}${s && s.__err ? '・気圧配置なし' : ''}`;
+  const eM = eok.reduce((n, e) => n + data.ens[e.key].locs[0].mem.length, 0), d = jst();
+  $('stamp').textContent = `${hm(d)} 取得・${ok}/${MODELS.length}モデル・${cfg.ens ? `ENS ${eok.length}系統${eM}メンバー・` : ''}${cfg.method === 'own' ? '自前換算' : 'Open-Meteo snowfall'}${s && s.__err ? '・気圧配置なし' : ''}`;
 
   const sel = Math.min(ui.sel[r.id] ?? 0, r.tiers.length - 1);
   $('out').innerHTML = cfg.view === 'tl'
@@ -139,8 +142,8 @@ $('settings').addEventListener('click', async (e) => {
   else if (id === 'csvout') {
     const all = loadSnaps(); if (!all.length) { $('snapinfo').textContent = '保存した予報がありません。'; return; }
     const blob = new Blob(['﻿' + snapshotsToCSV(all.flatMap((x) => x.snaps))], { type: 'text/csv' });
-    const a = document.createElement('a'), d = new Date();
-    a.href = URL.createObjectURL(blob); a.download = `powder-forecast-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`;
+    const a = document.createElement('a'), d = jst().toISOString();
+    a.href = URL.createObjectURL(blob); a.download = `powder-forecast-${d.slice(0, 10).replace(/-/g, '')}.csv`;
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
   }
   else if (id === 'snapclear') { if (confirm('この端末に保存した予報をすべて消しますか？')) { clearSnaps(); $('snapinfo').textContent = snapInfo(); } }
