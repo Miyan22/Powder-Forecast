@@ -73,3 +73,29 @@ describe('tools/snapshot.mjs', () => {
     expect(writeOutputs(out, none)).toBe(false);
   });
 });
+
+describe('politeFetch', () => {
+  it('同時数を絞り、切断と "Too many concurrent requests" は再試行する', async () => {
+    const { politeFetch } = await import('../../tools/snapshot.mjs');
+    let active = 0, peak = 0;
+    const tries = new Map();
+    const base = async (url) => {
+      active++; peak = Math.max(peak, active);
+      await new Promise((r) => setTimeout(r, 5));
+      active--;
+      const n = (tries.get(url) || 0) + 1; tries.set(url, n);
+      if (url.endsWith('/net') && n === 1) throw new TypeError('fetch failed');
+      if (url.endsWith('/busy') && n <= 2) return new Response(JSON.stringify({ error: true, reason: 'Too many concurrent requests' }), { status: 429 });
+      if (url.endsWith('/dead')) throw new TypeError('fetch failed');
+      return new Response(JSON.stringify({ ok: url }), { status: 200 });
+    };
+    const f = politeFetch(base, { concurrency: 3, retries: 2, sleepFn: async () => {} });
+    const urls = [...Array(10)].map((_, i) => 'u/' + i).concat(['u/net', 'u/busy']);
+    const res = await Promise.all(urls.map((u) => f(u).then((r) => r.json())));
+    expect(res.map((r) => r.ok)).toEqual(urls);
+    expect(peak).toBeLessThanOrEqual(3);
+    expect(tries.get('u/busy')).toBe(3);
+    await expect(f('u/dead')).rejects.toThrow('fetch failed');
+    expect(tries.get('u/dead')).toBe(3);
+  });
+});

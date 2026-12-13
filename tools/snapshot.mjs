@@ -57,6 +57,31 @@ export async function collect({ fetchFn, nowMs, gap = 62000, log = console.log, 
   return { issuedMs: nowMs, ctxs, failed, results, synopticErr };
 }
 
+/**
+ * Node の fetch は同じホストへの同時接続を絞らない（ブラウザは自動で絞る）。Open-Meteo は同時に多いと
+ * "Too many concurrent requests" を返し、接続が切れて "fetch failed" にもなるので、同時数を絞って再試行する。
+ */
+export function politeFetch(baseFetch, { concurrency = 4, retries = 3, wait = (i) => 2000 * (i + 1), sleepFn = sleep } = {}) {
+  let active = 0;
+  const queue = [];
+  const acquire = () => new Promise((res) => { if (active < concurrency) { active++; res(); } else queue.push(res); });
+  const release = () => { const next = queue.shift(); if (next) next(); else active--; };
+  return async (url) => {
+    await acquire();
+    try {
+      for (let i = 0; ; i++) {
+        let res, body;
+        try { res = await baseFetch(url); body = await res.text(); } catch (e) {
+          if (i < retries) { await sleepFn(wait(i)); continue; }
+          throw e;
+        }
+        if (/too many concurrent/i.test(body) && i < retries) { await sleepFn(wait(i)); continue; }
+        return new Response(body, { status: res.status, headers: { 'content-type': 'application/json' } });
+      }
+    } finally { release(); }
+  };
+}
+
 const jstStamp = (ms) => new Date(ms + 9 * H).toISOString();
 
 /** 取得結果をファイルに書く。全スキー場が失敗なら何も書かずに false */
@@ -88,7 +113,7 @@ export function writeOutputs(outDir, { issuedMs, ctxs, failed, results, synoptic
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]]] : a), []));
   const outDir = path.resolve(args.out || 'data');
-  let fetchFn = (url) => fetch(url), nowMs = Date.now(), gap = +(args.gap ?? 62000);
+  let fetchFn = politeFetch((url) => fetch(url)), nowMs = Date.now(), gap = +(args.gap ?? 62000);
   if (args.fixture) {
     const { sourceFetch } = await import('../tests/src/helpers.mjs');
     const sf = sourceFetch(args.fixture);
