@@ -37,7 +37,7 @@ async function fetchUpper(fetchFn, base) {
 /**
  * 1モデル・3地点の毎時データ。戻り値は地点ごとの L：
  * {time, snow, prcp, temp, rh, wz, dz, fl, flSrc, tc, t850, d850, s850, wpa}（wz/dz はエリア標高の風、tc は Kuchera 用の最も暖かい気温、
- *  wpa はエリア標高より上の暖気層の融解エネルギー J/kg、sl は推定雪線 m。上空のデータが無ければ null）
+ *  wpa はエリア標高より上の暖気層の融解エネルギー J/kg、sl は推定雪線 m、prof は気圧面の [高さ m, 気温℃] の列。上空のデータが無ければ null）
  */
 export async function fetchModel(fetchFn, cfg, r, m) {
   const pts = r.tiers.map((_, i) => point(cfg, r, i));
@@ -71,7 +71,7 @@ function parseLoc(loc, wloc, mid, uid, el) {
     return a;
   };
   const L = { time: h.time, snow: g('snowfall'), prcp: g('precipitation'), temp: g('temperature_2m'), rh: g('relative_humidity_2m'),
-    wz: [], dz: [], fl: [], flSrc: [], tc: [], t850: [], d850: [], s850: [], wpa: [], sl: [] };
+    wz: [], dz: [], fl: [], flSrc: [], tc: [], t850: [], d850: [], s850: [], wpa: [], sl: [], prof: [] };
   const lv = LEVELS.map((l) => ({ l, s: wg(`wind_speed_${l}hPa`), d: wg(`wind_direction_${l}hPa`), z: wg(`geopotential_height_${l}hPa`), t: wg(`temperature_${l}hPa`) }));
   const fln = wg('freezing_level_height');
   const i850 = LEVELS.indexOf(850);
@@ -85,6 +85,8 @@ function parseLoc(loc, wloc, mid, uid, el) {
     if (fln[i] != null) { L.fl.push(fln[i]); L.flSrc.push(1); } else { L.fl.push(freezeAt(at)); L.flSrc.push(0); }
     L.wpa.push(meltEnergy(el, at));
     L.sl.push(wh ? snowLine(at, SNOWLINE_T) : null);
+    // 断面図用：気圧面の [高さ, 気温]（低い順）
+    L.prof.push(wh ? at.filter((o) => o.z != null && o.t != null).map((o) => [o.z, o.t]).sort((a, b) => a[0] - b[0]) : null);
     L.t850.push(at[i850].t ?? null); L.d850.push(at[i850].d ?? null); L.s850.push(at[i850].s ?? null);
   });
   return L;

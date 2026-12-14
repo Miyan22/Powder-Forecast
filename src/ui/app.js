@@ -5,6 +5,7 @@ import * as A from '../aggregate.js';
 import { buildSnapshot, snapshotsToCSV } from '../snapshot.js';
 import { esc } from './format.js';
 import { timelineHTML, COLW, LABW, WIDE } from './timeline.js';
+import { sectionHTML } from './section.js';
 import { summaryHTML } from './summary.js';
 import { gridHTML } from './grid.js';
 import { settingsHTML, applySetting } from './settings.js';
@@ -50,7 +51,7 @@ async function render(force = false) {
   if (seq !== renderSeq) return; // 途中で別の描画が始まった
   const ctx = A.makeCtx({ cfg, now: A.nowJ(), r, data: { ...data, synoptic: s && !s.__err ? s : null }, models: MODELS, ens: ENS });
   const keep = lastRendered === r.id;
-  const sc = $('tlscroll'), left = sc ? sc.scrollLeft : 0, cl = $('cards') ? $('cards').scrollLeft : 0, y = window.scrollY;
+  const sc = $('tlscroll'), left = sc ? sc.scrollLeft : 0, cl = $('cards') ? $('cards').scrollLeft : 0, y = window.scrollY, sl0 = $('secscroll') ? $('secscroll').scrollLeft : 0;
 
   const ok = MODELS.filter((m) => data.models[m.id]?.ok).length, eok = ENS.filter((e) => data.ens[e.key]?.ok);
   const eM = eok.reduce((n, e) => n + data.ens[e.key].locs[0].mem.length, 0), d = jst();
@@ -58,16 +59,18 @@ async function render(force = false) {
 
   const sel = Math.min(ui.sel[r.id] ?? 0, r.tiers.length - 1);
   $('out').innerHTML = cfg.view === 'tl'
-    ? summaryHTML(ctx, sel) + timelineHTML(ctx, { sel, openDay: ui.openDay[r.id], openCell: ui.openCell[r.id], ...lay() })
+    ? summaryHTML(ctx, sel) + timelineHTML(ctx, { sel, openDay: ui.openDay[r.id], openCell: ui.openCell[r.id], ...lay() }) + sectionHTML(ctx, sel, lay())
     : gridHTML(ctx);
 
   // 同じスキー場の再描画ではスクロール位置を保つ。初めて開いたスキー場は現在の列へ
   const nsc = $('tlscroll'), cards = $('cards');
-  if (keep) { if (nsc) nsc.scrollLeft = left; if (cards) cards.scrollLeft = cl; window.scrollTo(0, y); }
+  const ssc = $('secscroll');
+  if (keep) { if (nsc) nsc.scrollLeft = left; if (cards) cards.scrollLeft = cl; if (ssc) ssc.scrollLeft = sl0; window.scrollTo(0, y); }
   else if (!ui.scrolled.has(r.id + cfg.view)) {
     ui.scrolled.add(r.id + cfg.view);
     if (nsc) { const k = +nsc.dataset.now, cw = lay().colw; if (k >= 0) nsc.scrollLeft = Math.max(0, k * cw - cw); }
     if (cards) { const t = cards.querySelector('.today'); if (t) cards.scrollLeft = Math.max(0, t.offsetLeft - cards.offsetLeft - 8); }
+    if (ssc) { const k = +ssc.dataset.now, cw = +ssc.dataset.cw; if (k >= 0) ssc.scrollLeft = Math.max(0, (k - 4) * cw); }
   }
   if (ui.flash != null && nsc) { scrollToDay(ui.flash); ui.flash = null; }
   lastRendered = r.id;

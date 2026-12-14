@@ -109,6 +109,27 @@ small{font-size:10px}
 .rk{font-size:10px;line-height:1.25;text-align:left;display:inline-block}.rk b{font-weight:700}.rk .r1{color:#e6c35a}.rk .r2{color:#ff8a6a}
 .gr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-size:14px;font-weight:800;color:#0d1420}.gA{background:#5fd38a}.gB{background:#e6c35a}.gC{background:#ff8a6a}
 
+/* 高さと気温（断面図） */
+.secw{display:flex;align-items:flex-start}
+.secw .scroll{flex:1}
+.secsvg,.secax{display:block}
+.secax{flex:none;background:var(--card)}
+.sax{fill:var(--sub);font-size:10px;text-anchor:end}
+.stick{stroke:#56657d}
+.stn{fill:var(--sub);font-size:10px}.stn.on{fill:var(--ink);font-weight:700}
+.sday{stroke:rgba(13,20,32,.55);stroke-width:1.2}
+.sdt{fill:var(--ink);font-size:12px;font-weight:700}.sdw{fill:var(--sub);font-size:10px;font-weight:500}
+.stier{stroke:rgba(13,20,32,.75);stroke-width:1;stroke-dasharray:2 3}.stier.on{stroke:#0d1420;stroke-width:1.6;stroke-dasharray:none}
+.sfl{fill:none;stroke:#0d1420;stroke-width:1.6;stroke-dasharray:4 3}
+.ssl{fill:none;stroke:#ffd166;stroke-width:2.4;filter:drop-shadow(0 0 1px #0d1420)}
+.sbase{stroke:var(--line)}
+.snow-now{stroke:var(--acc);stroke-width:1.5}
+.slg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 12px 12px;font-size:11px;color:var(--sub)}
+.cbw{display:block;width:100%;max-width:340px}
+.cbar{display:block;width:100%;height:8px;border-radius:4px}
+.cbl{display:flex;justify-content:space-between;margin-top:2px}
+.lgi{display:inline-flex;align-items:center;gap:4px}.lgi svg{border-radius:2px}
+
 /* 内訳・1時間表のパネル */
 .panel{border-top:1px solid var(--line);padding-bottom:8px;scroll-margin-top:8px}
 .ph2{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;padding:10px 12px 4px}.ph2 h3{font-size:16px;margin:0}.ph2 .close{margin-left:auto;min-height:44px;padding:4px 14px}

@@ -559,3 +559,46 @@ export function windTable(ctx, t0) {
     return { day, cells, worst: any ? worst : null };
   });
 }
+
+// ---------- 時間×高さの断面（気温）：断面図用 ----------
+/** 断面図の高さの格子（海抜 m） */
+export const SECTION_Z = Array.from({ length: 28 }, (_, i) => 300 + i * 100); // 300〜3000m（それより下は一部のモデルの最下層より低い）
+/**
+ * 詳細エリア ti の断面：3時間ごと・高さ 100m ごとに、各モデルの気圧面の気温を線形内挿してモデルの重みで平均。
+ * 戻り値 {times:[t], zs, T:[[℃|null]]（times×zs）, fl:[m], sl:[m], sn:[cm], rn:[mm]（その時刻までの3時間）}
+ * 気圧面の範囲の外（地表より下・600hPa より上）は null。
+ */
+export function section(ctx, ti, step = 3) {
+  return memo(ctx, 'section' + ti + '_' + step, () => {
+    const f = timelineFrame(ctx); if (!f) return null;
+    const mp = ensHourly(ctx, ti), zs = SECTION_Z;
+    const last = Math.max(...mp.keys());
+    const times = [];
+    for (let t = f.days[0] + step * H; t <= last; t += step * H) times.push(t);
+    const T = times.map(() => zs.map(() => [0, 0]));
+    const ix = new Map(times.map((t, k) => [t, k]));
+    for (const m of ctx.models) {
+      if (!useM(ctx, m)) continue; const L = okLocs(ctx, m, ti); if (!L || !L.prof) continue;
+      L.time.forEach((ts, i) => {
+        const t = tnum(ts), k = ix.get(t); if (k == null) return;
+        const pr = L.prof[i]; if (!pr || pr.length < 2) return;
+        const w = W(ctx, m, t); if (!w) return;
+        let j = 0;
+        zs.forEach((z, q) => {
+          if (z < pr[0][0] || z > pr[pr.length - 1][0]) return;
+          while (j < pr.length - 2 && pr[j + 1][0] < z) j++;
+          const [z0, t0] = pr[j], [z1, t1] = pr[j + 1];
+          const v = z1 === z0 ? t0 : t0 + (t1 - t0) * (z - z0) / (z1 - z0);
+          T[k][q][0] += w * v; T[k][q][1] += w;
+        });
+      });
+    }
+    const sum3 = (t, key) => { let s = 0; for (let h = 0; h < step; h++) { const o = mp.get(t - h * H); if (o && o[key]) s += o[key]; } return s; };
+    return {
+      times, zs, step,
+      T: T.map((row) => row.map(([s, w]) => (w ? s / w : null))),
+      fl: times.map((t) => mp.get(t)?.fl ?? null), sl: times.map((t) => mp.get(t)?.sl ?? null),
+      sn: times.map((t) => sum3(t, 'snow')), rn: times.map((t) => sum3(t, 'rain')),
+    };
+  });
+}

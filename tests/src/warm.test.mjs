@@ -79,3 +79,24 @@ describe('推定雪線（+1℃ の高さ）', () => {
     expect(d14.morning.snowLine).toBeGreaterThan(1700);
   });
 });
+
+describe('断面（時間×高さの気温）', () => {
+  it('3時間ごと・300〜3000m の格子。12/14 0時のかぐら上空は 1700m が +、2500m が −、雪線と 0℃高度もそろう', async () => {
+    const sf = sourceFetch('2026-12-14T0047');
+    const r = RESORTS[0];
+    const data = await loadResort(sf.fetch, mergeConfig({}), r, { models: MODELS, ens: ENS, synoptic: false });
+    const ctx = A.makeCtx({ cfg: mergeConfig({}), now: A.nowJ(sf.now), r, data, models: MODELS, ens: ENS });
+    const s = A.section(ctx, 0);
+    expect(s.zs[0]).toBe(300);
+    expect(s.zs.at(-1)).toBe(3000);
+    expect(s.times[1] - s.times[0]).toBe(3 * 36e5);
+    const k = s.times.findIndex((t) => new Date(t).toISOString().startsWith('2026-12-14T00'));
+    const at = (z) => s.T[k][s.zs.indexOf(z)];
+    expect(at(1700)).toBeGreaterThan(0);
+    expect(at(2500)).toBeLessThan(0);
+    expect(s.sl[k]).toBeGreaterThan(1700);
+    expect(s.fl[k]).toBeGreaterThan(s.sl[k]);
+    // 気温は高いほど低い（この時刻は逆転なし）
+    expect(at(1000)).toBeGreaterThan(at(2000));
+  });
+});
