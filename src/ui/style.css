@@ -154,3 +154,43 @@ summary{cursor:pointer;padding:12px;color:var(--sub);font-size:14px;min-height:4
 .note.sub{margin-top:8px;color:var(--ink)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 footer{padding:0 max(3vw,12px) 24px;color:var(--sub);font-size:12px}
+
+sup.fn{font-size:9px;color:var(--sub);margin-left:2px;vertical-align:super}
+.mfoot{margin:6px 10px 2px;font-size:11px;line-height:1.5}
+.models td.err{white-space:normal;text-align:left;font-size:12px}
+.models td.barc{text-align:left}
+@media (max-width:600px){.models td,.models th{padding:5px 4px;font-size:12.5px}.models .barc{display:none}.models th{line-height:1.2;vertical-align:bottom}}
+
+/* PC（幅 1024px 以上）：中央寄せで横に広く使う。スマホの見た目は変えない */
+@media (min-width:1024px){
+  header,#navs,main,footer{max-width:1600px;margin-inline:auto}
+  header{padding:22px 28px 8px}
+  #navs{display:flex;align-items:center;gap:8px;padding:0 28px}
+  #navs nav{padding:6px 0 10px}
+  #viewbar{margin-left:auto}
+  nav button{padding:8px 18px;font-size:16px}
+  main{padding:0 28px 36px;max-width:1600px}
+  /* 日別カード：横スクロールをやめて全部並べる */
+  .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);overflow-x:auto;scroll-snap-type:none}
+  .dc{width:auto;padding:10px 12px}
+  .dc .big{font-size:34px}
+  /* タイムライン：列を広げたぶん文字も大きく */
+  .tlt td,.tlt th{font-size:15.5px}
+  .tlt .lab{font-size:13.5px;padding-left:12px}.tlt .lab small{font-size:11px}
+  .tlt td small{font-size:11.5px}
+  .tlt td.snr small{font-size:11px}.tlt td.flr small{font-size:10.5px}
+  .tlt .ph{font-size:13.5px}.tlt .dh{font-size:17px}
+  .bar1 b{width:34px}.bar1 em{font-size:13.5px}
+  .tlt .wn{font-size:11.5px}
+  /* 内訳・1時間表は読みやすい幅に */
+  .panel .ph2,.panel .scroll,.panel .ensb{max-width:1100px}
+  /* 3時間表：エリアのカードを横に並べる */
+  #out:has(> section.tier){display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:14px;align-items:start;margin-top:12px}
+  #out > section.tier{margin:0}
+  /* 見方・設定は2段組み */
+  #setbody{columns:2 460px;column-gap:16px}
+  #setbody > *{break-inside:avoid}
+  #help .hb2{columns:2 460px;column-gap:28px}
+  #help .hb2 > *{break-inside:avoid}
+  footer{padding:12px 28px 28px}
+}

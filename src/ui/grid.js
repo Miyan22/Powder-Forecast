@@ -16,16 +16,21 @@ function tierCard(ctx, ti) {
   const sum = g.sum.map((s) => `<div class="${s.past ? 'past' : ''}"><span>${s.label}</span><b>${s.value == null ? '—' : s.value.toFixed(0)}<small> cm</small></b><span>幅 ${s.lo != null ? `${s.lo.toFixed(0)}〜${s.hi.toFixed(0)}` : '—'}</span></div>`).join('');
   const rows = g.rows.map((rw) => `<tr><td>${mdw(rw.day)}</td>${rw.cells.map((c) => (c ? `<td class="${c.past ? 'p ' : ''}${cls3(c.v)}">${c.v.toFixed(1)}</td>` : '<td></td>')).join('')}
     <td class="day${rw.split ? ' split' : ''}"><b>${rw.total.toFixed(0)}${rw.partial ? '*' : ''}</b><small>${rw.hi == null ? '—' : rw.lo.toFixed(0) + '–' + rw.hi.toFixed(0)}${rw.split ? ' 割れ' : ''}</small><small>${rw.nModels ? rw.nModels + 'モデル' : ''}</small></td></tr>`).join('');
+  // 取得に使った model id が既定と違う・上空を別の id から取ったモデルは、名前に ※n を付けて表の下に注記（表の幅を広げない）
+  const foot = [];
   const mrows = g.models.map((m) => {
     if (!m.ok) return `<tr><td>${esc(m.name)}</td><td colspan="5" class="err">取得失敗: ${esc(m.err)}</td></tr>`;
-    const ids = [m.usedId !== m.id ? m.usedId : '', m.upperId && m.upperId !== m.usedId ? '上空 ' + m.upperId : ''].filter(Boolean).join('・');
-    return `<tr><td>${esc(m.name)}${m.used ? '' : ' <span class="note">(除外)</span>'}${ids ? ` <span class="note">${esc(ids)}</span>` : ''}</td>${m.vals.map((v) => `<td>${f1(v)}</td>`).join('')}<td style="text-align:left"><span class="bar" style="width:${Math.min(120, (m.v72 || 0) * 2)}px"></span></td></tr>`;
+    const ids = [m.usedId !== m.id ? `雪は ${m.usedId}` : '', m.upperId && m.upperId !== m.usedId ? `上空の風・気温は ${m.upperId}` : ''].filter(Boolean);
+    let mark = '';
+    if (ids.length) { foot.push(`※${foot.length + 1} ${esc(m.name)}：${esc(ids.join('、'))} から取得`); mark = `<sup class="fn">※${foot.length}</sup>`; }
+    return `<tr><td>${esc(m.name)}${mark}${m.used ? '' : ' <span class="note">(除外)</span>'}</td>${m.vals.map((v) => `<td>${f1(v)}</td>`).join('')}<td class="barc"><span class="bar" style="width:${Math.min(120, (m.v72 || 0) * 2)}px"></span></td></tr>`;
   }).join('');
+  const footHTML = foot.length ? `<p class="note mfoot">${foot.join('<br>')}</p>` : '';
   return `<section class="tier card"><div class="th"><h2>${esc(p.name)}</h2><span class="el">代表標高 ${esc(p.el)}m・${esc(p.range)}</span></div>
   <div class="sum">${sum}</div>
   <div class="scroll"><table class="grid"><thead><tr><th>日付</th>${HOURS.map((h) => `<th>${h}時</th>`).join('')}<th class="day">日計</th></tr></thead><tbody>${rows}</tbody></table></div>
   ${g.wind ? windBlock(ctx, g.wind) : ''}
-  <details><summary>モデル別の合計（cm）</summary><div class="scroll"><table class="models"><thead><tr><th>モデル</th><th>過去24h</th><th>昨夕〜今朝</th><th>翌朝9時</th><th>24h</th><th>72h</th><th></th></tr></thead><tbody>${mrows}</tbody></table></div></details></section>`;
+  <details><summary>モデル別の合計（cm）</summary><div class="scroll"><table class="models"><thead><tr><th>モデル</th><th>過去<br>24h</th><th>昨夕〜<br>今朝</th><th>翌朝<br>9時</th><th>24h</th><th>72h</th><th class="barc"></th></tr></thead><tbody>${mrows}</tbody></table></div>${footHTML}</details></section>`;
 }
 
 function windBlock(ctx, wt) {

@@ -64,3 +64,39 @@ for (const source of ['synthetic', '2026-12-14T0047']) {
     });
   });
 }
+
+describe('PC（幅 1440px）', () => {
+  it('中央寄せで横にはみ出さず、日別カードは1列に並び、タイムラインの列が広がる。3時間表はエリアが横に並ぶ', async () => {
+    const app = await openApp({ source: '2026-12-14T0047', viewport: { width: 1440, height: 900 } });
+    try {
+      const { page } = app;
+      await waitApp(page, RESORTS[0].name);
+      expect(await overflow(page)).toBe(0);
+      const tops = await page.$$eval('#cards .dc', (els) => [...new Set(els.map((e) => e.getBoundingClientRect().top))]);
+      expect(tops).toHaveLength(1);
+      expect(await page.$eval('#tlscroll col:nth-child(2)', (e) => e.style.width)).toBe('68px');
+      const [t, v] = await page.$$eval('#tabs, #viewbar', (els) => els.map((e) => e.getBoundingClientRect().top));
+      expect(Math.abs(t - v)).toBeLessThan(4);
+      await page.click('#viewbar button[data-v="grid"]');
+      await page.waitForSelector('section.tier');
+      const xs = await page.$$eval('section.tier', (els) => els.map((e) => e.getBoundingClientRect().left));
+      expect(new Set(xs).size).toBeGreaterThan(1);
+      expect(await overflow(page)).toBe(0);
+      expect(app.errors).toEqual([]);
+    } finally { await app.close(); }
+  });
+});
+
+it('3時間表のモデル別の合計は 360px に収まる（id の注記は表の下）', async () => {
+  const app = await openApp({ source: 'synthetic' });
+  try {
+    const { page } = app;
+    await waitApp(page, RESORTS[0].name);
+    await page.click('#viewbar button[data-v="grid"]');
+    const d = page.locator('section.tier details').first();
+    await d.locator('summary').click();
+    const [sw, cw] = await d.locator('.scroll').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+    expect(sw).toBeLessThanOrEqual(cw);
+    expect(await d.locator('.mfoot').textContent()).toMatch(/※1 .+から取得/);
+  } finally { await app.close(); }
+});

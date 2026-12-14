@@ -7,6 +7,8 @@ import { breakdownHTML } from './breakdown.js';
 
 const H = A.H;
 export const COLW = 52, LABW = 78;
+/** PC（幅 1024px 以上）は列を広げる */
+export const WIDE = { colw: 68, labw: 124 };
 /** 整数に丸める（旧版の「-0」表示は 0 にする） */
 const int = (v) => String(Math.round(v) || 0);
 const PAT_SHORT = { winter: '冬型', weakWinter: '弱冬', warm: '暖気', east: '東', other: '他' };
@@ -96,7 +98,8 @@ export function timelineHTML(ctx, ui) {
   ].join('');
 
   const cols = pers.cols.length;
-  const table = `<div class="scroll" id="tlscroll" data-now="${nowCol}"><table class="tlt" style="width:${LABW + COLW * cols}px"><colgroup><col style="width:${LABW}px">${pers.cols.map(() => `<col style="width:${COLW}px">`).join('')}</colgroup>
+  const cw = ui.colw || COLW, lw = ui.labw || LABW;
+  const table = `<div class="scroll" id="tlscroll" data-now="${nowCol}"><table class="tlt" style="width:${lw + cw * cols}px"><colgroup><col style="width:${lw}px">${pers.cols.map(() => `<col style="width:${cw}px">`).join('')}</colgroup>
     <thead><tr><th class="lab corner"></th>${head}</tr></thead>
     <tbody>${ovRows}
     <tr class="phr"><th scope="row" class="lab small">棒の上端<br>＝${ov.mx}cm/mm</th>${pers.cols.map((col, k) => `<td class="ph${sep(col.i)}${k === nowCol ? ' nowc' : ''}">${k === nowCol ? '▼' : ''}${A.PERIOD_NAMES[col.i]}</td>`).join('')}</tr>

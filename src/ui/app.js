@@ -4,7 +4,7 @@ import { loadResort, fetchSynoptic } from '../fetch.js';
 import * as A from '../aggregate.js';
 import { buildSnapshot, snapshotsToCSV } from '../snapshot.js';
 import { esc } from './format.js';
-import { timelineHTML, COLW, LABW } from './timeline.js';
+import { timelineHTML, COLW, LABW, WIDE } from './timeline.js';
 import { summaryHTML } from './summary.js';
 import { gridHTML } from './grid.js';
 import { settingsHTML, applySetting } from './settings.js';
@@ -36,6 +36,10 @@ function snapInfo() {
   return `保存した予報 ${s.length} 件（最新 ${last.getUTCMonth() + 1}/${last.getUTCDate()} ${hm(last)}）`;
 }
 
+// PC（幅 1024px 以上）はタイムラインの列を広げる。幅が境をまたいだら描き直す
+const wideMQ = window.matchMedia('(min-width:1024px)');
+const lay = () => (wideMQ.matches ? WIDE : { colw: COLW, labw: LABW });
+
 async function render(force = false) {
   const seq = ++renderSeq;
   const r = RESORTS.find((x) => x.id === tab) || RESORTS[0];
@@ -54,7 +58,7 @@ async function render(force = false) {
 
   const sel = Math.min(ui.sel[r.id] ?? 0, r.tiers.length - 1);
   $('out').innerHTML = cfg.view === 'tl'
-    ? summaryHTML(ctx, sel) + timelineHTML(ctx, { sel, openDay: ui.openDay[r.id], openCell: ui.openCell[r.id] })
+    ? summaryHTML(ctx, sel) + timelineHTML(ctx, { sel, openDay: ui.openDay[r.id], openCell: ui.openCell[r.id], ...lay() })
     : gridHTML(ctx);
 
   // 同じスキー場の再描画ではスクロール位置を保つ。初めて開いたスキー場は現在の列へ
@@ -62,7 +66,7 @@ async function render(force = false) {
   if (keep) { if (nsc) nsc.scrollLeft = left; if (cards) cards.scrollLeft = cl; window.scrollTo(0, y); }
   else if (!ui.scrolled.has(r.id + cfg.view)) {
     ui.scrolled.add(r.id + cfg.view);
-    if (nsc) { const k = +nsc.dataset.now; if (k >= 0) nsc.scrollLeft = Math.max(0, k * COLW - COLW); }
+    if (nsc) { const k = +nsc.dataset.now, cw = lay().colw; if (k >= 0) nsc.scrollLeft = Math.max(0, k * cw - cw); }
     if (cards) { const t = cards.querySelector('.today'); if (t) cards.scrollLeft = Math.max(0, t.offsetLeft - cards.offsetLeft - 8); }
   }
   if (ui.flash != null && nsc) { scrollToDay(ui.flash); ui.flash = null; }
@@ -76,7 +80,7 @@ async function render(force = false) {
 function scrollToDay(day) {
   const nsc = $('tlscroll'); if (!nsc) return;
   const th = nsc.querySelector(`th[data-day="${day}"]`); if (!th) return;
-  nsc.scrollTo({ left: Math.max(0, th.offsetLeft - LABW), behavior: 'smooth' });
+  nsc.scrollTo({ left: Math.max(0, th.offsetLeft - lay().labw), behavior: 'smooth' });
   nsc.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   th.classList.add('flash'); setTimeout(() => th.classList.remove('flash'), 1200);
 }
@@ -86,6 +90,7 @@ function settingsUI() {
 }
 
 const rerender = () => render().catch((e) => { $('stamp').textContent = 'エラー: ' + e.message; console.error(e); });
+wideMQ.addEventListener('change', () => rerender());
 
 // ---- 操作 ----
 $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.id; saveTab(tab); rerender(); });
