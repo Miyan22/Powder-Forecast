@@ -119,7 +119,7 @@ export function hourlyHTML(ctx, sel, od) {
     return `<tr class="${t <= now ? 'pp' : ''}"><td>${h}時</td><td class="ic">${icon(o.snow || 0, o.rain || 0)}</td><td class="${scls((o.snow || 0) * 3)}">${(o.snow || 0) >= 0.05 ? o.snow.toFixed(1) : '-'}</td><td>${(o.rain || 0) >= 0.05 ? o.rain.toFixed(1) : '-'}</td>`
       + `<td style="${tcol(o.temp)}">${o.temp == null ? '' : o.temp.toFixed(1)}</td><td>${o.rh == null ? '' : Math.round(o.rh)}</td><td>${o.temp != null && o.rh != null ? wetbulb(o.temp, o.rh).toFixed(1) : ''}</td>`
       + `<td>${windCell(o.w, o.d, lv && selArea ? lv[selArea] ?? 0 : 0)}</td><td class="${o.fl != null && o.fl >= el ? 'flw' : ''}">${o.fl == null ? '—' : fmtFL(o.fl)}</td><td>${o.t850 == null ? '' : o.t850.toFixed(1)}</td>`
-      + `<td>${w ? `${w.rain ? '<span class="wn">雨</span>' : ''}${w.plus ? '<span class="wn">＋℃</span>' : ''}` : ''}</td>`
+      + `<td>${w ? `${w.rain ? '<span class="wn">雨</span>' : ''}${w.plus ? '<span class="wn">＋℃</span>' : ''}` : ''}${o.melt != null && o.melt >= 0.5 ? '<span class="wn wm">上空暖</span>' : ''}</td>`
       + `${r.wind ? `<td>${lv ? `<span class="rk">${AREAS.map(([a, , sn]) => `${sn.slice(0, 1)} <b class="r${lv[a] ?? 0}">${RK[lv[a] ?? 0]}</b>`).join(' ')}</span>` : '<small>営業外</small>'}</td>` : ''}</tr>`;
   }).join('');
   return `<div class="panel" id="panel"><div class="ph2"><h3>${mdw(od)} 1時間ごと</h3><span class="el">${esc(point(cfg, r, sel).name)}（${esc(el)}m）・各行はその時刻から1時間</span><button type="button" class="close" data-day="${od}">閉じる</button></div>

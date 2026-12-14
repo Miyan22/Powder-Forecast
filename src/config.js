@@ -91,6 +91,7 @@ export const DEF = {
   ens: true, ensW: Object.fromEntries(ENS.map((e) => [e.key, e.w])), pthr: 5, pts: {},
   // ここから新しい項目（HANDOFF §3）
   windSlr: false, windV0: 8, // 風による雪水比の減衰（初期値オフ）
+  warm: true, warmLo: 5.6, warmHi: 13.2, // 上空の暖気で雪が溶ける判定（Bourgouin 2000 の境。J/kg。Mi 承認で初期値オン、境は仮）
   autoSave: true, // 表示した予報をブラウザに保存
 };
 

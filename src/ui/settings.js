@@ -22,9 +22,12 @@ export function settingsHTML(cfg, snapInfo) {
       <label>雨雪判別に使う温度 ${sel('tmode', [['wb', '湿球温度（気温＋湿度）'], ['t', '気温のみ']], cfg.tmode)}</label>
       <label>完全に雪になる温度 ℃ ${num('tsnow', cfg.tsnow, 0.5)}</label>
       <label>完全に雨になる温度 ℃ ${num('train', cfg.train, 0.5)}</label>
+      <label>上空の暖気で雨にする ${chk('warm', cfg.warm)}</label>
+      <label>溶け始める暖気の強さ J/kg ${num('warmLo', cfg.warmLo, 0.1)}</label>
+      <label>全部雨になる暖気の強さ J/kg ${num('warmHi', cfg.warmHi, 0.1)}</label>
       <label>風で雪水比を減らす ${chk('windSlr', cfg.windSlr)}</label>
       <label>減らし始める風速 m/s ${num('windV0', cfg.windV0, 1)}</label>
-      <p class="note">自前換算：降水量(mm) × 雪の割合 × 雪水比 ÷ 10 = cm。降水量の初期値は3エリアの平均を共通で使います（モデルは地形をならしているので、マスごとの差は標高差を表さない）。標高補正は「100m 高いごとに降水量を何%増やすか」。風の減衰は、エリアの高さの風が設定値を超えたら 雪水比 × max(0.6, 1 − 0.03×(風−設定値))。どれも実績で決める値です。</p>`),
+      <p class="note">自前換算：降水量(mm) × 雪の割合 × 雪水比 ÷ 10 = cm。降水量の初期値は3エリアの平均を共通で使います（モデルは地形をならしているので、マスごとの差は標高差を表さない）。標高補正は「100m 高いごとに降水量を何%増やすか」。風の減衰は、エリアの高さの風が設定値を超えたら 雪水比 × max(0.6, 1 − 0.03×(風−設定値))。上空の暖気：エリアの高さより上に 0℃を超える層があると、地上が氷点下でも雪は落ちる途中で溶けます。各モデルの気圧面の気温から、エリアの高さより上の 0℃を超える部分の「融解エネルギー」（Bourgouin 2000）を出し、溶け始める値以下なら影響なし、全部雨になる値以上なら全部雨、間は直線で雪を減らします（既定 5.6・13.2 は同論文の雪／混じり／雨の境）。アンサンブルは上空の気温を取っていないので対象外。どれも実績で決める値です。</p>`),
     grp('モデルと重み', `
       <div class="scroll"><table class="models"><thead><tr><th>モデル</th><th>〜36h</th><th>72h〜</th><th>降水×</th></tr></thead><tbody>${MODELS.map((m) => `<tr><td>${esc(m.name)}</td><td><input type="number" step="0.5" min="0" data-w="${m.id}" value="${esc(cfg.weights[m.id])}" class="sm" aria-label="${esc(m.name)} 36時間まで"></td><td><input type="number" step="0.5" min="0" data-wl="${m.id}" value="${esc(cfg.wlong[m.id])}" class="sm" aria-label="${esc(m.name)} 72時間から"></td><td><input type="number" step="0.05" min="0" data-b="${m.id}" value="${esc(cfg.bias[m.id])}" class="sm" aria-label="${esc(m.name)} 降水補正"></td></tr>`).join('')}</tbody></table></div>
       <p class="note">0で除外。重みは36時間先までが左、72時間先からが右、その間は直線。データのない時刻は残りのモデルで配り直します。「降水×」はそのモデルの降水量に掛ける補正係数。ECMWF IFS は雪を 9km 版（ecmwf_ifs）、上空の風・気温を 25km 版（ecmwf_ifs025）から取ります。</p>`),
@@ -55,8 +58,8 @@ export function settingsHTML(cfg, snapInfo) {
 export function applySetting(cfg, t) {
   const id = t.id, d = t.dataset;
   if (['method', 'tmode', 'prMode', 'slrMode'].includes(id)) cfg[id] = t.value;
-  else if (['orog', 'slr0', 'slr10', 'tsnow', 'train', 'pthr', 'windV0'].includes(id)) cfg[id] = +t.value;
-  else if (id === 'windSlr' || id === 'autoSave') cfg[id] = t.checked;
+  else if (['orog', 'slr0', 'slr10', 'tsnow', 'train', 'pthr', 'windV0', 'warmLo', 'warmHi'].includes(id)) cfg[id] = +t.value;
+  else if (id === 'windSlr' || id === 'autoSave' || id === 'warm') cfg[id] = t.checked;
   else if (id === 'ens') { cfg.ens = t.checked; return 'refetch'; }
   else if (d.thr) { const [k, f] = d.thr.split('.'); cfg.thr[k][f] = +t.value; }
   else if (d.w) cfg.weights[d.w] = +t.value;

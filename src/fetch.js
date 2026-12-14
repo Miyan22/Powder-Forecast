@@ -1,7 +1,7 @@
 // Open-Meteo からの取得（HANDOFF §1.2, §1.3）。DOM に依存しない（ブラウザと Node の両方で使う）。
 // URL の組み立ては旧版と同じ順・同じパラメータにしている（保存した応答をテストで再生できるように）。
 import { LEVELS, SYNOPTIC, point } from './config.js';
-import { windAt, freezeAt } from './physics.js';
+import { windAt, freezeAt, meltEnergy } from './physics.js';
 
 const FORECAST = 'https://api.open-meteo.com/v1/forecast?';
 const ENSEMBLE = 'https://ensemble-api.open-meteo.com/v1/ensemble?';
@@ -36,7 +36,8 @@ async function fetchUpper(fetchFn, base) {
 
 /**
  * 1モデル・3地点の毎時データ。戻り値は地点ごとの L：
- * {time, snow, prcp, temp, rh, wz, dz, fl, flSrc, tc, t850, d850, s850}（wz/dz はエリア標高の風、tc は Kuchera 用の最も暖かい気温）
+ * {time, snow, prcp, temp, rh, wz, dz, fl, flSrc, tc, t850, d850, s850, wpa}（wz/dz はエリア標高の風、tc は Kuchera 用の最も暖かい気温、
+ *  wpa はエリア標高より上の暖気層の融解エネルギー J/kg。上空のデータが無ければ null）
  */
 export async function fetchModel(fetchFn, cfg, r, m) {
   const pts = r.tiers.map((_, i) => point(cfg, r, i));
@@ -70,7 +71,7 @@ function parseLoc(loc, wloc, mid, uid, el) {
     return a;
   };
   const L = { time: h.time, snow: g('snowfall'), prcp: g('precipitation'), temp: g('temperature_2m'), rh: g('relative_humidity_2m'),
-    wz: [], dz: [], fl: [], flSrc: [], tc: [], t850: [], d850: [], s850: [] };
+    wz: [], dz: [], fl: [], flSrc: [], tc: [], t850: [], d850: [], s850: [], wpa: [] };
   const lv = LEVELS.map((l) => ({ l, s: wg(`wind_speed_${l}hPa`), d: wg(`wind_direction_${l}hPa`), z: wg(`geopotential_height_${l}hPa`), t: wg(`temperature_${l}hPa`) }));
   const fln = wg('freezing_level_height');
   const i850 = LEVELS.indexOf(850);
@@ -82,6 +83,7 @@ function parseLoc(loc, wloc, mid, uid, el) {
     for (const o of at) if (o.t != null && o.z != null && o.z >= el) mx = mx == null ? o.t : Math.max(mx, o.t);
     L.tc.push(mx);
     if (fln[i] != null) { L.fl.push(fln[i]); L.flSrc.push(1); } else { L.fl.push(freezeAt(at)); L.flSrc.push(0); }
+    L.wpa.push(meltEnergy(el, at));
     L.t850.push(at[i850].t ?? null); L.d850.push(at[i850].d ?? null); L.s850.push(at[i850].s ?? null);
   });
   return L;

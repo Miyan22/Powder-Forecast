@@ -98,12 +98,13 @@ describe.each(sources)('src と旧版の一致: %s', (source) => {
 
   it('保存していない URL を要求しない', () => { expect(fx.missing).toEqual([]); });
 
+  // 旧版に無い新しい判定（上空の暖気で雨にする）は切って比べる
   it.each(Object.keys(VARIANTS))('設定 %s', (v) => {
     const { __resorts, ...patch } = VARIANTS[v];
     const golden = JSON.parse(fs.readFileSync(goldenPath(source, v), 'utf8'));
     for (const rid of Object.keys(golden)) {
       const G = golden[rid], r = RESORTS.find((x) => x.id === rid);
-      const ctx = A.makeCtx({ cfg: mergeConfig(patch), now: G.now, r, data: loaded[rid], models: MODELS_LEGACY, ens: ENS });
+      const ctx = A.makeCtx({ cfg: mergeConfig({ ...patch, warm: false }), now: G.now, r, data: loaded[rid], models: MODELS_LEGACY, ens: ENS });
       const at = `${v}/${rid}`;
       // 取得状況
       const fetchNew = Object.fromEntries(MODELS_LEGACY.map((m) => { const d = ctx.data.models[m.id]; return [m.id, d.ok ? { used: d.locs.used } : { err: d.err }]; }));

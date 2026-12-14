@@ -1,7 +1,7 @@
 // 集計（HANDOFF §2, §3）。旧版 legacy/index.html の計算を、設定・現在時刻・データを引数で受け取る形に移したもの。
 // 足し算の順序まで旧版と同じにしている（回帰テストで正解値と一致させるため）。
 import { point, AREAS, OPEN } from './config.js';
-import { snowFrac, snowOwn, wetbulb, riskLevel, snowPattern } from './physics.js';
+import { snowFrac, snowOwn, meltFrac, wetbulb, riskLevel, snowPattern } from './physics.js';
 import { tnum } from './fetch.js';
 
 export const H = 36e5;
@@ -60,11 +60,15 @@ const omSnow = (L, i) => {
   if (!p) return 0;
   return s0 * (L.pa[i] ?? 0) / p * b;
 };
+/** モデル1つ・1時刻の、上空の暖気で溶ける割合（cfg.warm が無効、または上空のデータが無ければ 0） */
+export const meltAt = (cfg, L, i) => meltFrac(cfg, L.wpa ? L.wpa[i] : null);
+/** モデル1つ・1時刻の雪の割合（地上の判別 ×（1 − 上空で溶ける割合）） */
+export const sfAt = (cfg, L, i) => snowFrac(cfg, L.temp[i], L.rh[i]) * (1 - meltAt(cfg, L, i));
 /** モデル1つ・1時刻の雪（cm） */
 export const snowAt = (cfg, L, i) => (cfg.method === 'om' ? omSnow(L, i)
-  : snowOwn(cfg, pr(L, i), L.temp[i], L.rh[i], L.tc ? L.tc[i] : null, cfg.windSlr && L.wz ? L.wz[i] : null));
+  : snowOwn(cfg, pr(L, i), L.temp[i], L.rh[i], L.tc ? L.tc[i] : null, cfg.windSlr && L.wz ? L.wz[i] : null, meltAt(cfg, L, i)));
 /** モデル1つ・1時刻の雨（mm） */
-export const rainAt = (cfg, L, i) => { const p = pr(L, i), T = L.temp[i]; return p == null || T == null ? null : p * (1 - snowFrac(cfg, T, L.rh[i])); };
+export const rainAt = (cfg, L, i) => { const p = pr(L, i), T = L.temp[i]; return p == null || T == null ? null : p * (1 - sfAt(cfg, L, i)); };
 
 const okLocs = (ctx, m, ti) => { const D = ctx.data.models[m.id]; if (!D || !D.ok) return null; const L = D.locs[ti]; return L && L.time ? L : null; };
 
@@ -182,11 +186,12 @@ export function ensHourly(ctx, ti) {
       if (!useM(ctx, m)) continue; const L = okLocs(ctx, m, ti); if (!L) continue;
       L.time.forEach((ts, i) => {
         const t = tnum(ts), w = W(ctx, m, t); if (!w) return;
-        const a = acc.get(t) || { sn: 0, snw: 0, rn: 0, rnw: 0, tp: 0, tpw: 0, rh: 0, rhw: 0, fl: 0, flw: 0, fls: [], t8: 0, t8w: 0, u8: 0, v8: 0 };
+        const a = acc.get(t) || { sn: 0, snw: 0, rn: 0, rnw: 0, tp: 0, tpw: 0, rh: 0, rhw: 0, fl: 0, flw: 0, fls: [], t8: 0, t8w: 0, u8: 0, v8: 0, ml: 0, mlw: 0 };
         const p = pr(L, i), T = L.temp[i], rh = L.rh[i];
         const sv = snowAt(cfg, L, i);
         if (sv != null) { a.sn += w * sv; a.snw += w; }
-        if (p != null && T != null) { a.rn += w * p * (1 - snowFrac(cfg, T, rh)); a.rnw += w; }
+        if (p != null && T != null) { a.rn += w * p * (1 - sfAt(cfg, L, i)); a.rnw += w; }
+        const ml = meltAt(cfg, L, i); if (L.wpa && L.wpa[i] != null) { a.ml += w * ml; a.mlw += w; }
         if (T != null) { a.tp += w * T; a.tpw += w; }
         if (rh != null) { a.rh += w * rh; a.rhw += w; }
         const fz = L.fl && L.fl[i]; if (fz != null) { a.fl += w * fz; a.flw += w; a.fls.push(fz); }
@@ -202,7 +207,8 @@ export function ensHourly(ctx, ti) {
       out.set(t, { snow: a.snw ? a.sn / a.snw : null, rain: a.rnw ? a.rn / a.rnw : null, temp: a.tpw ? a.tp / a.tpw : null, rh: a.rhw ? a.rh / a.rhw : null,
         w: x ? x.w : null, d: x ? x.d : null, fl: a.flw ? a.fl / a.flw : null,
         flLo: a.fls.length > 1 ? Math.min(...a.fls) : null, flHi: a.fls.length > 1 ? Math.max(...a.fls) : null,
-        t850: a.t8w ? a.t8 / a.t8w : null, d850: a.u8 || a.v8 ? (Math.atan2(a.u8, a.v8) * 180 / Math.PI + 360) % 360 : null });
+        t850: a.t8w ? a.t8 / a.t8w : null, d850: a.u8 || a.v8 ? (Math.atan2(a.u8, a.v8) * 180 / Math.PI + 360) % 360 : null,
+        melt: a.mlw ? a.ml / a.mlw : null }); // melt：上空の暖気で溶ける割合（モデルの重み付き平均）
     }
     return out;
   });
@@ -293,7 +299,7 @@ export function periods(ctx, ti) {
       L.time.forEach((ts, ix) => {
         const t = tnum(ts); if (t - H < t0) return;
         const p = pr(L, ix), T = L.temp[ix], rh = L.rh[ix]; if (p == null || T == null) return;
-        const sv = snowAt(cfg, L, ix), rv = p * (1 - snowFrac(cfg, T, rh));
+        const sv = snowAt(cfg, L, ix), rv = p * (1 - sfAt(cfg, L, ix));
         const k = pk(t - H), a = MPm.get(k) || new Map(), o = a.get(m.id) || { sn: 0, rn: 0, n: 0 };
         o.sn += sv || 0; o.rn += rv; o.n++; a.set(m.id, o); MPm.set(k, a);
       });

@@ -36,10 +36,48 @@ export function windSlrFactor(cfg, wind) {
   return wind > v0 ? Math.max(0.6, 1 - 0.03 * (wind - v0)) : 1;
 }
 
-/** 自前換算の雪（cm）＝ 降水mm × 雪の割合 × 雪水比 ÷ 10 */
-export function snowOwn(cfg, p, t, rh, tcol, wind = null) {
+/** 自前換算の雪（cm）＝ 降水mm × 雪の割合 ×（1 − 上空の暖気で溶ける割合）× 雪水比 ÷ 10 */
+export function snowOwn(cfg, p, t, rh, tcol, wind = null, melt = 0) {
   if (p == null || t == null) return null;
-  return p * snowFrac(cfg, t, rh) * slrOf(cfg, t, tcol, wind) / 10;
+  return p * snowFrac(cfg, t, rh) * (1 - (melt || 0)) * slrOf(cfg, t, tcol, wind) / 10;
+}
+
+/**
+ * エリア標高より上の暖気層の「融解エネルギー」（正の面積、J/kg。Bourgouin 2000）。
+ * lv：気圧面の [{z, t}]（海抜 m・℃）。標高 el の気温は気圧面から内挿（地上気温は使わない）。
+ * 0℃を超える部分だけを g × ∫ T/(T+273.15) dz で積分する。気圧面が2つ未満なら null。
+ */
+export function meltEnergy(el, lv) {
+  const pts = lv.filter((o) => o.z != null && o.t != null).sort((a, b) => a.z - b.z);
+  if (pts.length < 2 || pts[pts.length - 1].z <= el) return null;
+  // el の気温（範囲より下なら一番下の面の気温を使う）
+  let prof;
+  if (el <= pts[0].z) prof = [{ z: el, t: pts[0].t }, ...pts];
+  else {
+    const k = pts.findIndex((o) => o.z > el);
+    const a = pts[k - 1], b = pts[k];
+    prof = [{ z: el, t: a.t + (b.t - a.t) * (el - a.z) / (b.z - a.z) }, ...pts.slice(k)];
+  }
+  let pa = 0;
+  for (let i = 1; i < prof.length; i++) {
+    const a = prof[i - 1], b = prof[i];
+    if (a.t <= 0 && b.t <= 0) continue;
+    let dz = b.z - a.z, tm;
+    if (a.t > 0 && b.t > 0) tm = (a.t + b.t) / 2;
+    else { const hot = Math.max(a.t, b.t); dz *= hot / (hot - Math.min(a.t, b.t)); tm = hot / 2; } // 0℃をまたぐ区間は暖かい側だけ
+    pa += 9.80665 * tm / (tm + 273.15) * dz;
+  }
+  return pa;
+}
+
+/**
+ * 上空の暖気で雪が溶ける割合（0〜1）。cfg.warm が有効なとき、融解エネルギーが warmLo 以下で 0、warmHi 以上で 1、間は直線。
+ * 既定の 5.6・13.2 J/kg は Bourgouin（2000）の「雪／混じり／雨」の境。地上付近の冷たい層で再凍結（凍雨・凍雨氷）しても雪とは数えない。
+ */
+export function meltFrac(cfg, pa) {
+  if (!cfg.warm || pa == null) return 0;
+  const lo = +cfg.warmLo, hi = +cfg.warmHi;
+  return pa <= lo ? 0 : pa >= hi ? 1 : (pa - lo) / (hi - lo);
 }
 
 /**
