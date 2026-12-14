@@ -65,6 +65,8 @@ export const LEVELS = [1000, 975, 950, 925, 900, 850, 800, 700, 600];
 export const AREAS = [['tashiro', '田代', '田代'], ['upper', 'かぐら上部', '上部'], ['mitsu', 'みつまた', 'みつ']];
 /** 営業時間（この間の時刻だけ運休リスクを判定） */
 export const OPEN = [8, 17];
+/** 推定雪線に使う気温（℃）。+1℃ の高さ（仮。実績で決める） */
+export const SNOWLINE_T = 1;
 
 /**
  * 気圧配置の指標（HANDOFF §3-4）。GFS の格子点値。

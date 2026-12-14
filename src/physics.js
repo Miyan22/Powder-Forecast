@@ -97,6 +97,14 @@ export function freezeAt(lv) {
   return Math.max(0, a.z + (0 - a.t) / g);
 }
 
+/**
+ * 推定雪線（海抜 m）：気圧面の気温が thr℃（既定 +1℃）になる高さ。これより下は雨・みぞれ、上は雪の目安。
+ * 上空に暖かい層がある（逆転）ときは一番高い所（その下は落ちる途中で溶けるため）。求め方は freezeAt と同じ。
+ */
+export function snowLine(lv, thr = 1) {
+  return freezeAt(lv.map((o) => ({ z: o.z, t: o.t == null ? null : o.t - thr })));
+}
+
 /** 気圧面の風を高さ el に内挿（u,v で線形、範囲外は端の面）。lv：[{z, s, d}]。戻り値 [風速, 風向（来る向き°）] */
 export function windAt(el, lv) {
   const pts = lv.filter((o) => o.z != null && o.s != null && o.d != null).sort((a, b) => a.z - b.z);

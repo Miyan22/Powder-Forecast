@@ -71,6 +71,9 @@ async function render(force = false) {
   }
   if (ui.flash != null && nsc) { scrollToDay(ui.flash); ui.flash = null; }
   lastRendered = r.id;
+  // 見通しの開閉は覚えておく（スマホでは閉じておきたい人もいるため）
+  const ol = document.querySelector('#out details.ol');
+  if (ol) { ol.open = localStorage.getItem('pf-outlook-open') !== '0'; ol.addEventListener('toggle', () => localStorage.setItem('pf-outlook-open', ol.open ? '1' : '0')); }
 
   if (cfg.autoSave && ok) {
     try { if (saveSnap(r.id, buildSnapshot(ctx, { issuedMs: Date.now() }))) { const el = $('snapinfo'); if (el) el.textContent = snapInfo(); } } catch (e) { console.warn('snapshot', e); }

@@ -1,6 +1,6 @@
 // 上空の暖気で雪を雨にする判定（Bourgouin 2000 の融解エネルギー）。2026-12-13 夜、かぐら上部で地上は氷点下の予報なのに雨だった件
 import { describe, it, expect } from 'vitest';
-import { meltEnergy, meltFrac, snowOwn } from '../../src/physics.js';
+import { meltEnergy, meltFrac, snowOwn, snowLine } from '../../src/physics.js';
 import { MODELS, ENS, RESORTS, mergeConfig } from '../../src/config.js';
 import { loadResort } from '../../src/fetch.js';
 import * as A from '../../src/aggregate.js';
@@ -57,5 +57,25 @@ describe('実データ 2026-12-14 0:47 取得：12/13 夜のかぐら', () => {
     expect(on.rn).toBeGreaterThan(1.5);
     // みつまた（900m）はほぼ全部雨
     expect(night(true, 2).sn).toBeLessThan(0.1);
+  });
+});
+
+describe('推定雪線（+1℃ の高さ）', () => {
+  it('+1℃ をまたぐ高さ。上空に暖かい層があれば一番高い所', () => {
+    expect(snowLine([{ z: 1000, t: 3 }, { z: 2000, t: -1 }])).toBeCloseTo(1500, 6);
+    // 1000m −1℃・1500m +3℃・2500m −5℃：+1℃ をまたぐのは 1250m と 1750m → 高い方
+    expect(snowLine([{ z: 1000, t: -1 }, { z: 1500, t: 3 }, { z: 2500, t: -5 }])).toBeCloseTo(1750, 6);
+  });
+  it('実データ：12/13 夜のかぐらは雪線が上部（1700m）より上、翌日の午後には下がる', async () => {
+    const sf = sourceFetch('2026-12-14T0047');
+    const r = RESORTS[0];
+    const data = await loadResort(sf.fetch, mergeConfig({}), r, { models: MODELS, ens: ENS, synoptic: false });
+    const ctx = A.makeCtx({ cfg: mergeConfig({}), now: A.nowJ(sf.now), r, data, models: MODELS, ens: ENS });
+    const col = (day, i) => A.periods(ctx, 0).cols.find((c) => c.c && new Date(c.d).toISOString().startsWith(day) && c.i === i).c;
+    expect(col('2026-12-13', 2).sl).toBeGreaterThan(1700);
+    expect(col('2026-12-13', 2).slWet).toBe(true);
+    expect(col('2026-12-14', 1).sl).toBeLessThan(1000);
+    const d14 = A.dailySummary(ctx, 0).find((d) => new Date(d.d).toISOString().startsWith('2026-12-14'));
+    expect(d14.morning.snowLine).toBeGreaterThan(1700);
   });
 });

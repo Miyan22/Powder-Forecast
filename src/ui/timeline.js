@@ -86,6 +86,8 @@ export function timelineHTML(ctx, ui) {
     row('最低 ℃', (c) => ({ html: c.tmin == null ? '' : int(c.tmin), style: tcol(c.tmin) })),
     row('湿度 %', (c) => (c.rhn ? Math.round(c.rh / c.rhn) : '—')),
     row(`0℃高度 m<small>時間帯の最高</small>`, (c) => ({ html: c.fl == null ? '—' : `${fmtFL(c.fl)}${c.flLo != null ? `<small>${fmtFL(c.flLo)}–${fmtFL(c.flHi)}</small>` : ''}`, cls: 'flr' + (c.fl != null && c.fl >= el ? ' flw' : '') })),
+    // 推定雪線：+1℃ の高さ。これより下は雨・みぞれの目安。橙＝このエリアより上（このエリアは雨）、薄字＝降水がほぼ無い時間帯
+    row(`雪線 m<small>降水時・+1℃の高さ</small>`, (c) => ({ html: c.sl == null ? '—' : fmtFL(c.sl), cls: (c.sl != null && c.sl >= el ? 'flw' : '') + (c.sl != null && !c.slWet ? ' dimv' : '') })),
     row('上空 ℃<small>約1500m・850hPa</small>', (c) => ({ html: c.t850 == null ? '—' : int(c.t850), cls: c.t850 == null ? '' : c.t850 <= -6 ? 't8c' : c.t850 <= -3 ? 't8m' : 't8w' })),
     row('雪の型', (c) => (c.pattern ? `<span class="pt ${c.pattern}">${PAT_SHORT[c.pattern]}</span>` : '—')),
     row('警戒<small>雪の後の雨・＋℃</small>', (c) => (c.warn ? `${c.warn.rain ? '<span class="wn">雨</span>' : ''}${c.warn.plus ? '<span class="wn">＋℃</span>' : ''}` : '')),
@@ -121,12 +123,12 @@ export function hourlyHTML(ctx, sel, od) {
     const lv = rk.get(t), w = warn.get(t);
     return `<tr class="${t <= now ? 'pp' : ''}"><td>${h}時</td><td class="ic">${icon(o.snow || 0, o.rain || 0)}</td><td class="${scls((o.snow || 0) * 3)}">${(o.snow || 0) >= 0.05 ? o.snow.toFixed(1) : '-'}</td><td>${(o.rain || 0) >= 0.05 ? o.rain.toFixed(1) : '-'}</td>`
       + `<td style="${tcol(o.temp)}">${o.temp == null ? '' : o.temp.toFixed(1)}</td><td>${o.rh == null ? '' : Math.round(o.rh)}</td><td>${o.temp != null && o.rh != null ? wetbulb(o.temp, o.rh).toFixed(1) : ''}</td>`
-      + `<td>${windCell(o.w, o.d, lv && selArea ? lv[selArea] ?? 0 : 0)}</td><td class="${o.fl != null && o.fl >= el ? 'flw' : ''}">${o.fl == null ? '—' : fmtFL(o.fl)}</td><td>${o.t850 == null ? '' : o.t850.toFixed(1)}</td>`
+      + `<td>${windCell(o.w, o.d, lv && selArea ? lv[selArea] ?? 0 : 0)}</td><td class="${o.fl != null && o.fl >= el ? 'flw' : ''}">${o.fl == null ? '—' : fmtFL(o.fl)}</td><td class="${o.sl != null && o.sl >= el ? 'flw' : ''}">${o.sl == null ? '—' : fmtFL(o.sl)}</td><td>${o.t850 == null ? '' : o.t850.toFixed(1)}</td>`
       + `<td>${w ? `${w.rain ? '<span class="wn">雨</span>' : ''}${w.plus ? '<span class="wn">＋℃</span>' : ''}` : ''}${o.melt != null && o.melt >= 0.5 ? '<span class="wn wm">上空暖</span>' : ''}</td>`
       + `${r.wind ? `<td>${lv ? `<span class="rk">${AREAS.map(([a, , sn]) => `${sn.slice(0, 1)} <b class="r${lv[a] ?? 0}">${RK[lv[a] ?? 0]}</b>`).join(' ')}</span>` : '<small>営業外</small>'}</td>` : ''}</tr>`;
   }).join('');
   return `<div class="panel" id="panel"><div class="ph2"><h3>${mdw(od)} 1時間ごと</h3><span class="el">${esc(point(cfg, r, sel).name)}（${esc(el)}m）・各行はその時刻から1時間</span><button type="button" class="close" data-day="${od}">閉じる</button></div>
-  <div class="scroll"><table class="htab"><thead><tr><th>時刻</th><th>天気</th><th>雪cm</th><th>雨mm</th><th>気温℃</th><th>湿度%</th><th>湿球℃</th><th>風m/s</th><th>0℃高度</th><th>850hPa℃</th><th>警戒</th>${r.wind ? '<th>リスク</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  <div class="scroll"><table class="htab"><thead><tr><th>時刻</th><th>天気</th><th>雪cm</th><th>雨mm</th><th>気温℃</th><th>湿度%</th><th>湿球℃</th><th>風m/s</th><th>0℃高度</th><th>雪線</th><th>850hPa℃</th><th>警戒</th>${r.wind ? '<th>リスク</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 export const LEGEND = `<span><i style="background:${SNOWC}"></i>雪</span><span><i style="background:${RAINC}"></i>雨</span>`;

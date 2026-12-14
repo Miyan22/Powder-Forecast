@@ -13,7 +13,8 @@ for (const source of ['synthetic', '2026-12-14T0047']) {
         const { page } = app;
         await waitApp(page, RESORTS[0].name);
         const text = await page.textContent('#out');
-        for (const w of ['朝イチ', '滑走中', '信頼度', '5cm以上', '0℃高度', '雪の型', '運休リスク', '東西気圧差']) expect(text).toContain(w);
+        for (const w of ['朝イチ', '滑走中', '信頼度', '5cm以上', '0℃高度', '雪線', '雪の型', '運休リスク', '東西気圧差', '見通し']) expect(text).toContain(w);
+        expect(await page.locator('.ol .olr').count()).toBeGreaterThanOrEqual(5);
         expect(await page.locator('#cards .dc').count()).toBeGreaterThanOrEqual(7);
         expect(await overflow(page)).toBe(0);
         for (const r of RESORTS.slice(1)) {

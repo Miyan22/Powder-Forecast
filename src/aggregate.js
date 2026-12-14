@@ -178,7 +178,7 @@ export function ensStats(ea, pthr) {
     rn50: wq(ea, 'rn', 0.5), prob: ea.filter((o) => o.v >= +pthr).reduce((s, o) => s + o.w, 0) / tw };
 }
 
-/** 毎時の重み付き平均：Map<t,{snow,rain,temp,rh,w,d,fl,flLo,flHi,t850,d850}> */
+/** 毎時の重み付き平均：Map<t,{snow,rain,temp,rh,w,d,fl,flLo,flHi,t850,d850,melt,sl}> */
 export function ensHourly(ctx, ti) {
   return memo(ctx, 'eh' + ti, () => {
     const acc = new Map(), cfg = ctx.cfg;
@@ -186,7 +186,7 @@ export function ensHourly(ctx, ti) {
       if (!useM(ctx, m)) continue; const L = okLocs(ctx, m, ti); if (!L) continue;
       L.time.forEach((ts, i) => {
         const t = tnum(ts), w = W(ctx, m, t); if (!w) return;
-        const a = acc.get(t) || { sn: 0, snw: 0, rn: 0, rnw: 0, tp: 0, tpw: 0, rh: 0, rhw: 0, fl: 0, flw: 0, fls: [], t8: 0, t8w: 0, u8: 0, v8: 0, ml: 0, mlw: 0 };
+        const a = acc.get(t) || { sn: 0, snw: 0, rn: 0, rnw: 0, tp: 0, tpw: 0, rh: 0, rhw: 0, fl: 0, flw: 0, fls: [], t8: 0, t8w: 0, u8: 0, v8: 0, ml: 0, mlw: 0, sl: 0, slw: 0 };
         const p = pr(L, i), T = L.temp[i], rh = L.rh[i];
         const sv = snowAt(cfg, L, i);
         if (sv != null) { a.sn += w * sv; a.snw += w; }
@@ -195,6 +195,7 @@ export function ensHourly(ctx, ti) {
         if (T != null) { a.tp += w * T; a.tpw += w; }
         if (rh != null) { a.rh += w * rh; a.rhw += w; }
         const fz = L.fl && L.fl[i]; if (fz != null) { a.fl += w * fz; a.flw += w; a.fls.push(fz); }
+        const sl = L.sl && L.sl[i]; if (sl != null) { a.sl += w * sl; a.slw += w; }
         const t8 = L.t850 && L.t850[i]; if (t8 != null) { a.t8 += w * t8; a.t8w += w; }
         const d8 = L.d850 && L.d850[i], s8 = L.s850 && L.s850[i];
         if (d8 != null && s8 != null) { const rr = d8 * Math.PI / 180; a.u8 += w * s8 * Math.sin(rr); a.v8 += w * s8 * Math.cos(rr); }
@@ -208,7 +209,8 @@ export function ensHourly(ctx, ti) {
         w: x ? x.w : null, d: x ? x.d : null, fl: a.flw ? a.fl / a.flw : null,
         flLo: a.fls.length > 1 ? Math.min(...a.fls) : null, flHi: a.fls.length > 1 ? Math.max(...a.fls) : null,
         t850: a.t8w ? a.t8 / a.t8w : null, d850: a.u8 || a.v8 ? (Math.atan2(a.u8, a.v8) * 180 / Math.PI + 360) % 360 : null,
-        melt: a.mlw ? a.ml / a.mlw : null }); // melt：上空の暖気で溶ける割合（モデルの重み付き平均）
+        melt: a.mlw ? a.ml / a.mlw : null, // melt：上空の暖気で溶ける割合（モデルの重み付き平均）
+        sl: a.slw ? a.sl / a.slw : null }); // sl：推定雪線 m
     }
     return out;
   });
@@ -261,7 +263,8 @@ const gradeOf = (R) => (R <= 0.35 ? 'A' : R <= 0.7 ? 'B' : 'C');
 
 /**
  * 詳細エリア ti の時間帯ごとの集計。戻り値 {cols:[{d,i,key,c,grade,ens,past}], byKey}
- * c：{sn,rn,tmax,tmin,rh,rhn,w,wd,lv,n,end,fl,flLo,flHi,t850,d850,pattern,warn}
+ * c：{sn,rn,tmax,tmin,rh,rhn,w,wd,lv,n,end,fl,flLo,flHi,t850,d850,pattern,warn,sl,slWet}
+ * sl：推定雪線（降水のある時間はその量で重み付けした平均、降水がほぼ無ければ単純平均。slWet＝降水時の値か）
  */
 export function periods(ctx, ti) {
   return memo(ctx, 'periods' + ti, () => {
@@ -272,11 +275,12 @@ export function periods(ctx, ti) {
       if (t - H < t0) continue;
       const k = pk(t - H);
       const c = P.get(k) || { sn: 0, rn: 0, tmax: null, tmin: null, rh: 0, rhn: 0, w: null, wd: null, lv: null, n: 0, end: 0, fl: null, flLo: null, flHi: null,
-        t8s: 0, t8w: 0, t8min: null, d8u: 0, d8v: 0, warn: null };
+        t8s: 0, t8w: 0, t8min: null, d8u: 0, d8v: 0, warn: null, slp: 0, slpw: 0, sls: 0, sln: 0 };
       c.sn += o.snow || 0; c.rn += o.rain || 0; c.n++; c.end = Math.max(c.end, t);
       if (o.temp != null) { c.tmax = c.tmax == null ? o.temp : Math.max(c.tmax, o.temp); c.tmin = c.tmin == null ? o.temp : Math.min(c.tmin, o.temp); }
       if (o.rh != null) { c.rh += o.rh; c.rhn++; }
       if (o.fl != null && (c.fl == null || o.fl > c.fl)) { c.fl = o.fl; c.flLo = o.flLo; c.flHi = o.flHi; }
+      if (o.sl != null) { const pp = (o.snow || 0) + (o.rain || 0); c.sls += o.sl; c.sln++; if (pp >= 0.05) { c.slp += o.sl * pp; c.slpw += pp; } }
       if (o.w != null && (c.w == null || o.w > c.w)) { c.w = o.w; c.wd = o.d; }
       const x = rk.get(t);
       if (x) { c.lv = c.lv || { tashiro: 0, upper: 0, mitsu: 0 }; for (const [a] of AREAS) c.lv[a] = Math.max(c.lv[a], x[a] ?? 0); }
@@ -291,6 +295,8 @@ export function periods(ctx, ti) {
       c.t850 = c.t8w ? c.t8s / c.t8w : null;
       c.d850 = c.d8u || c.d8v ? (Math.atan2(c.d8u, c.d8v) * 180 / Math.PI + 360) % 360 : null;
       c.pattern = snowPattern(c.d850, c.t850);
+      c.slWet = c.slpw >= 0.3;
+      c.sl = c.slWet ? c.slp / c.slpw : c.sln ? c.sls / c.sln : null;
     }
     // 信頼度用：モデルごとの時間帯の量
     const MPm = new Map();
@@ -381,12 +387,14 @@ export function dailySummary(ctx, ti) {
       const day = { d };
       for (const w of Object.keys(DAY_WINDOWS)) {
         const [from, to] = windowRange(d, w), hrs = DAY_WINDOWS[w].hours;
-        let mean = 0, n = 0, t8s = 0, t8w = 0;
+        let mean = 0, n = 0, t8s = 0, t8w = 0, slp = 0, slpw = 0;
         for (let t = from + H; t <= to; t += H) {
           const o = mp.get(t); if (!o) continue;
           mean += o.snow || 0; n++;
           // 降雪時の 850hPa：雪の量で重み付け
           if (o.t850 != null && (o.snow || 0) > 0) { t8s += o.t850 * o.snow; t8w += o.snow; }
+          // 降水時の推定雪線：降水量で重み付け（雪 cm は雪水比 10 前後なのでほぼ mm 相当として足す）
+          const pp = (o.snow || 0) + (o.rain || 0); if (o.sl != null && pp >= 0.05) { slp += o.sl * pp; slpw += pp; }
         }
         // モデルごとの窓の合計（そろっているモデルだけ）→ 中央値と幅
         const tots = [];
@@ -401,7 +409,7 @@ export function dailySummary(ctx, ti) {
         const median = tots.length ? (tots.length % 2 ? tots[(tots.length - 1) / 2] : (tots[tots.length / 2 - 1] + tots[tots.length / 2]) / 2) : null;
         day[w] = { mean: n ? mean : null, complete: n === hrs, past: to <= ctx.now, ens: ensStats(ensFilter(winEns[w].get(d), hrs), cfg.pthr),
           median, lo: tots.length > 1 ? tots[0] : null, hi: tots.length > 1 ? tots[tots.length - 1] : null, nModels: tots.length,
-          t850: t8w ? t8s / t8w : null };
+          t850: t8w ? t8s / t8w : null, snowLine: slpw >= 0.3 ? slp / slpw : null };
       }
       // パウダー判定（HANDOFF §3-5）：朝イチ新雪のモデル中央値と、降雪時の 850hPa 気温
       day.powder = powderJudge(day.morning.median, day.morning.t850);

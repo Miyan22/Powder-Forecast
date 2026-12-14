@@ -3,6 +3,7 @@ import * as A from '../aggregate.js';
 import { point, AREAS } from '../config.js';
 import { PATTERN_LABEL } from '../physics.js';
 import { esc, DOW, amt, RK, gradeChip } from './format.js';
+import { outlook, fmtT, fmtW } from '../outlook.js';
 
 export function summaryHTML(ctx, sel) {
   const { r, cfg, now } = ctx, days = A.dailySummary(ctx, sel), p = point(cfg, r, sel), today = A.dayOf(now);
@@ -25,5 +26,19 @@ export function summaryHTML(ctx, sel) {
       <span class="lb">滑走中</span><span class="mid">${s.mean == null ? '—' : amt(s.mean)}<small>cm</small></span>
       <span class="bd2">${badges}</span>${risk}</button>`;
   }).join('');
-  return `<section class="sumrow" aria-label="日別サマリー"><div class="sh"><b>日別</b><span>${esc(p.name)}（${esc(p.el)}m）・朝イチ＝前日15時〜8時・滑走中＝8〜15時・*は期間の一部だけ</span></div><div class="cards" id="cards">${cards}</div></section>`;
+  return `<section class="sumrow" aria-label="日別サマリー"><div class="sh"><b>日別</b><span>${esc(p.name)}（${esc(p.el)}m）・朝イチ＝前日15時〜8時・滑走中＝8〜15時・*は期間の一部だけ</span></div><div class="cards" id="cards">${cards}</div>${outlookHTML(ctx, sel)}</section>`;
+}
+
+const MARK_CLS = { '◎': 'm2', '○': 'm1', '△': 'm0', '?': 'mq' };
+/** 日ごとの見通し（ひとこと）。今日以降の日。行をタップでタイムラインのその日へ */
+export function outlookHTML(ctx, sel) {
+  const today = A.dayOf(ctx.now);
+  const rows = outlook(ctx, sel).filter((o) => o.d >= today).map((o) => {
+    const x = new Date(o.d);
+    const sub = `朝5時→昼 ${fmtT(o.t5)}→${fmtT(o.t12)}℃・風 ${fmtW(o.w5)}→${fmtW(o.w12)}m/s`;
+    return `<button type="button" class="olr" data-goto="${o.d}"><span class="old">${x.getUTCMonth() + 1}/${x.getUTCDate()}<small>${DOW[x.getUTCDay()]}</small></span>`
+      + `<span class="olm ${MARK_CLS[o.mark]}" title="${o.markLabel}">${o.mark}</span><span class="olt">${esc(o.text)}<small>${sub}</small></span></button>`;
+  }).join('');
+  if (!rows) return '';
+  return `<details class="ol" open><summary>見通し<small>◎期待できる・○ふつう・△渋い・?まだ分からない（規則で作る仮の文。見方に説明）</small></summary><div class="olb">${rows}</div></details>`;
 }

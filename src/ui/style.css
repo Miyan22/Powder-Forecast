@@ -57,6 +57,16 @@ small{font-size:10px}
 .wn{background:#6b4a1d;color:#ffd9a6}
 .rk2{margin-top:4px;background:#1b2638;color:var(--sub);font-weight:500}.rk2 small{margin-left:4px}.rk2.r1{color:#e6c35a;background:#3a3317}.rk2.r2{color:#ff8a6a;background:#47221b;font-weight:700}
 
+/* 見通し（ひとこと） */
+.ol{margin:4px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ol summary{padding:10px 12px;font-weight:700;cursor:pointer;min-height:44px}.ol summary small{display:block;font-weight:500;color:var(--sub);font-size:11px}
+.olb{display:flex;flex-direction:column}
+.olr{display:grid;grid-template-columns:46px 26px 1fr;gap:6px;align-items:start;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 12px;min-height:44px;width:100%;font-size:14px;line-height:1.4}
+.olr:hover{background:#17233a}
+.old{font-weight:700}.old small{color:var(--sub);font-weight:500;margin-left:3px;font-size:11px}
+.olm{font-size:17px;font-weight:700;text-align:center;line-height:1.2}.olm.m2{color:var(--snow)}.olm.m1{color:#e6c35a}.olm.m0{color:var(--sub)}.olm.mq{color:#8fa1bb}
+.olt small{display:block;color:var(--sub);font-size:11.5px;margin-top:1px}
+
 /* タイムライン */
 .tlt{border-collapse:separate;border-spacing:0;table-layout:fixed}
 .tlt td,.tlt th{padding:5px 2px;overflow:hidden;text-align:center;font-size:14px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:500}
@@ -84,6 +94,7 @@ small{font-size:10px}
 .tlt .dayrow td{font-size:13px;line-height:1.2}.tlt .dayrow b{font-size:15px;padding:0 5px;border-radius:5px}.tlt .dayrow small{display:block;color:var(--sub)}
 .tlt td small{display:block;font-size:10px;color:var(--sub)}
 .tlt td.snr small{font-size:9px;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}
+.tlt .dimv{opacity:.45}
 .tlt td.flr small{font-size:8.5px;letter-spacing:-.04em;white-space:nowrap}
 .tlt .ic svg{width:24px;height:24px;display:block;margin:auto}
 .tlt .pt{font-size:11px;padding:1px 4px}
@@ -174,6 +185,8 @@ sup.fn{font-size:9px;color:var(--sub);margin-left:2px;vertical-align:super}
   .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);overflow-x:auto;scroll-snap-type:none}
   .dc{width:auto;padding:10px 12px}
   .dc .big{font-size:34px}
+  .olb{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+  .olr{font-size:15px}
   /* タイムライン：列を広げたぶん文字も大きく */
   .tlt td,.tlt th{font-size:15.5px}
   .tlt .lab{font-size:13.5px;padding-left:12px}.tlt .lab small{font-size:11px}
