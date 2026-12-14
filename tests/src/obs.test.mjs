@@ -55,13 +55,16 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
   const obs = [
     line({ date: '2026-12-04', resort: 'kagura', area: 'みつまた', depth: 50, depthDiff: 0, newSnow: 2, status: '営業中', source: 'https://www.e-yuzawa.gr.jp/sys/ski-print/', reportedAt: '12/04 07:13', note: 'a', recordedBy: 'mi' }, '2026-12-04T00:08:56Z'),
     line({ date: '2026-12-04', resort: 'kagura', area: 'かぐら上部', depth: null, newSnow: 5, status: '営業中', source: 'Mi（手入力）', recordedBy: 'mi' }, '2026-12-04T00:08:50Z'),
+    line({ date: '2026-12-14', resort: 'kagura', area: 'かぐら上部', status: '休業中', precipType: '雨', precipTypeTopM: 1700, precipTypeWindow: '12/13夜〜12/14朝', source: 'Mi（手入力）：かぐらライブカメラの目視', recordedBy: 'mi' }, '2026-12-13T19:30:00Z'),
     line({ date: '2026-12-05', resort: 'kagura', area: '全体', depth: 50, depthDiff: 0, newSnow: null, status: '営業中', source: 'https://surfsnow.jp/guide/htm/r0070we.htm', recordedBy: 'claude' }, '2026-12-05T00:22:43Z'),
   ].join('\n');
   const check = [line({ date: '2026-12-04', result: '確認できず', checkedAt: '2026-12-04T14:25:00+09:00', source: 's', note: 'n', recordedBy: 'claude' }, '2026-12-04T05:22:29Z')].join('\n');
 
   it('HANDOFF §5.3 の形で日ごとに書き、渡さなかったコレクションは既存の値を残す', () => {
     const out = tmp();
-    expect(writeDaily(out, { obs: readDocs(obs), lift: [], liftcheck: readDocs(check) })).toEqual(['2026-12-04', '2026-12-05']);
+    expect(writeDaily(out, { obs: readDocs(obs), lift: [], liftcheck: readDocs(check) })).toEqual(['2026-12-04', '2026-12-05', '2026-12-14']);
+    const rain = JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-14.json'), 'utf8')).obs[0];
+    expect(rain).toMatchObject({ status: '休業中', precip_type: '雨', precip_type_top_m: 1700, precip_type_window: '12/13夜〜12/14朝', source_type: 'manual', new_snow_cm: null });
     const d = JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-04.json'), 'utf8'));
     expect(Object.keys(d)).toEqual(['date', 'recorded_at', 'obs', 'lift', 'liftcheck']);
     expect(d.recorded_at).toBe('2026-12-04T14:22:29+09:00');
@@ -71,11 +74,12 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
     expect(writeDaily(out, { obs: readDocs(obs) })).toEqual([]);
     expect(JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-04.json'), 'utf8')).liftcheck).toHaveLength(1);
     // since より前の日は触らない
-    expect(writeDaily(out, { obs: readDocs(obs).map((o) => ({ ...o, note: 'changed' })) }, { since: '2026-12-05' })).toEqual(['2026-12-05']);
+    expect(writeDaily(out, { obs: readDocs(obs).map((o) => ({ ...o, note: 'changed' })) }, { since: '2026-12-05' })).toEqual(['2026-12-05', '2026-12-14']);
 
     const all = buildAll(out);
-    expect(all.days).toBe(2);
-    expect(all.rows).toBe(4);
+    expect(all.days).toBe(3);
+    expect(all.rows).toBe(5);
+    expect(all.csv).toMatch(/2026-12-14,obs,kagura,かぐら上部,,,,,休業中,雨,1700,12\/13夜〜12\/14朝,/);
     expect(all.csv.split('\n')[1]).toMatch(/^2026-12-04,obs,kagura,かぐら上部,5,/);
   });
 

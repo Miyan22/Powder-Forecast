@@ -34,7 +34,10 @@ const jstISO = (s) => { if (!s) return null; const t = Date.parse(s); return Num
 
 export const mapObs = (d) => ({
   resort: d.resort, area: d.area, new_snow_cm: nul(d.newSnow), new_snow_window: d.newSnowWindow || '', depth_cm: nul(d.depth), depth_diff_cm: nul(d.depthDiff),
-  status: d.status, source_type: sourceType(d.source, d.recordedBy), source: d.source || '', reported_at: d.reportedAt || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
+  status: d.status,
+  // 雨か雪か（HANDOFF §5.3 に追加。上空の暖気の判定の検証用）。precip_type：雨|雪|みぞれ、top_m：その種類だったと言える上限の高さ、window：いつ
+  precip_type: d.precipType || '', precip_type_top_m: nul(d.precipTypeTopM), precip_type_window: d.precipTypeWindow || '',
+  source_type: sourceType(d.source, d.recordedBy), source: d.source || '', reported_at: d.reportedAt || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
 });
 export const mapLift = (d) => ({
   resort: d.resort || 'kagura', kind: d.kind, areas: d.areas || [], stated_dir: d.statedDir || '記載なし', decided: d.decided || '不明',
