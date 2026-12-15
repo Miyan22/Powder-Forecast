@@ -20,7 +20,8 @@ export function readDocs(text) {
 }
 
 /** 情報源の URL・文言 → source_type（official|surfsnow|manual|amedas|other） */
-export function sourceType(src, recordedBy) {
+export function sourceType(src, recordedBy, assumed) {
+  if (assumed) return 'model';
   const s = String(src || '');
   if (/surfsnow\.jp/.test(s)) return 'surfsnow';
   if (/jma\.go\.jp|アメダス/.test(s)) return 'amedas';
@@ -36,10 +37,12 @@ export const mapObs = (d) => ({
   resort: d.resort, area: d.area, elev_m: nul(d.elevM), new_snow_cm: nul(d.newSnow), new_snow_window: d.newSnowWindow || '', depth_cm: nul(d.depth),
   // 幅で報告された積雪（例「2〜3cm」）は depth_cm を null にして下限・上限に分ける
   depth_lo_cm: nul(d.depthLo), depth_hi_cm: nul(d.depthHi), depth_diff_cm: nul(d.depthDiff),
+  // 観測の代わりに置いたモデルの値（例：Mi が「現地とほぼ同じ」と判断した MSM）。観測ではないので検証で区別する
+  assumed_cm: nul(d.assumedCm), assumed_from: d.assumedFrom || '', assumed_window: d.assumedWindow || '',
   status: d.status,
   // 雨か雪か（HANDOFF §5.3 に追加。上空の暖気の判定の検証用）。precip_type：雨|雪|みぞれ、top_m：その種類だったと言える上限の高さ、window：いつ
   precip_type: d.precipType || '', precip_type_top_m: nul(d.precipTypeTopM), precip_type_window: d.precipTypeWindow || '',
-  source_type: sourceType(d.source, d.recordedBy), source: d.source || '', reported_at: d.reportedAt || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
+  source_type: sourceType(d.source, d.recordedBy, d.assumedFrom), source: d.source || '', reported_at: d.reportedAt || '', note: d.note || '', recorded_by: d.recordedBy || 'claude',
 });
 export const mapLift = (d) => ({
   resort: d.resort || 'kagura', kind: d.kind, areas: d.areas || [], stated_dir: d.statedDir || '記載なし', decided: d.decided || '不明',

@@ -8,7 +8,7 @@
  * w：〜36時間先の重み、wl：72時間先以降の重み（間は直線）。
  */
 export const MODELS = [
-  { id: 'jma_msm', name: 'JMA MSM 5km', w: 3, wl: 2 },
+  { id: 'jma_msm', name: 'JMA MSM 5km', w: 4, wl: 2 }, // w：旧版は 3。2026-12-15 Mi の判断で少し上げた（12/14 夜のかぐらで MSM が現地とほぼ同じ。根拠は1晩、仮）
   { id: 'jma_gsm', name: 'JMA GSM', w: 1, wl: 1 },
   // ecmwf_ifs（HRES 9km）は気圧面の値を返さない（2026-12-14 確認）→ 上空だけ ecmwf_ifs025 から取る（ユーザー了承済み）
   { id: 'ecmwf_ifs025', ids: ['ecmwf_ifs', 'ecmwf_ifs025'], upperIds: ['ecmwf_ifs025'], name: 'ECMWF IFS', w: 2, wl: 3 },
@@ -95,7 +95,16 @@ export const DEF = {
   windSlr: false, windV0: 8, // 風による雪水比の減衰（初期値オフ）
   warm: true, warmLo: 5.6, warmHi: 13.2, // 上空の暖気で雪が溶ける判定（Bourgouin 2000 の境。J/kg。Mi 承認で初期値オン、境は仮）
   autoSave: true, // 表示した予報をブラウザに保存
+  rev: 2, // 初期値の版。保存済みの設定に、初期値の変更を反映するのに使う（DEF_CHANGES）
 };
+
+/**
+ * 初期値の変更。保存済みの設定がその版より古く、値が古い初期値のままなら新しい初期値にする
+ * （Mi が自分で変えた値はそのまま）。
+ */
+export const DEF_CHANGES = [
+  { rev: 2, group: 'weights', key: 'jma_msm', from: 3, to: 4 }, // 2026-12-15 MSM の重み 3→4
+];
 
 export const STORAGE_KEY = 'yuzawa-snow-v2';
 
@@ -108,7 +117,11 @@ export function mergeConfig(saved) {
   const s = clone(saved);
   for (const k of ['weights', 'wlong', 'bias', 'ensW']) { Object.assign(c[k], s[k] || {}); delete s[k]; }
   if (s.thr) { for (const a of Object.keys(c.thr)) Object.assign(c.thr[a], s.thr[a] || {}); delete s.thr; }
-  return Object.assign(c, s);
+  const rev = +s.rev || 1;
+  Object.assign(c, s);
+  for (const ch of DEF_CHANGES) if (rev < ch.rev && c[ch.group][ch.key] === ch.from) c[ch.group][ch.key] = ch.to;
+  c.rev = DEF.rev;
+  return c;
 }
 
 /** エリアの代表点（設定で上書きできる） */

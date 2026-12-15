@@ -57,6 +57,7 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
     line({ date: '2026-12-04', resort: 'kagura', area: 'かぐら上部', depth: null, newSnow: 5, status: '営業中', source: 'Mi（手入力）', recordedBy: 'mi' }, '2026-12-04T00:08:50Z'),
     line({ date: '2026-12-14', resort: 'kagura', area: 'かぐら上部', status: '休業中', precipType: '雨', precipTypeTopM: 1700, precipTypeWindow: '12/13夜〜12/14朝', source: 'Mi（手入力）：かぐらライブカメラの目視', recordedBy: 'mi' }, '2026-12-13T19:30:00Z'),
     line({ date: '2026-12-15', resort: 'kagura', area: '1400m付近', elevM: 1400, depth: null, depthLo: 2, depthHi: 3, status: '休業中', source: 'Mi（手入力）：現地情報の目視', recordedBy: 'mi' }, '2026-12-15T00:50:00Z'),
+    line({ date: '2026-12-15', resort: 'kagura', area: '1700m（MSM）', elevM: 1700, assumedCm: 2.7, assumedFrom: 'JMA MSM 5km', assumedWindow: '昨晩', status: '休業中', source: 'JMA MSM 5km（Open-Meteo）', recordedBy: 'mi' }, '2026-12-15T01:00:00Z'),
     line({ date: '2026-12-05', resort: 'kagura', area: '全体', depth: 50, depthDiff: 0, newSnow: null, status: '営業中', source: 'https://surfsnow.jp/guide/htm/r0070we.htm', recordedBy: 'claude' }, '2026-12-05T00:22:43Z'),
   ].join('\n');
   const check = [line({ date: '2026-12-04', result: '確認できず', checkedAt: '2026-12-04T14:25:00+09:00', source: 's', note: 'n', recordedBy: 'claude' }, '2026-12-04T05:22:29Z')].join('\n');
@@ -64,7 +65,9 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
   it('HANDOFF §5.3 の形で日ごとに書き、渡さなかったコレクションは既存の値を残す', () => {
     const out = tmp();
     expect(writeDaily(out, { obs: readDocs(obs), lift: [], liftcheck: readDocs(check) })).toEqual(['2026-12-04', '2026-12-05', '2026-12-14', '2026-12-15']);
-    expect(JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-15.json'), 'utf8')).obs[0]).toMatchObject({ area: '1400m付近', elev_m: 1400, depth_cm: null, depth_lo_cm: 2, depth_hi_cm: 3 });
+    const o15 = JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-15.json'), 'utf8')).obs;
+    expect(o15.find((o) => o.area === '1400m付近')).toMatchObject({ elev_m: 1400, depth_cm: null, depth_lo_cm: 2, depth_hi_cm: 3, assumed_cm: null, source_type: 'manual' });
+    expect(o15.find((o) => o.area === '1700m（MSM）')).toMatchObject({ elev_m: 1700, depth_cm: null, assumed_cm: 2.7, assumed_from: 'JMA MSM 5km', source_type: 'model' });
     const rain = JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-14.json'), 'utf8')).obs[0];
     expect(rain).toMatchObject({ status: '休業中', precip_type: '雨', precip_type_top_m: 1700, precip_type_window: '12/13夜〜12/14朝', source_type: 'manual', new_snow_cm: null });
     const d = JSON.parse(fs.readFileSync(path.join(out, 'obs/daily/2026-12-04.json'), 'utf8'));
@@ -80,9 +83,10 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
 
     const all = buildAll(out);
     expect(all.days).toBe(4);
-    expect(all.rows).toBe(6);
-    expect(all.csv).toMatch(/2026-12-14,obs,kagura,かぐら上部,,,,,,,,休業中,雨,1700,12\/13夜〜12\/14朝,/);
-    expect(all.csv).toMatch(/2026-12-15,obs,kagura,1400m付近,1400,,,,2,3,,休業中,/);
+    expect(all.rows).toBe(7);
+    expect(all.csv).toMatch(/2026-12-14,obs,kagura,かぐら上部,,,,,,,,,,,休業中,雨,1700,12\/13夜〜12\/14朝,/);
+    expect(all.csv).toMatch(/2026-12-15,obs,kagura,1400m付近,1400,,,,2,3,,,,,休業中,/);
+    expect(all.csv).toMatch(/2026-12-15,obs,kagura,1700m（MSM）,1700,,,,,,,2\.7,JMA MSM 5km,昨晩,休業中,/);
     expect(all.csv.split('\n')[1]).toMatch(/^2026-12-04,obs,kagura,かぐら上部,,5,/);
   });
 

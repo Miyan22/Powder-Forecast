@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const COLS = ['date', 'kind', 'resort', 'area', 'elev_m', 'new_snow_cm', 'new_snow_window', 'depth_cm', 'depth_lo_cm', 'depth_hi_cm', 'depth_diff_cm', 'status', 'precip_type', 'precip_type_top_m', 'precip_type_window', 'result', 'lift_kind', 'areas', 'stated_dir', 'decided', 'lifts', 'period',
+export const COLS = ['date', 'kind', 'resort', 'area', 'elev_m', 'new_snow_cm', 'new_snow_window', 'depth_cm', 'depth_lo_cm', 'depth_hi_cm', 'depth_diff_cm', 'assumed_cm', 'assumed_from', 'assumed_window', 'status', 'precip_type', 'precip_type_top_m', 'precip_type_window', 'result', 'lift_kind', 'areas', 'stated_dir', 'decided', 'lifts', 'period',
   'source_type', 'source', 'reported_at', 'checked_at', 'recorded_by', 'note'];
 
 const q = (v) => { if (v == null) return ''; const s = Array.isArray(v) ? v.join('・') : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };

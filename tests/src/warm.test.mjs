@@ -51,7 +51,7 @@ describe('実データ 2026-12-14 0:47 取得：12/13 夜のかぐら', () => {
       return A.periods(ctx, ti).cols.find((c) => c.c && new Date(c.d).toISOString().startsWith('2026-12-13') && c.i === 2).c;
     };
     const off = night(false, 0), on = night(true, 0);
-    expect(off.sn).toBeCloseTo(3.5, 1);
+    expect(off.sn).toBeCloseTo(3.4, 1); // MSM の重み 4（旧版の重み 3 では 3.5）
     expect(off.rn).toBeLessThan(0.2);
     expect(on.sn).toBeLessThan(off.sn * 0.75);
     expect(on.rn).toBeGreaterThan(1.5);

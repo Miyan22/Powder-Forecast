@@ -149,3 +149,13 @@ describe('日ごとの要約（合成データ）', async () => {
     expect(b.rows.filter((r) => r.full).length).toBeGreaterThan(3);
   });
 });
+
+describe('初期値の変更の反映（DEF_CHANGES）', () => {
+  it('MSM の重みは新しい初期値 4。古い保存（版なし・3 のまま）は 4 に、自分で変えた値と新しい版の保存はそのまま', () => {
+    expect(mergeConfig({}).weights.jma_msm).toBe(4);
+    expect(mergeConfig({ weights: { jma_msm: 3 } }).weights.jma_msm).toBe(4);
+    expect(mergeConfig({ weights: { jma_msm: 5 } }).weights.jma_msm).toBe(5);
+    expect(mergeConfig({ rev: 2, weights: { jma_msm: 3 } }).weights.jma_msm).toBe(3);
+    expect(mergeConfig({ weights: { jma_msm: 3 } }).rev).toBe(2);
+  });
+});
