@@ -33,7 +33,9 @@ const nul = (v) => (v === undefined ? null : v);
 const jstISO = (s) => { if (!s) return null; const t = Date.parse(s); return Number.isNaN(t) ? null : new Date(t + 9 * 36e5).toISOString().slice(0, 19) + '+09:00'; };
 
 export const mapObs = (d) => ({
-  resort: d.resort, area: d.area, new_snow_cm: nul(d.newSnow), new_snow_window: d.newSnowWindow || '', depth_cm: nul(d.depth), depth_diff_cm: nul(d.depthDiff),
+  resort: d.resort, area: d.area, elev_m: nul(d.elevM), new_snow_cm: nul(d.newSnow), new_snow_window: d.newSnowWindow || '', depth_cm: nul(d.depth),
+  // 幅で報告された積雪（例「2〜3cm」）は depth_cm を null にして下限・上限に分ける
+  depth_lo_cm: nul(d.depthLo), depth_hi_cm: nul(d.depthHi), depth_diff_cm: nul(d.depthDiff),
   status: d.status,
   // 雨か雪か（HANDOFF §5.3 に追加。上空の暖気の判定の検証用）。precip_type：雨|雪|みぞれ、top_m：その種類だったと言える上限の高さ、window：いつ
   precip_type: d.precipType || '', precip_type_top_m: nul(d.precipTypeTopM), precip_type_window: d.precipTypeWindow || '',

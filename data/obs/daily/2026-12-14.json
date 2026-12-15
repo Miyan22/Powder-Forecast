@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-14",
+ "recorded_at": "2026-12-14T04:30:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "かぐら上部",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": null,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": null,
+   "status": "休業中",
+   "precip_type": "雨",
+   "precip_type_top_m": 1700,
+   "precip_type_window": "12/13夜〜12/14朝",
+   "source_type": "manual",
+   "source": "Mi（手入力）：かぐらライブカメラの目視、X の白馬在住者の投稿",
+   "reported_at": "12/14（時刻なし）",
+   "note": "Mi入力（推定）：12/13夜〜12/14朝、1600〜1700m付近まで氷点下でも雨だったとみられる。根拠は、かぐらメインと苗場筍山のライブカメラで一晩のうちにゲレンデの状態が大きく悪化したこと（Mi の目視）と、X の白馬在住者の投稿（白馬は離れた場所）。直接の観測ではない。かぐらは 12/7 から営業休止中。予報（12/14 0:47 取得・地上の湿球温度だけの判定）ではかぐら上部 12/13夜は雪 3.5cm・雨 0.1mm だった。",
+   "recorded_by": "mi"
+  }
+ ],
+ "lift": [],
+ "liftcheck": []
+}
