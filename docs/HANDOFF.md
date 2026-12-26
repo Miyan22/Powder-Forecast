@@ -242,6 +242,7 @@
 - アメダス（湯沢など）の積雪深の毎時値は `data/obs/amedas/` に Actions が取り込む。
 
 予報のスナップショット：`{issued, resort, tier, el, periods:[{start, end, window:"午前|午後|夜|朝イチ|滑走中", model:"mean|ens|<model id>", snow_cm, rain_mm, p10, p50, p90, wind, t850, fl}]}`。
+2026-12-26 追加（検証用。古いスナップショットには無いので、読む側は無ければ空として扱う）：時間帯の行（平均と各モデル）と朝イチ・滑走中の平均の行に `precip_mm`（降水）、`snow_water_mm`（雪になる分の水量＝降水×雪の割合×(1−上空で溶ける割合)）、`temp_mean`（地上の平均気温）、`snow_lin_cm`・`snow_kuchera_cm`（直線と Kuchera それぞれの自前換算の雪。Kuchera は上空の気温があるモデル・時刻だけ）。取得量は増やさず、取っている値から計算する。`latest.json` の形は変えない。
 
 `data/latest.json`（Muse などの読み手向け。毎回作り直す）：各スキー場・各エリアの今後数日の朝イチ新雪（平均・ENS の p10/p50/p90）、パウダー判定、型、850hPa 気温、気圧配置指標、作成時刻。
 

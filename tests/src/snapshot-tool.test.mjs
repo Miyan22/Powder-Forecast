@@ -99,3 +99,32 @@ describe('politeFetch', () => {
     expect(tries.get('u/dead')).toBe(3);
   });
 });
+
+describe('スナップショットの検証用の項目（2026-12-26 追加）', () => {
+  it('各時間帯・各モデルに降水・雪になる水量・平均気温・直線と Kuchera の雪。既存の項目はそのまま', async () => {
+    const sf = sourceFetch('2026-12-14T0047');
+    const res = await collect({ fetchFn: sf.fetch, nowMs: sf.now, gap: 0, log: quiet, sleepFn: noSleep });
+    const out = tmpdir();
+    const name = writeOutputs(out, res);
+    const snap = JSON.parse(fs.readFileSync(path.join(out, 'forecast/snapshots', name), 'utf8'));
+    const kag = snap.snapshots.find((s) => s.resort === 'kagura' && s.tier === 0);
+    const rows = kag.periods.filter((p) => ['午前', '午後', '夜'].includes(p.window) && p.model !== 'ens');
+    expect(rows.length).toBeGreaterThan(20);
+    for (const p of rows) {
+      for (const k of ['snow_cm', 'rain_mm', 'precip_mm', 'snow_water_mm', 'temp_mean', 'snow_lin_cm']) expect(p[k], `${p.model} ${p.start} ${k}`).toBeTypeOf('number');
+      expect(p.snow_water_mm).toBeLessThanOrEqual(p.precip_mm + 1e-6);
+      // 初期値は自前換算・直線なので、表示の雪と直線の雪は同じ
+      expect(p.snow_lin_cm).toBeCloseTo(p.snow_cm, 1);
+      // 雨＋雪になる水量＝降水
+      expect(p.rain_mm + p.snow_water_mm).toBeCloseTo(p.precip_mm, 1);
+    }
+    // 上空の気温があるモデルは Kuchera、無いモデルは空
+    expect(rows.find((p) => p.model === 'jma_msm').snow_kuchera_cm).toBeTypeOf('number');
+    // 朝イチの窓（平均の行）にも足す
+    const am = kag.periods.find((p) => p.window === '朝イチ' && p.model === 'mean');
+    expect(am.precip_mm).toBeTypeOf('number');
+    // latest.json の形は変えない
+    const latest = JSON.parse(fs.readFileSync(path.join(out, 'latest.json'), 'utf8'));
+    expect(Object.keys(latest.resorts.kagura.tiers[0].days[0].morning).sort()).toEqual(['complete', 'mean', 'median', 'p10', 'p50', 'p90', 'snow_line_m', 't850']);
+  });
+});

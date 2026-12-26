@@ -24,9 +24,11 @@ export function buildSnapshot(ctx, { issuedMs, hours = 72 } = {}) {
       if (end <= now || start >= now + hours * H) continue;
       const c = col.c, base = { start: iso(start), end: iso(end), window: A.PERIOD_NAMES[col.i] };
       periods.push({ ...base, model: 'mean', snow_cm: r2(c.sn), rain_mm: r2(c.rn), wind: r1(c.w), wind_dir: c.wd == null ? null : Math.round(c.wd), t850: r1(c.t850), fl: c.fl == null ? null : Math.round(c.fl),
-        snow_line: c.sl == null ? null : Math.round(c.sl), pattern: c.pattern, grade: col.grade ? col.grade.g : null });
+        snow_line: c.sl == null ? null : Math.round(c.sl), pattern: c.pattern, grade: col.grade ? col.grade.g : null,
+        precip_mm: r2(c.pr), snow_water_mm: r2(c.sw), temp_mean: r1(c.tmean), snow_lin_cm: r2(c.lin), snow_kuchera_cm: c.kuOk ? r2(c.ku) : null });
       if (col.ens) periods.push({ ...base, model: 'ens', p10: r2(col.ens.p10), p50: r2(col.ens.p50), p90: r2(col.ens.p90), prob: r2(col.ens.prob), n: col.ens.n });
-      for (const [mid, o] of col.models) if (o.n === A.periodHours(col.i)) periods.push({ ...base, model: mid, snow_cm: r2(o.sn), rain_mm: r2(o.rn) });
+      for (const [mid, o] of col.models) if (o.n === A.periodHours(col.i)) periods.push({ ...base, model: mid, snow_cm: r2(o.sn), rain_mm: r2(o.rn),
+        precip_mm: r2(o.p), snow_water_mm: r2(o.sw), temp_mean: r1(o.ts / o.n), snow_lin_cm: r2(o.lin), snow_kuchera_cm: o.kun === o.n ? r2(o.ku) : null });
     }
     for (const day of A.dailySummary(ctx, ti)) {
       for (const w of ['morning', 'skiing']) {
@@ -34,6 +36,7 @@ export function buildSnapshot(ctx, { issuedMs, hours = 72 } = {}) {
         if (to <= now || from >= now + hours * H || x.mean == null) continue;
         const base = { start: iso(from), end: iso(to), window: A.DAY_WINDOWS[w].name };
         periods.push({ ...base, model: 'mean', snow_cm: r2(x.mean), median: r2(x.median), lo: r2(x.lo), hi: r2(x.hi), n_models: x.nModels, t850: r1(x.t850), snow_line: x.snowLine == null ? null : Math.round(x.snowLine),
+          precip_mm: r2(x.prcp), snow_water_mm: r2(x.sw), temp_mean: r1(x.tmean), snow_lin_cm: r2(x.snLin), snow_kuchera_cm: r2(x.snKu),
           ...(w === 'morning' ? { powder: day.powder } : {}) });
         if (x.ens) periods.push({ ...base, model: 'ens', p10: r2(x.ens.p10), p50: r2(x.ens.p50), p90: r2(x.ens.p90), prob: r2(x.ens.prob), n: x.ens.n });
       }
@@ -43,7 +46,9 @@ export function buildSnapshot(ctx, { issuedMs, hours = 72 } = {}) {
   return out;
 }
 
-export const CSV_COLS = ['issued', 'resort', 'tier', 'tier_name', 'el', 'start', 'end', 'window', 'model', 'snow_cm', 'rain_mm', 'p10', 'p50', 'p90', 'prob', 'median', 'lo', 'hi', 'wind', 'wind_dir', 't850', 'fl', 'snow_line', 'pattern', 'grade', 'powder'];
+export const CSV_COLS = ['issued', 'resort', 'tier', 'tier_name', 'el', 'start', 'end', 'window', 'model', 'snow_cm', 'rain_mm', 'p10', 'p50', 'p90', 'prob', 'median', 'lo', 'hi', 'wind', 'wind_dir', 't850', 'fl', 'snow_line', 'pattern', 'grade', 'powder',
+  // 2026-12-26 追加（検証用。古いスナップショットには無い）
+  'precip_mm', 'snow_water_mm', 'temp_mean', 'snow_lin_cm', 'snow_kuchera_cm'];
 /** スナップショットの配列 → CSV（1行＝1時間帯×1モデル） */
 export function snapshotsToCSV(snaps) {
   const q = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
