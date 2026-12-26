@@ -80,6 +80,10 @@ describe('verifySide（偽の予報）', () => {
     expect(x.slr_needed).toBeCloseTo(50 * 10 / 24, 1);
     expect(x.snow_kuchera_cm).toBeTypeOf('number');
     expect(x.temp_bias).toBeTypeOf('number');
+    // 9時まで：三俣は 0→40cm、予報は窓の始まり〜9時（降水は 10時まで）
+    expect(mi.obs.increase_to_9am_cm).toBe(40);
+    expect(x.to9_lin_cm).toBeCloseTo(h.lin * 11, 1);
+    expect(x.to9_obs_over_lin).toBeCloseTo(40 / (h.lin * 11), 1);
     // 予報の雪が 1cm に達したのは 12/25 23時台 → 実測の積もり始め（3時）より早い
     expect(x.onset_shift_h).toBeLessThan(0);
     // 取得に失敗したモデルは理由を残す
@@ -97,10 +101,11 @@ describe('verifySide（偽の予報）', () => {
     const r = writeVerify(out, evs, { keepOld: false });
     expect(r.events).toBe(1);
     expect(r.summary.niigata.events).toBe(1);
+    expect(r.summary.niigata.reference_only_events).toBe(0);
     expect(r.summary.niigata.station_events).toBe(2); // 正解（verify）は三俣と二居
     expect(r.summary.gunma.events).toBe(0);
     const md = fs.readFileSync(path.join(out, 'verify/README.md'), 'utf8');
-    expect(md).toContain('かぐら側（新潟・湯沢町）：事例 1 件');
+    expect(md).toContain('かぐら側（新潟・湯沢町）：事例 1 件（正解の観測点×事例 2）');
     expect(md).toContain('前日時点の予報ではない');
   });
 });

@@ -257,9 +257,22 @@ export async function verifySide({ fetchFn, dataDir, side, from, to, min = 5, cf
         }
         return { id: m.id, name: m.name, used: F.used, upper: F.upperUsed, upper_err: F.upperErr, leads };
       });
-      const s9 = depthAt(series.get(e.st.id), Math.floor(e.onsetT / (24 * H)) * 24 * H + 9 * H);
+      // 朝9時まで（積もり始めの日の9時が、積もり始めと最大の間にあるとき）：朝の判断に近い窓
+      const t9 = Math.floor(e.onsetT / (24 * H)) * 24 * H + 9 * H;
+      const s9 = depthAt(series.get(e.st.id), t9);
+      const has9 = s9 != null && t9 > e.onsetT && t9 < e.peakT;
+      if (has9) for (const mm of models) {
+        if (!mm.leads) continue;
+        const loc = fc[mm.id].locs[k];
+        for (const kk of LEADS) {
+          if (!mm.leads[kk]) continue;
+          const w9 = forecastWindow(cfg, loc, kk, wFrom, t9);
+          if (!w9) continue;
+          Object.assign(mm.leads[kk], { to9_lin_cm: r1(w9.lin), to9_kuchera_cm: r1(w9.ku), to9_obs_over_lin: w9.lin > 0.5 ? r2((s9 - e.base) / w9.lin) : null, to9_obs_over_kuchera: w9.ku > 0.5 ? r2((s9 - e.base) / w9.ku) : null });
+        }
+      }
       return { id: e.st.id, name: e.st.name, el: e.st.el, role: e.st.role, source: e.st.source,
-        obs: { base_time: iso(e.baseT), base_cm: e.base, onset: iso(e.onsetT), peak_time: iso(e.peakT), peak_cm: e.peak, increase_cm: e.increase, depth_9am_cm: s9 },
+        obs: { base_time: iso(e.baseT), base_cm: e.base, onset: iso(e.onsetT), peak_time: iso(e.peakT), peak_cm: e.peak, increase_cm: e.increase, depth_9am_cm: s9, increase_to_9am_cm: has9 ? s9 - e.base : null },
         window: `${iso(wFrom)}〜${iso(wTo)}`, models,
         ens_reference: ensCompare(dataDir, side, e.st, series.get(e.st.id), Math.floor((e.onsetT + 16 * H) / (24 * H)) * 24 * H) };
     });
@@ -294,7 +307,8 @@ export function summarize(allEvents) {
       }
       return { id: m.id, name: m.name, leads };
     });
-    out[side] = { side_name: SIDES[side], events: evs.length, station_events: items.length, models };
+    const withVerify = evs.filter((e) => e.stations.some((s) => s.role === 'verify'));
+    out[side] = { side_name: SIDES[side], events: withVerify.length, reference_only_events: evs.length - withVerify.length, station_events: items.length, models };
   }
   return out;
 }
@@ -305,7 +319,7 @@ export function toMarkdown(allEvents, summary) {
   L.push('# 予報の検証（自動。重みや設定は書き換えない）', '');
   L.push('正解は観測点の積雪の増加（沈む分、実際の降雪より少なく出る）。予報は観測点の座標と標高で取った値。Kuchera と暖気の判定に使う上空の気温は予報 API の過去分で、前日時点の予報ではない。', '');
   for (const [side, s] of Object.entries(summary)) {
-    L.push(`## ${s.side_name}：事例 ${s.events} 件（観測点×事例 ${s.station_events}）`, '');
+    L.push(`## ${s.side_name}：事例 ${s.events} 件（正解の観測点×事例 ${s.station_events}${s.reference_only_events ? `。参考の観測点だけの事例 ${s.reference_only_events} 件は数えない` : ''}）`, '');
     if (!s.station_events) { L.push('まだ事例がない。', ''); continue; }
     L.push('実測÷予報の中央値（直線／Kuchera）・必要だった雪水比・積もり始めのずれ（時間、負＝予報が早い）・気温の誤差（℃、予報−観測）。リード 1＝1日前の予報。', '');
     L.push('| モデル | n | 実測÷直線 | 実測÷Kuchera | 必要な雪水比 | 始まりのずれ h | 気温の誤差 |', '|---|---|---|---|---|---|---|');
@@ -316,14 +330,14 @@ export function toMarkdown(allEvents, summary) {
     L.push(`## 事例 ${e.id}（${e.side_name}、${e.start}〜${e.end}）`, '');
     for (const s of e.stations) {
       const o = s.obs;
-      L.push(`### ${s.name}（${s.el}m、${s.role === 'verify' ? '正解' : '参考'}）：${o.base_cm}→${o.peak_cm}cm（+${o.increase_cm}、積もり始め ${o.onset.slice(5)}、最大 ${o.peak_time.slice(5)}、9時 ${o.depth_9am_cm ?? '—'}cm）`, '');
-      L.push(`窓 ${s.window}。リード 0／1／2日前の予報の雪（直線・Kuchera cm）と実測÷直線`, '');
-      L.push('| モデル | 0日前 直線/Ku | 1日前 直線/Ku | 2日前 直線/Ku | 実測÷直線(1日前) | 必要な雪水比(1日前) | 始まりのずれ h(1日前) | 気温の誤差(1日前) |', '|---|---|---|---|---|---|---|---|');
+      L.push(`### ${s.name}（${s.el}m、${s.role === 'verify' ? '正解' : '参考'}）：${o.base_cm}→${o.peak_cm}cm（+${o.increase_cm}、積もり始め ${o.onset.slice(5)}、最大 ${o.peak_time.slice(5)}、9時 ${o.depth_9am_cm ?? '—'}cm${o.increase_to_9am_cm != null ? `＝+${o.increase_to_9am_cm}` : ''}）`, '');
+      L.push(`窓 ${s.window}。リード 0／1／2日前の予報の雪（直線・Kuchera cm）と実測÷直線。「9時まで」は同じ窓の始まりから積もり始めの日の9時まで`, '');
+      L.push('| モデル | 0日前 直線/Ku | 1日前 直線/Ku | 2日前 直線/Ku | 実測÷直線(1日前) | 9時まで 直線/Ku(1日前) | 必要な雪水比(1日前) | 始まりのずれ h(1日前) | 気温の誤差(1日前) |', '|---|---|---|---|---|---|---|---|---|');
       for (const m of s.models) {
-        if (m.err) { L.push(`| ${m.name} | 取得失敗：${m.err.slice(0, 40)} ||||||| `); continue; }
+        if (m.err) { L.push(`| ${m.name} | 取得失敗：${m.err.slice(0, 40)} |||||||| `); continue; }
         const f = (kk) => (m.leads[kk] ? `${m.leads[kk].snow_lin_cm ?? '—'}/${m.leads[kk].snow_kuchera_cm ?? '—'}` : '—');
         const x = m.leads[1] || {};
-        L.push(`| ${m.name} | ${f(0)} | ${f(1)} | ${f(2)} | ${x.obs_over_lin ?? '—'} | ${x.slr_needed ?? '—'} | ${x.onset_shift_h ?? '—'} | ${x.temp_bias ?? '—'} |`);
+        L.push(`| ${m.name} | ${f(0)} | ${f(1)} | ${f(2)} | ${x.obs_over_lin ?? '—'} | ${x.to9_lin_cm != null ? `${x.to9_lin_cm}/${x.to9_kuchera_cm ?? '—'}` : '—'} | ${x.slr_needed ?? '—'} | ${x.onset_shift_h ?? '—'} | ${x.temp_bias ?? '—'} |`);
       }
       if (s.ens_reference) {
         const er = s.ens_reference;
