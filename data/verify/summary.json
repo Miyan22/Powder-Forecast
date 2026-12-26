@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:07+09:00",
+ "updated": "2026-12-26T21:10+09:00",
  "events": [
   "2026-12-20_gunma",
   "2026-12-20_niigata",
@@ -9,7 +9,8 @@
  "sides": {
   "niigata": {
    "side_name": "かぐら側（新潟・湯沢町）",
-   "events": 2,
+   "events": 1,
+   "reference_only_events": 1,
    "station_events": 2,
    "models": [
     {
@@ -78,11 +79,11 @@
      "leads": {
       "0": {
        "n": 2,
-       "obs_over_lin_median": 1.44,
-       "obs_over_kuchera_median": 1.07,
+       "obs_over_lin_median": 1.45,
+       "obs_over_kuchera_median": 1.08,
        "slr_needed_median": 13.7,
        "onset_shift_h_median": -2,
-       "temp_bias_median": 0.2
+       "temp_bias_median": 0.1
       },
       "1": {
        "n": 2,
@@ -346,7 +347,8 @@
   },
   "gunma": {
    "side_name": "川場側（群馬）",
-   "events": 2,
+   "events": 1,
+   "reference_only_events": 1,
    "station_events": 1,
    "models": [
     {
