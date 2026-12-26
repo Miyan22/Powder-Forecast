@@ -5,7 +5,8 @@
 // Open-Meteo の1分あたりの上限（1スキー場 約150回ぶん、4スキー場で 600回/分）を避けるため、スキー場ごとに間をあける。
 // 1分の上限にかかったらそのスキー場を取り直し、1時間・1日の上限なら残りをやめる（次回に回す）。
 //
-//   node tools/snapshot.mjs [--out data] [--gap 62000] [--fixture <名前|synthetic>]
+//   node tools/snapshot.mjs [--out data] [--gap 62000] [--slot 18:23] [--fixture <名前|synthetic>]
+//   --slot は定期実行の予定時刻（JST）。その枠の分が保存済みなら何もしない（手動・Claude からの起動では付けない）
 //   --fixture は保存した応答で動かす（テスト用。時計もその取得時刻に固定）
 import fs from 'node:fs';
 import path from 'node:path';
@@ -110,6 +111,25 @@ export function writeOutputs(outDir, { issuedMs, ctxs, failed, results, synoptic
   return name;
 }
 
+/**
+ * 定期実行の予備用：予定の枠（slot、JST の "HH:MM"）の分がもう保存済みなら、そのファイル名を返す（＝何もしなくてよい）。
+ * GitHub の定期実行は何時間も遅れて始まるので、「直近○時間」ではなく、いちばん近い過去の枠の90分前以降に
+ * 保存されたものがあるかで判断する。失敗したスキー場が残っている保存は、保存済みとみなさない。
+ */
+export function savedForSlot(outDir, nowMs, slot) {
+  const m = /^(\d{2}):(\d{2})$/.exec(slot || '');
+  if (!m) return null;
+  const dir = path.join(outDir, 'forecast', 'snapshots');
+  if (!fs.existsSync(dir)) return null;
+  const last = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}_\d{2}\.json$/.test(f)).sort().at(-1);
+  if (!last) return null;
+  const j = JSON.parse(fs.readFileSync(path.join(dir, last), 'utf8'));
+  const day = Math.floor((nowMs + 9 * H) / (24 * H)) * 24 * H - 9 * H; // JST の今日の 0時（実時刻）
+  let at = day + (+m[1] * 60 + +m[2]) * 6e4;
+  if (at > nowMs) at -= 24 * H;
+  return Date.parse(j.issued) >= at - 1.5 * H && !(j.failed || []).length ? last : null;
+}
+
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? [...a, [x.slice(2), all[i + 1]]] : a), []));
   const outDir = path.resolve(args.out || 'data');
@@ -119,6 +139,8 @@ async function main() {
     const sf = sourceFetch(args.fixture);
     fetchFn = sf.fetch; nowMs = sf.now; gap = 0;
   }
+  const saved = savedForSlot(outDir, nowMs, args.slot);
+  if (saved) { console.log(`${args.slot} の分は保存済み（${saved}）。何もしません`); return; }
   const res = await collect({ fetchFn, nowMs, gap });
   const name = writeOutputs(outDir, res);
   if (!name) { console.log('全スキー場で取得失敗。何も書きません（次回に回す）'); return; }

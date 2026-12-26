@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { collect, writeOutputs } from '../../tools/snapshot.mjs';
+import { collect, writeOutputs, savedForSlot } from '../../tools/snapshot.mjs';
 import { sourceFetch } from './helpers.mjs';
 import { RESORTS } from '../../src/config.js';
 
@@ -126,5 +126,26 @@ describe('スナップショットの検証用の項目（2026-12-26 追加）',
     // latest.json の形は変えない
     const latest = JSON.parse(fs.readFileSync(path.join(out, 'latest.json'), 'utf8'));
     expect(Object.keys(latest.resorts.kagura.tiers[0].days[0].morning).sort()).toEqual(['complete', 'mean', 'median', 'p10', 'p50', 'p90', 'snow_line_m', 't850']);
+  });
+});
+
+describe('savedForSlot（遅れて始まった予備の定期実行）', () => {
+  const at = (s) => Date.parse(s + '+09:00');
+  const dirWith = (issued, failed = []) => {
+    const out = tmpdir(), d = path.join(out, 'forecast/snapshots');
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, `${issued.slice(0, 10)}_${issued.slice(11, 13)}.json`), JSON.stringify({ issued: issued + '+09:00', failed }));
+    return out;
+  };
+  it('夕方の分が 17:47 に保存済みなら、翌 1:40 に始まった 18:23 の予備は何もしない', () => {
+    expect(savedForSlot(dirWith('2026-12-26T17:50'), at('2026-12-27T01:40'), '18:23')).toBe('2026-12-26_17.json');
+  });
+  it('その枠の保存が無い・失敗したスキー場がある・枠の指定が無いなら保存する', () => {
+    expect(savedForSlot(dirWith('2026-12-26T09:08'), at('2026-12-27T01:40'), '18:23')).toBeNull();
+    expect(savedForSlot(dirWith('2026-12-26T17:50', [{ resort: 'kawaba' }]), at('2026-12-27T01:40'), '18:23')).toBeNull();
+    expect(savedForSlot(dirWith('2026-12-26T17:50'), at('2026-12-26T18:00'), undefined)).toBeNull();
+    // 朝の枠：前夜の保存では済んだことにしない
+    expect(savedForSlot(dirWith('2026-12-26T17:50'), at('2026-12-27T09:08'), '05:23')).toBeNull();
+    expect(savedForSlot(tmpdir(), at('2026-12-27T09:08'), '05:23')).toBeNull();
   });
 });

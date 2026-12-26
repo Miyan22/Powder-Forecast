@@ -1,12 +1,14 @@
 # 予報のスナップショットを1日2回保存する（HANDOFF §5.2）。
 #   data/forecast/snapshots/YYYY-MM-DD_HH.json と data/latest.json を main にコミットする。
+# 夕方の分は Claude の定期実行「湯沢降雪実績ログ → リポジトリ」（17:47 JST）が workflow_dispatch で起動する。
+# GitHub の schedule は何時間も遅れて始まる（夕方の分は 5.6〜10.1 時間）ので予備。その枠の分が保存済みなら何もしない。
 # ランナーは IP を共有していて Open-Meteo の上限にかかりやすい。失敗したスキー場は次回に回し、全部失敗なら何もコミットしない。
 name: snapshot
 
 on:
   schedule:
     - cron: '23 20 * * *' # 05:23 JST（朝イチの判断用）
-    - cron: '23 9 * * *'  # 18:23 JST（Muse の 19:40 の監視より前）
+    - cron: '23 9 * * *'  # 18:23 JST（予備。本命は 17:47 JST の起動。Muse の監視は 19:40）
   workflow_dispatch:
 
 permissions:
@@ -28,7 +30,14 @@ jobs:
         with:
           node-version: 22
       # 依存パッケージは使わない（src/ と tools/snapshot.mjs だけ）。スキー場ごとに約1分あけるので5〜6分かかる
-      - run: node tools/snapshot.mjs --out data
+      - env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          case "$CRON" in
+            '23 20 * * *') node tools/snapshot.mjs --out data --slot 05:23 ;;
+            '23 9 * * *') node tools/snapshot.mjs --out data --slot 18:23 ;;
+            *) node tools/snapshot.mjs --out data ;;
+          esac
       - name: commit
         run: |
           git add data/forecast data/latest.json 2>/dev/null || true
