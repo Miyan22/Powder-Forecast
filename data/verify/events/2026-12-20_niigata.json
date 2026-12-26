@@ -18,7 +18,8 @@
     "peak_time": "2026-12-20T20:00",
     "peak_cm": 9,
     "increase_cm": 9,
-    "depth_9am_cm": 0
+    "depth_9am_cm": 0,
+    "increase_to_9am_cm": null
    },
    "window": "2026-12-20T04:00〜2026-12-20T20:00",
    "models": [
