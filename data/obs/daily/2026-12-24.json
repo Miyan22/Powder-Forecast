@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-24",
+ "recorded_at": "2026-12-24T14:30:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": 40,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": 0,
+   "assumed_cm": null,
+   "assumed_from": "",
+   "assumed_window": "",
+   "status": "営業中",
+   "precip_type": "",
+   "precip_type_top_m": null,
+   "precip_type_window": "",
+   "source_type": "surfsnow",
+   "source": "https://surfsnow.jp/guide/htm/r0070we.htm",
+   "reported_at": "12/24（時刻なし）",
+   "note": "SURF&SNOW 日付別表 12/24(THU)：積雪深 平均40cm・積雪差0（情報源の値）、雪質 人工雪、ゲレンデ状況 一部滑走可。平均。新雪の欄なし。情報源ページを変更：昨日使ったr0070s.htmは12/23の版のままだったため、従来のr0070we.htmに戻した（同表の12/23は40・+10で昨日の記録と一致）。12/24の天気・風の発表文（r0070r）は12/23の版のままで取得できず。公式は動的表示で読めず。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-24T14:30:00+09:00",
+   "source": "https://surfsnow.jp/guide/htm/r0070we.htm",
+   "note": "昼の再確認。SURF&SNOW 12/24は「一部滑走可」のみで索道別・原因の記載なし（取得版は朝のもの）。公式の再開告知（2026winter_reopen、12/21掲載）では12/23からかぐらエリア営業再開（かぐら第1高速・みつまたロープウェイ）、田代エリアは12/26以降開始予定。公式お知らせ（2026winter_notice）はボット対策で本文読めず、weathernewsは値が空、新潟観光ナビ（ski/10682）は12/23更新のまま。WebSearch（かぐらスキー場 強風 運休 12月24日／かぐら 田代 運休 2026年12月24日／かぐら 運行状況 今日 リフト 風）で当日の運休情報なし。当日の運行状況そのものを確認できないため「確認できず」。",
+   "recorded_by": "claude"
+  }
+ ]
+}

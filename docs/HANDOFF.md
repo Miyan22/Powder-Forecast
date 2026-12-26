@@ -223,6 +223,7 @@
 | `data/forecast/snapshots/YYYY-MM-DD_HH.json` | GitHub Actions | 予報のスナップショット |
 | `data/muse/reports/YYYY-MM-DD.json`（＋同名 .md） | Muse のみ | Muse の判断とレポート |
 | `data/muse/archive/` | Muse のみ（1回だけ） | Muse がこれまで保存した予報（CSV） |
+| `data/obs/station/<ID>_<名前>/YYYY-MM.csv` | Claude（記録アーティファクトの station コレクションを写す） | 観測点の1時間値（積雪・気温・降水・風）。2026-12-26 追加 |
 | `data/obs/all.csv`, `data/latest.json`, `data/verify/` | GitHub Actions | 読み手向けのまとめ・検証結果 |
 
 実績の日次ファイル（`data/obs/daily/YYYY-MM-DD.json`）：
@@ -240,6 +241,12 @@
 - `new_snow_window` に情報源の新雪の定義（例「前日16時〜今朝」）を書く。
 - 休業中のスキー場は `status:"休業中"` で1行残す（「記録なし」と「休業」を区別するため）。
 - アメダス（湯沢など）の積雪深の毎時値は `data/obs/amedas/` に Actions が取り込む。
+- 観測点（2026-12-26 追加。座標・標高・用途は `src/stations.js` に1か所でまとめ、スキー場のエリアとは分ける）：
+  - 三俣 300229（633m）・二居 300230（819m）＝かぐら側の正解、浅貝 300232（998m）＝かぐらの参考、武尊高原 200071（1,371m）＝川場側の正解。元は powdersearch.jp の観測点ページ（source 列に URL）
+  - 記録アーティファクトの `station/{date}_{stationId}`：`{date, stationId, name, elevM, kind, lastHour, complete, depth, temp, prcp, windDir, windMs, source, note, recordedBy, updatedAt}`。depth などは `{"0":値,…,"23":値}`（JST、欠けた時刻はキーなし）
+  - `tools/obs-daily.mjs --station` が `data/obs/station/<ID>_<名前>/YYYY-MM.csv`（time, depth_cm, temp_c, prcp_mm, wind_dir, wind_ms, source）に書く。同じ日時は上書き、欠測は空欄（0 にしない）。アメダスの湯沢は `data/obs/amedas/` にあるので書かない
+  - 浅貝と武尊高原の降水量は降雪中も 0 になりがちなので検証に使わない
+  - powdersearch の座標は地図ページの度分表記を小数にしたもの。世界測地系かは未確認、武尊高原は 0.1分単位で 100〜200m の誤差がありうる。アメダスは amedastable.json（湯沢は 332m）
 
 予報のスナップショット：`{issued, resort, tier, el, periods:[{start, end, window:"午前|午後|夜|朝イチ|滑走中", model:"mean|ens|<model id>", snow_cm, rain_mm, p10, p50, p90, wind, t850, fl}]}`。
 2026-12-26 追加（検証用。古いスナップショットには無いので、読む側は無ければ空として扱う）：時間帯の行（平均と各モデル）と朝イチ・滑走中の平均の行に `precip_mm`（降水）、`snow_water_mm`（雪になる分の水量＝降水×雪の割合×(1−上空で溶ける割合)）、`temp_mean`（地上の平均気温）、`snow_lin_cm`・`snow_kuchera_cm`（直線と Kuchera それぞれの自前換算の雪。Kuchera は上空の気温があるモデル・時刻だけ）。取得量は増やさず、取っている値から計算する。`latest.json` の形は変えない。

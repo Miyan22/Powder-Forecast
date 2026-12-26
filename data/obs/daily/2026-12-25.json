@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-25",
+ "recorded_at": "2026-12-25T14:30:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": 2,
+   "new_snow_window": "",
+   "depth_cm": null,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": null,
+   "assumed_cm": null,
+   "assumed_from": "",
+   "assumed_window": "",
+   "status": "営業中",
+   "precip_type": "雪",
+   "precip_type_top_m": null,
+   "precip_type_window": "12/24〜12/25朝（「昨日からの降雪」）",
+   "source_type": "surfsnow",
+   "source": "https://surfsnow.jp/guide/htm/r0070r.htm",
+   "reported_at": "12/25（時刻なし）",
+   "note": "SURF&SNOW ゲレンデインフォメーション 2026/12/25（r0070r）：「昨日からの降雪は2㎝です。」天候 曇り・気温 -1℃・北東の風5m、「みつまたロープウェーは8：00から営業いたします。」。newSnowはこの降雪の値（地点の記載なし）。積雪は取得できず：日付別表r0070we・r0070sは12/24・12/23の版のままで12/25の列なし（12/24は平均40・差0）→depth・depthDiffはnull。情報源ページを変更（従来のr0070weが古い版のため、同サイトのr0070rを使用）。公式はボット対策で読めず。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-25T14:30:00+09:00",
+   "source": "https://surfsnow.jp/guide/htm/r0070r.htm",
+   "note": "昼の再確認。SURF&SNOW r0070r は朝と同じ版（取得版 09:22 JST）：「曇り -1℃ 北東の風5m」「昨日からの降雪は2㎝」「みつまたロープウェーは8：00から営業」のみで強風・運休の記載なし。公式お知らせ（2026winter_notice）は取得失敗、weathernews は12/24の未入力テンプレート。WebSearch（かぐらスキー場 強風 運休 2026年12月25日／かぐら ゴンドラ ロープウェー 風 運休 12月25日／かぐら 田代 運休 12/25）で当日の該当情報なし（ヒットした田代運休のX投稿は12/29・12/30（点検整備・昨季）と南風強風（2026-01-10）で無関係）。索道別の当日運行状況を確認できないため朝に続き「確認できず」。田代エリアは12/26以降営業開始予定でシーズン前（風ではない）。",
+   "recorded_by": "claude"
+  }
+ ]
+}

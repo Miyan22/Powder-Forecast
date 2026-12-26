@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { rowsOf, mergeRows, importAmedas, STATIONS, BASE } from '../../tools/amedas.mjs';
-import { readDocs, writeDaily, sourceType } from '../../tools/obs-daily.mjs';
+import { readDocs, writeDaily, sourceType, writeStations } from '../../tools/obs-daily.mjs';
 import { buildAll } from '../../tools/obs-all.mjs';
 import { ROOT } from '../legacy/harness.mjs';
 
@@ -95,5 +95,30 @@ describe('tools/obs-daily.mjs と obs-all.mjs', () => {
     expect(sourceType('Mi（手入力）', 'mi')).toBe('manual');
     expect(sourceType('https://www.princehotels.co.jp/ski/kagura/')).toBe('official');
     expect(sourceType('https://www.e-yuzawa.gr.jp/sys/ski-print/', 'claude')).toBe('other');
+  });
+});
+
+describe('tools/obs-daily.mjs --station', () => {
+  const doc = (o, updatedAt) => JSON.stringify({ data: o, id: `${o.date}_${o.stationId}`, version: 1, updatedAt });
+  it('powdersearch の観測点だけを月ごとの CSV に。同じ時刻は上書き、欠けた時刻は空欄（0 にしない）、アメダスは書かない', async () => {
+    const out = tmp();
+    const d1 = { date: '2026-12-26', stationId: '300229', name: '三俣', elevM: 633, depth: { 1: 0, 2: 1, 6: 24 }, temp: { 1: 0.5, 2: -0.4, 6: -2.1 }, source: 'https://powdersearch.jp/x', recordedBy: 'claude' };
+    const yz = { date: '2026-12-26', stationId: '54841', name: '湯沢', depth: { 6: 6 }, source: 'https://powdersearch.jp/y' };
+    let r = writeStations(out, readDocs([doc(d1, '2026-12-26T00:00:00Z'), doc(yz, '2026-12-26T00:00:00Z')].join('\n')));
+    expect(r.written.map((f) => path.relative(out, f))).toEqual(['obs/station/300229_三俣/2026-12.csv']);
+    expect(r.skipped[0]).toMatch(/54841 湯沢：アメダス/);
+    // 後から同じ日の続き（8時）と 6時の訂正。2時の気温は新しい文書に無いので前の値を残す
+    const d2 = { ...d1, depth: { 6: 25, 8: 34 }, temp: { 8: -3 } };
+    r = writeStations(out, readDocs(doc(d2, '2026-12-26T02:00:00Z')));
+    const lines = fs.readFileSync(path.join(out, 'obs/station/300229_三俣/2026-12.csv'), 'utf8').trim().split('\n');
+    expect(lines[0]).toBe('time,depth_cm,temp_c,prcp_mm,wind_dir,wind_ms,source');
+    expect(lines.slice(1)).toEqual([
+      '2026-12-26T01:00,0,0.5,,,,https://powdersearch.jp/x',
+      '2026-12-26T02:00,1,-0.4,,,,https://powdersearch.jp/x',
+      '2026-12-26T06:00,25,-2.1,,,,https://powdersearch.jp/x',
+      '2026-12-26T08:00,34,-3,,,,https://powdersearch.jp/x',
+    ]);
+    // 同じ内容なら書かない
+    expect(writeStations(out, readDocs(doc(d2, '2026-12-26T02:00:00Z'))).written).toEqual([]);
   });
 });

@@ -6,18 +6,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STATIONS as ALL_STATIONS } from '../src/stations.js';
 
 export const BASE = 'https://www.jma.go.jp/bosai/amedas/data/point/';
-/** 積雪計のある近くの地点。スキー場の麓〜周辺（川場は藤原・みなかみ）。沼田は積雪計が無いので外した */
-export const STATIONS = [
-  { code: '54841', name: '湯沢', el: 340 },
-  { code: '54836', name: '津南', el: 452 },
-  { code: '54676', name: '十日町', el: 170 },
-  { code: '54616', name: '小出', el: 98 },
-  { code: '42046', name: '藤原', el: 700 },
-  { code: '42091', name: 'みなかみ', el: 524 },
-  { code: '42121', name: '草津', el: 1223 },
-];
+/** 取り込むアメダス地点（座標・標高・用途は src/stations.js にまとめてある） */
+export const STATIONS = ALL_STATIONS.filter((s) => s.source === 'amedas').map((s) => ({ code: s.id, name: s.name, el: s.el }));
 /** CSV の列（time は JST・正時。値は品質フラグ 0（正常）のときだけ入れ、それ以外は空にして qc 列に要素名を残す） */
 export const ELEMS = ['snow', 'snow1h', 'snow6h', 'snow12h', 'snow24h', 'temp', 'precipitation1h', 'wind', 'windDirection', 'humidity'];
 export const COLS = ['time', ...ELEMS, 'qc'];

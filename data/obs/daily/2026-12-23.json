@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-23",
+ "recorded_at": "2026-12-23T14:25:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": 40,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": 10,
+   "assumed_cm": null,
+   "assumed_from": "",
+   "assumed_window": "",
+   "status": "営業中",
+   "precip_type": "",
+   "precip_type_top_m": null,
+   "precip_type_window": "",
+   "source_type": "surfsnow",
+   "source": "https://surfsnow.jp/guide/htm/r0070s.htm",
+   "reported_at": "12/23（時刻なし）",
+   "note": "SURF&SNOW「ゲレンデインフォメーション 2026/12/23」。積雪40cm・前日比+10cmは情報源の値（平均か地点値かの表記なし）。雪質 人工雪、ゲレンデ状況 一部滑走可。本文「かぐらエリアは本日より営業を再開いたします。」晴れ・気温-6℃・南の風3m、「昨日からの降雪はありません」（新雪の数値欄なしのためnewSnowはnull）。情報源ページを変更：従来のr0070we.htmは12/22時点の古い版しか取得できず（12/22は平均30cm・差+30）、同サイトのr0070s.htmを使用。公式は12/22 7:00時点の表示のみで読めず。12/7〜12/22は営業中止。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-23T14:25:00+09:00",
+   "source": "https://surfsnow.jp/guide/htm/r0070r.htm",
+   "note": "昼の確認。SURF&SNOW 12/23ゲレンデインフォメーション全文（r0070r、12:36頃取得の版）は「かぐらエリアは本日より営業を再開」「天候：晴れ 気温：-6℃ 風向・風速：南の風3m」「みつまたロープウェーは8：00から営業」のみで、強風・運休の記載なし（朝の発表のままで日中の更新なし）。公式お知らせページはボット対策で本文読めず、公式トップも運行状況なし、weathernewsは値が空。WebSearch（かぐら 強風 運休 12月23日 等）で当日の該当情報なし。索道別の当日運行状況を確認できないため朝に続き「確認できず」。田代エリアは12/26以降営業開始予定でシーズン前（風ではない）。",
+   "recorded_by": "claude"
+  }
+ ]
+}

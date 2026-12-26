@@ -32,7 +32,7 @@
 
 ## データの書き手（HANDOFF §5.3, §6）
 
-書き手ごとにディレクトリを分け、他の書き手のファイルは編集しない。`data/muse/` は Muse（Mi が使う別 AI）だけが書く。`data/forecast/`・`data/obs/all.csv`・`data/latest.json`・`data/verify/` は GitHub Actions。`data/obs/daily/` は Claude の定期実行（Mi の手入力を含む）。`weights.json` は Actions が候補を出すだけで、本番の重みを自動で書き換えない。
+書き手ごとにディレクトリを分け、他の書き手のファイルは編集しない。`data/muse/` は Muse（Mi が使う別 AI）だけが書く。`data/forecast/`・`data/obs/all.csv`・`data/obs/amedas/`・`data/latest.json`・`data/verify/` は GitHub Actions。`data/obs/daily/` と `data/obs/station/`（観測点の1時間値）は Claude の定期実行（Mi の手入力を含む）。`weights.json` は Actions が候補を出すだけで、本番の重みを自動で書き換えない。
 
 ## Open-Meteo の利用制限
 
@@ -56,7 +56,8 @@ docs/HANDOFF.md            … 引き継ぎ書（正）
 capture.html               … スマホのブラウザで実 API の応答を取る取得ページ（Pages で配信。legacy/index.html を初期設定で動かして記録し、新しい版だけが使う応答も足す）
 tools/snapshot.mjs         … 予報の保存（Actions の snapshot.yml から1日2回。data/forecast/snapshots/ と data/latest.json）
 tools/amedas.mjs           … アメダスの毎時値（積雪深など7地点）を data/obs/amedas/<地点>/YYYY-MM.csv へ（obs.yml から毎朝）
-tools/obs-daily.mjs        … 記録アーティファクトの obs/lift/liftcheck（db_list の as_file 出力）→ data/obs/daily/YYYY-MM-DD.json
+tools/obs-daily.mjs        … 記録アーティファクトの obs/lift/liftcheck（db_list の as_file 出力）→ data/obs/daily/YYYY-MM-DD.json。--station で観測点の1時間値 → data/obs/station/<ID>_<名前>/YYYY-MM.csv
+src/stations.js            … 観測点（検証の正解。三俣・二居・浅貝・武尊高原とアメダス）の座標・標高・側（かぐら側／川場側）・用途。スキー場のエリアとは別
 tools/obs-all.mjs          … data/obs/daily → data/obs/all.csv（obs.yml）
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
