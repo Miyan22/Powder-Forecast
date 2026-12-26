@@ -28,7 +28,8 @@
 - 実績の `assumed_cm`（source_type `model`）は観測ではなくモデルの値（Mi が現地とほぼ同じと判断した MSM など）。検証で MSM 自身を評価するときは使わない（循環になる）。
 - かぐら運休リスク：各エリアは自分の標高の風、営業 8〜17時のみ、南寄り（135°〜247.5°）で基準切替。数字は根拠なしの仮。
 - 信頼度 A/B/C：ばらつき（標準偏差÷(平均+1)：≤0.35 A、≤0.7 B）。予報時間・モデル数による格下げは**入れない**（ユーザー指示）。
-- 実績の正解に **ERA5 等の再解析を使わない**（山の降雪を過小に出す）。スキー場発表・Mi の手入力・アメダス積雪深を使う。
+- 実績の正解に **ERA5 等の再解析を使わない**（山の降雪を過小に出す）。自動の検証の正解は観測点（三俣・二居・武尊高原、参考に浅貝・アメダス）の積雪の増加。スキー場発表・Mi の手入力は参考。エリアの予報と観測点を直接比べず、予報は観測点の座標・標高で取る。
+- まだやらない（次の冬型が2〜3回たまってから Mi と相談）：雪水比の初期値を Kuchera に、重みの変更、標高補正。
 
 ## データの書き手（HANDOFF §5.3, §6）
 
@@ -59,6 +60,7 @@ tools/amedas.mjs           … アメダスの毎時値（積雪深など7地点
 tools/obs-daily.mjs        … 記録アーティファクトの obs/lift/liftcheck（db_list の as_file 出力）→ data/obs/daily/YYYY-MM-DD.json。--station で観測点の1時間値 → data/obs/station/<ID>_<名前>/YYYY-MM.csv
 src/stations.js            … 観測点（検証の正解。三俣・二居・浅貝・武尊高原とアメダス）の座標・標高・側（かぐら側／川場側）・用途。スキー場のエリアとは別
 tools/obs-all.mjs          … data/obs/daily → data/obs/all.csv（obs.yml）
+tools/verify.mjs           … 検証（verify.yml、15:37 JST）。観測点の積雪の増加と、Previous Runs API で観測点の座標・標高について取った予報を比べ、data/verify/ に書く
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
 tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
@@ -79,6 +81,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 - `npm run capture:synthetic` … 合成応答を `tests/fixtures/openmeteo/synthetic/` に書き出す（確認用。git には入れない）
 - `npm run golden:legacy` … 正解値をすべて作り直す（旧版は凍結なので、新しい元を足したときだけ）
 - `node tools/snapshot.mjs --out <dir>` … 予報を取ってスナップショットを書く（実 API・約6分）。`--fixture <名前|synthetic>` で保存した応答から
+- `node tools/verify.mjs --from 2026-12-25 --to 2026-12-27` … 検証（実 API。このクラウド環境の IP は日次上限にかかりやすいので、ふだんは Actions の verify.yml を手動実行）
 
 ## 回帰テストの考え方
 
@@ -94,7 +97,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 2. ✅ 実 API で model id・ensemble id・変数の有無を確認 → [`docs/api-check-2026-12-14.md`](docs/api-check-2026-12-14.md)
 3. ✅ ロジックをモジュールに分割（回帰テストが通ること）。ECMWF の上空は ecmwf_ifs025 から（Mi 承認済み）
 4. ✅ 画面構成の作り直し（§4）と改善（§3）。main に反映済み
-5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は 05:23・18:23 JST に動く（実 API での初回の成否を確認すること）。verify は実績の方針（6）の後
+5. 🔶 GitHub Actions：deploy は Pages のブランチ配信（main への push で反映）のまま。snapshot.yml は 05:23・18:23 JST の予定だが、GitHub の定期実行が毎回3〜8時間遅れて作られる（2026-12-26 確認。直し方は Mi と相談中）。verify.yml は 2026-12-26 から
 6. 🔶 実績データ（Mi 承認済みの方針）：記録アーティファクトは手入力の画面として残す（定期実行「湯沢降雪実績ログ」9:21・14:21 が書く）。別の定期実行「湯沢降雪実績ログ → リポジトリ」（14:47、この環境で動く）が過去7日分を `data/obs/daily/` へコミット（記録側のセッションはリポジトリをつなげないため分けた）。アメダスは Actions（気象庁の表示用 JSON の利用は Mi 承認済み）。12/2〜12/6 の既存記録は移行済み
 7. Muse 向けの `data/latest.json`
 

@@ -1,0 +1,55 @@
+# 予報の検証（HANDOFF §5.2・§7）：観測点の積雪の増加と、Previous Runs API で取った観測点の予報を比べて data/verify/ に書く。
+# 重みや設定は自動で書き換えない（結果を見て Mi が決める）。Open-Meteo は失敗したら次回に回す。
+name: verify
+
+on:
+  schedule:
+    - cron: '37 6 * * *' # 15:37 JST（観測点の写し 14:47 のあと）
+  push:
+    branches: [main]
+    paths: ['data/obs/station/**']
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 探し始める日（JST、YYYY-MM-DD。空なら7日前）
+        default: ''
+      to:
+        description: 探し終わる日（JST、YYYY-MM-DD。空なら今の6時間前まで）
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 検証
+        run: |
+          args=""
+          if [ -n "${{ inputs.from }}" ]; then args="$args --from ${{ inputs.from }}"; fi
+          if [ -n "${{ inputs.to }}" ]; then args="$args --to ${{ inputs.to }}"; fi
+          node tools/verify.mjs --data data $args
+      - name: commit
+        run: |
+          git add data/verify 2>/dev/null || true
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "予報の検証 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
