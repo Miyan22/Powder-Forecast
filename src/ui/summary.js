@@ -26,7 +26,7 @@ export function summaryHTML(ctx, sel) {
       <span class="lb">滑走中</span><span class="mid">${s.mean == null ? '—' : amt(s.mean)}<small>cm</small></span>
       <span class="bd2">${badges}</span>${risk}</button>`;
   }).join('');
-  return `<section class="sumrow" aria-label="日別サマリー"><div class="sh"><b>日別</b><span>${esc(p.name)}（${esc(p.el)}m）・朝イチ＝前日15時〜8時・滑走中＝8〜15時・*は期間の一部だけ</span></div><div class="cards" id="cards">${cards}</div>${outlookHTML(ctx, sel)}</section>`;
+  return `<section class="sumrow" aria-label="日別サマリー"><div class="sh"><b>日別</b><span>${esc(p.name)}（${esc(p.el)}m）・朝イチ＝前日15時〜8時・滑走中＝8〜15時・*は期間の一部だけ</span></div><div class="cards" id="cards">${cards}</div><div id="stn"></div>${outlookHTML(ctx, sel)}</section>`;
 }
 
 const MARK_CLS = { '◎': 'm2', '○': 'm1', '△': 'm0', '?': 'mq' };

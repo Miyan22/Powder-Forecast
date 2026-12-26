@@ -6,6 +6,8 @@ import { buildSnapshot, snapshotsToCSV } from '../snapshot.js';
 import { esc } from './format.js';
 import { timelineHTML, COLW, LABW, WIDE } from './timeline.js';
 import { sectionHTML } from './section.js';
+import { stationHTML } from './station.js';
+import { cardStation, loadStation, summarizeStation } from '../stationobs.js';
 import { summaryHTML } from './summary.js';
 import { gridHTML } from './grid.js';
 import { settingsHTML, applySetting } from './settings.js';
@@ -37,6 +39,16 @@ function snapInfo() {
   return `保存した予報 ${s.length} 件（最新 ${last.getUTCMonth() + 1}/${last.getUTCDate()} ${hm(last)}）`;
 }
 
+// 観測点の実測：予報の表示を待たせないよう後から入れる。読めなければ何も出さない
+const stn = {}; // スキー場 id → {rows} または {p: Promise}
+function fillStation(r) {
+  const st = cardStation(r.id), el = $('stn'); if (!st || !el) return;
+  const c = stn[r.id];
+  if (c?.rows) { el.innerHTML = stationHTML(st, summarizeStation(c.rows, A.nowJ())); return; }
+  if (c) return; // 読み込み中
+  stn[r.id] = { p: loadStation(fetchFn, st, A.nowJ()).then((rows) => { stn[r.id] = { rows }; if (tab === r.id) fillStation(r); }, () => { delete stn[r.id]; }) };
+}
+
 // PC（幅 1024px 以上）はタイムラインの列を広げる。幅が境をまたいだら描き直す
 const wideMQ = window.matchMedia('(min-width:1024px)');
 const lay = () => (wideMQ.matches ? WIDE : { colw: COLW, labw: LABW });
@@ -61,6 +73,8 @@ async function render(force = false) {
   $('out').innerHTML = cfg.view === 'tl'
     ? summaryHTML(ctx, sel) + timelineHTML(ctx, { sel, openDay: ui.openDay[r.id], openCell: ui.openCell[r.id], ...lay() }) + sectionHTML(ctx, sel, lay())
     : gridHTML(ctx);
+
+  if (cfg.view === 'tl') { if (force && stn[r.id]?.rows) delete stn[r.id]; fillStation(r); }
 
   // 同じスキー場の再描画ではスクロール位置を保つ。初めて開いたスキー場は現在の列へ
   const nsc = $('tlscroll'), cards = $('cards');

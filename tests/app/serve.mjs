@@ -10,7 +10,7 @@ export const APP = 'https://app.local/Powder-Forecast/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json' };
 
 /** source：'synthetic' または fixture 名。apiHook(url) が応答を返せばそれを使う（上限の再現など） */
-export async function openApp({ source = 'synthetic', viewport = { width: 360, height: 800 }, deviceScaleFactor = 1, storage = {}, apiHook } = {}) {
+export async function openApp({ source = 'synthetic', viewport = { width: 360, height: 800 }, deviceScaleFactor = 1, storage = {}, apiHook, fileHook } = {}) {
   const sf = sourceFetch(source);
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport, deviceScaleFactor });
@@ -24,6 +24,8 @@ export async function openApp({ source = 'synthetic', viewport = { width: 360, h
     if (url.startsWith(APP)) {
       let rel = decodeURIComponent(new URL(url).pathname.slice('/Powder-Forecast/'.length)) || 'index.html';
       if (rel.endsWith('/')) rel += 'index.html';
+      const fh = fileHook && fileHook(rel); // リポジトリのファイルの代わりに返す内容（観測点の CSV など）
+      if (fh != null) return route.fulfill({ status: 200, contentType: 'text/csv; charset=utf-8', body: fh });
       const f = path.join(ROOT, rel);
       if (!f.startsWith(ROOT) || !fs.existsSync(f)) return route.fulfill({ status: 404, body: 'not found' });
       return route.fulfill({ status: 200, contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });

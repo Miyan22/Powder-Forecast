@@ -504,7 +504,7 @@ export function breakdown(ctx, ti, key) {
   const rows = ctx.models.map((m) => {
     const D = ctx.data.models[m.id], o = col.models.get(m.id);
     return { id: m.id, name: m.name, ok: !!(D && D.ok), err: D && !D.ok ? D.err : null, used: useM(ctx, m), w: W(ctx, m, mid),
-      sn: o ? o.sn : null, rn: o ? o.rn : null, hours: o ? o.n : 0, full: !!o && o.n === periodHours(i) };
+      sn: o ? o.sn : null, rn: o ? o.rn : null, lin: o ? o.lin : null, ku: o && o.kun === o.n ? o.ku : null, hours: o ? o.n : 0, full: !!o && o.n === periodHours(i) };
   });
   const EP = ensWindows(ctx, ti, pk, timelineFrame(ctx).t0);
   const ea = ensFilter(EP.get(key), periodHours(i));
