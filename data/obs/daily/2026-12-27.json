@@ -1,0 +1,63 @@
+{
+ "date": "2026-12-27",
+ "recorded_at": "2026-12-27T14:32:00+09:00",
+ "obs": [
+  {
+   "resort": "kagura",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": null,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": null,
+   "assumed_cm": null,
+   "assumed_from": "",
+   "assumed_window": "",
+   "status": "取得失敗",
+   "precip_type": "",
+   "precip_type_top_m": null,
+   "precip_type_window": "",
+   "source_type": "surfsnow",
+   "source": "https://surfsnow.jp/guide/htm/r0070we.htm",
+   "reported_at": "",
+   "note": "今日の値を取得できず。SURF&SNOW は r0070we・r0070s が12/26の版、r0070r が12/25の版（いずれも保存済みの古い版）で12/27の列なし。公式お知らせはボット対策で本文読めず、湯沢町観光協会 ski-print は2026/02/09表示の古い版、新潟観光ナビは12/24版、weathernews は値が空。前日の値は流用せず数値null。",
+   "recorded_by": "claude"
+  },
+  {
+   "resort": "kandatsu",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "new_snow_window": "",
+   "depth_cm": 30,
+   "depth_lo_cm": null,
+   "depth_hi_cm": null,
+   "depth_diff_cm": null,
+   "assumed_cm": null,
+   "assumed_from": "",
+   "assumed_window": "",
+   "status": "営業中",
+   "precip_type": "",
+   "precip_type_top_m": null,
+   "precip_type_window": "",
+   "source_type": "official",
+   "source": "https://www.kandatsu.com/",
+   "reported_at": "12/27（時刻なし）",
+   "note": "神立公式トップ「2026年12月27日（日）更新」：積雪30cm、気温-9℃、天気 晴れ、雪質 湿雪。新雪の記載なし。平均か地点値かの表記なし。本日12/27オープン（12/26付お知らせ「OPEN決定 27日（日）」、12/11予定から延期）。取得した版（07:06頃）はリフト0/5・コース0/16で営業開始前の表示。オープン初日のためdepthDiffはnull。",
+   "recorded_by": "claude"
+  }
+ ],
+ "lift": [],
+ "liftcheck": [
+  {
+   "resort": "kagura",
+   "result": "確認できず",
+   "checked_at": "2026-12-27T14:32:00+09:00",
+   "source": "https://surfsnow.jp/guide/htm/r0070we.htm",
+   "note": "昼の確認。SURF&SNOW r0070we に12/27(SUN)の行あり：積雪深80・積雪差0・新雪・ゲレンデ状況「一部滑走可」（強風の記述なし。原因は書かれないので運休有無の判断には使えない）。公式 2026winter_reopen（12/21付、田代は12/26以降/12/28営業開始予定と記載）に当日の運行情報なし。weathernews は値が空。WebSearch（かぐらスキー場 強風 運休 12月27日／かぐら 運行状況 2026年12月27日／かぐら 田代 運休 強風 2026年12月27日）で当日の強風運休情報は見つからず。索道ごとの当日運行状況は確認できないため「確認できず」のまま。朝：公式お知らせはボット対策で本文読めず、SURF&SNOW は12/26以前の版のみ。",
+   "recorded_by": "claude"
+  }
+ ]
+}
