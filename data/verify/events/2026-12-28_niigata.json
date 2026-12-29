@@ -1,0 +1,1276 @@
+{
+ "id": "2026-12-28_niigata",
+ "side": "niigata",
+ "side_name": "かぐら側（新潟・湯沢町）",
+ "start": "2026-12-28T21:00",
+ "end": "2026-12-29T08:00",
+ "stations": [
+  {
+   "id": "300229",
+   "name": "三俣",
+   "el": 633,
+   "role": "verify",
+   "source": "powdersearch",
+   "obs": {
+    "base_time": "2026-12-28T19:00",
+    "base_cm": 23,
+    "onset": "2026-12-28T21:00",
+    "peak_time": "2026-12-29T08:00",
+    "peak_cm": 35,
+    "increase_cm": 12,
+    "depth_9am_cm": null,
+    "increase_to_9am_cm": null
+   },
+   "window": "2026-12-28T09:00〜2026-12-29T08:00",
+   "models": [
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "used": "jma_msm",
+     "upper": "jma_msm",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 4.7,
+       "snow_water_mm": 4.7,
+       "snow_lin_cm": 3.8,
+       "snow_kuchera_cm": 4.9,
+       "obs_over_lin": 3.18,
+       "obs_over_kuchera": 2.44,
+       "slr_needed": 25.5,
+       "onset_fc": "2026-12-29T02:00",
+       "onset_shift_h": 5,
+       "temp_bias": 0,
+       "temp_mae": 0.8,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 5.3,
+       "snow_water_mm": 5.3,
+       "snow_lin_cm": 4.1,
+       "snow_kuchera_cm": 5.1,
+       "obs_over_lin": 2.96,
+       "obs_over_kuchera": 2.35,
+       "slr_needed": 22.6,
+       "onset_fc": "2026-12-29T01:00",
+       "onset_shift_h": 4,
+       "temp_bias": 0.5,
+       "temp_mae": 0.9,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 4.4,
+       "snow_water_mm": 4.4,
+       "snow_lin_cm": 3.4,
+       "snow_kuchera_cm": 4.3,
+       "obs_over_lin": 3.53,
+       "obs_over_kuchera": 2.77,
+       "slr_needed": 27.3,
+       "onset_fc": "2026-12-29T03:00",
+       "onset_shift_h": 6,
+       "temp_bias": 0.4,
+       "temp_mae": 0.9,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "used": "jma_gsm",
+     "upper": "jma_gsm",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 15.6,
+       "snow_water_mm": 15,
+       "snow_lin_cm": 10.9,
+       "snow_kuchera_cm": 12.2,
+       "obs_over_lin": 1.11,
+       "obs_over_kuchera": 0.98,
+       "slr_needed": 8,
+       "onset_fc": "2026-12-28T19:00",
+       "onset_shift_h": -2,
+       "temp_bias": 0.7,
+       "temp_mae": 0.8,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 16.6,
+       "snow_water_mm": 16.1,
+       "snow_lin_cm": 11.7,
+       "snow_kuchera_cm": 13.5,
+       "obs_over_lin": 1.03,
+       "obs_over_kuchera": 0.89,
+       "slr_needed": 7.5,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -1,
+       "temp_bias": 0.4,
+       "temp_mae": 0.6,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 11.4,
+       "snow_water_mm": 11,
+       "snow_lin_cm": 8.8,
+       "snow_kuchera_cm": 10.8,
+       "obs_over_lin": 1.37,
+       "obs_over_kuchera": 1.11,
+       "slr_needed": 10.9,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": -0.2,
+       "temp_mae": 1,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "used": "ecmwf_ifs",
+     "upper": "ecmwf_ifs025",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 13.5,
+       "snow_water_mm": 13.5,
+       "snow_lin_cm": 11,
+       "snow_kuchera_cm": 13.1,
+       "obs_over_lin": 1.09,
+       "obs_over_kuchera": 0.91,
+       "slr_needed": 8.9,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -1,
+       "temp_bias": -0.2,
+       "temp_mae": 1.3,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 16,
+       "snow_water_mm": 16,
+       "snow_lin_cm": 12.8,
+       "snow_kuchera_cm": 15.3,
+       "obs_over_lin": 0.94,
+       "obs_over_kuchera": 0.78,
+       "slr_needed": 7.5,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": 0.1,
+       "temp_mae": 1.2,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 9.9,
+       "snow_water_mm": 9.9,
+       "snow_lin_cm": 8.4,
+       "snow_kuchera_cm": 10,
+       "obs_over_lin": 1.43,
+       "obs_over_kuchera": 1.2,
+       "slr_needed": 12.1,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": -0.3,
+       "temp_mae": 1.6,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "used": "icon_seamless",
+     "upper": "icon_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 16.6,
+       "snow_water_mm": 16.6,
+       "snow_lin_cm": 11.9,
+       "snow_kuchera_cm": 14.1,
+       "obs_over_lin": 1.01,
+       "obs_over_kuchera": 0.85,
+       "slr_needed": 7.2,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0.8,
+       "temp_mae": 0.8,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 12.2,
+       "snow_water_mm": 12.2,
+       "snow_lin_cm": 9.4,
+       "snow_kuchera_cm": 11.7,
+       "obs_over_lin": 1.28,
+       "obs_over_kuchera": 1.03,
+       "slr_needed": 9.8,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0.4,
+       "temp_mae": 1,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 10,
+       "snow_water_mm": 10,
+       "snow_lin_cm": 7.6,
+       "snow_kuchera_cm": 9.2,
+       "obs_over_lin": 1.57,
+       "obs_over_kuchera": 1.3,
+       "slr_needed": 12,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 3,
+       "temp_bias": 0.5,
+       "temp_mae": 0.9,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "used": "gfs_seamless",
+     "upper": "gfs_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 24.5,
+       "snow_water_mm": 24.5,
+       "snow_lin_cm": 18.7,
+       "snow_kuchera_cm": 23.5,
+       "obs_over_lin": 0.64,
+       "obs_over_kuchera": 0.51,
+       "slr_needed": 4.9,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": -0.3,
+       "temp_mae": 0.7,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 20.2,
+       "snow_water_mm": 20.2,
+       "snow_lin_cm": 15.4,
+       "snow_kuchera_cm": 19.3,
+       "obs_over_lin": 0.78,
+       "obs_over_kuchera": 0.62,
+       "slr_needed": 5.9,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -1,
+       "temp_bias": -0.2,
+       "temp_mae": 0.6,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 10.9,
+       "snow_water_mm": 10.8,
+       "snow_lin_cm": 9,
+       "snow_kuchera_cm": 11.8,
+       "obs_over_lin": 1.34,
+       "obs_over_kuchera": 1.02,
+       "slr_needed": 11.1,
+       "onset_fc": "2026-12-29T02:00",
+       "onset_shift_h": 5,
+       "temp_bias": -1.6,
+       "temp_mae": 1.7,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "used": "gem_seamless",
+     "upper": "gem_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 4.3,
+       "snow_water_mm": 4.3,
+       "snow_lin_cm": 3.3,
+       "snow_kuchera_cm": 4.1,
+       "obs_over_lin": 3.63,
+       "obs_over_kuchera": 2.96,
+       "slr_needed": 27.9,
+       "onset_fc": "2026-12-29T04:00",
+       "onset_shift_h": 7,
+       "temp_bias": 0.1,
+       "temp_mae": 0.7,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 1.1,
+       "snow_water_mm": 1.1,
+       "snow_lin_cm": 0.9,
+       "snow_kuchera_cm": 1,
+       "obs_over_lin": 13.41,
+       "obs_over_kuchera": 11.49,
+       "slr_needed": 109.1,
+       "onset_fc": null,
+       "onset_shift_h": null,
+       "temp_bias": -0.3,
+       "temp_mae": 1,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 1.9,
+       "snow_water_mm": 1.9,
+       "snow_lin_cm": 1.5,
+       "snow_kuchera_cm": 1.8,
+       "obs_over_lin": 8.14,
+       "obs_over_kuchera": 6.55,
+       "slr_needed": 63.2,
+       "onset_fc": "2026-12-29T04:00",
+       "onset_shift_h": 7,
+       "temp_bias": -0.1,
+       "temp_mae": 0.9,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "used": "meteofrance_seamless",
+     "upper": "meteofrance_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 11.6,
+       "snow_water_mm": 0,
+       "snow_lin_cm": 0,
+       "snow_kuchera_cm": 0,
+       "obs_over_lin": null,
+       "obs_over_kuchera": null,
+       "slr_needed": null,
+       "onset_fc": null,
+       "onset_shift_h": null,
+       "temp_bias": 3.3,
+       "temp_mae": 3.3,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 13,
+       "snow_water_mm": 0,
+       "snow_lin_cm": 0,
+       "snow_kuchera_cm": 0,
+       "obs_over_lin": null,
+       "obs_over_kuchera": null,
+       "slr_needed": null,
+       "onset_fc": null,
+       "onset_shift_h": null,
+       "temp_bias": 3.6,
+       "temp_mae": 3.6,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 17.8,
+       "snow_water_mm": 0,
+       "snow_lin_cm": 0,
+       "snow_kuchera_cm": 0,
+       "obs_over_lin": null,
+       "obs_over_kuchera": null,
+       "slr_needed": null,
+       "onset_fc": null,
+       "onset_shift_h": null,
+       "temp_bias": 3.7,
+       "temp_mae": 3.7,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "used": "ukmo_seamless",
+     "upper": "ukmo_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 13.6,
+       "snow_water_mm": 13.5,
+       "snow_lin_cm": 10.5,
+       "snow_kuchera_cm": 13.4,
+       "obs_over_lin": 1.14,
+       "obs_over_kuchera": 0.9,
+       "slr_needed": 8.9,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 2,
+       "temp_bias": 0.2,
+       "temp_mae": 0.7,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 5.2,
+       "snow_water_mm": 5.2,
+       "snow_lin_cm": 3.8,
+       "snow_kuchera_cm": 4.7,
+       "obs_over_lin": 3.13,
+       "obs_over_kuchera": 2.58,
+       "slr_needed": 23.1,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0.3,
+       "temp_mae": 0.7,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 3.7,
+       "snow_water_mm": 3.7,
+       "snow_lin_cm": 2.8,
+       "snow_kuchera_cm": 3.5,
+       "obs_over_lin": 4.26,
+       "obs_over_kuchera": 3.39,
+       "slr_needed": 32.4,
+       "onset_fc": "2026-12-29T01:00",
+       "onset_shift_h": 4,
+       "temp_bias": 0.5,
+       "temp_mae": 0.7,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "used": "ecmwf_aifs025_single",
+     "upper": "ecmwf_aifs025_single",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 10.1,
+       "snow_water_mm": 8.8,
+       "snow_lin_cm": 8.7,
+       "snow_kuchera_cm": 8.8,
+       "obs_over_lin": 1.38,
+       "obs_over_kuchera": 1.36,
+       "slr_needed": 13.7,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": -2.4,
+       "temp_mae": 2.6,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 10.5,
+       "snow_water_mm": 9,
+       "snow_lin_cm": 8.3,
+       "snow_kuchera_cm": 8.9,
+       "obs_over_lin": 1.45,
+       "obs_over_kuchera": 1.34,
+       "slr_needed": 13.3,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": -1.7,
+       "temp_mae": 2,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 11.6,
+       "snow_water_mm": 9.9,
+       "snow_lin_cm": 9.1,
+       "snow_kuchera_cm": 9.7,
+       "obs_over_lin": 1.31,
+       "obs_over_kuchera": 1.24,
+       "slr_needed": 12.2,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": -1.8,
+       "temp_mae": 2.1,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "used": "cma_grapes_global",
+     "upper": "cma_grapes_global",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 13.6,
+       "snow_water_mm": 13.2,
+       "snow_lin_cm": 9.5,
+       "snow_kuchera_cm": 11,
+       "obs_over_lin": 1.26,
+       "obs_over_kuchera": 1.09,
+       "slr_needed": 9.1,
+       "onset_fc": "2026-12-28T19:00",
+       "onset_shift_h": -2,
+       "temp_bias": 0.7,
+       "temp_mae": 0.9,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 14.6,
+       "snow_water_mm": 14.5,
+       "snow_lin_cm": 11,
+       "snow_kuchera_cm": 13.8,
+       "obs_over_lin": 1.09,
+       "obs_over_kuchera": 0.87,
+       "slr_needed": 8.3,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0.3,
+       "temp_mae": 0.8,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 13.7,
+       "snow_water_mm": 13.5,
+       "snow_lin_cm": 9.8,
+       "snow_kuchera_cm": 11.6,
+       "obs_over_lin": 1.22,
+       "obs_over_kuchera": 1.03,
+       "slr_needed": 8.9,
+       "onset_fc": "2026-12-28T21:00",
+       "onset_shift_h": 0,
+       "temp_bias": 0.6,
+       "temp_mae": 0.6,
+       "temp_n": 17
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "used": "ncep_aigfs025",
+     "upper": "ncep_aigfs025",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 21.3,
+       "snow_water_mm": 19.8,
+       "snow_lin_cm": 15.8,
+       "snow_kuchera_cm": 20.6,
+       "obs_over_lin": 0.76,
+       "obs_over_kuchera": 0.58,
+       "slr_needed": 6.1,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": -0.1,
+       "temp_mae": 1,
+       "temp_n": 17
+      },
+      "1": {
+       "precip_mm": 24,
+       "snow_water_mm": 23,
+       "snow_lin_cm": 18.8,
+       "snow_kuchera_cm": 23.8,
+       "obs_over_lin": 0.64,
+       "obs_over_kuchera": 0.5,
+       "slr_needed": 5.2,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": -0.4,
+       "temp_mae": 1,
+       "temp_n": 17
+      },
+      "2": {
+       "precip_mm": 16.5,
+       "snow_water_mm": 16.2,
+       "snow_lin_cm": 13.7,
+       "snow_kuchera_cm": 17.6,
+       "obs_over_lin": 0.88,
+       "obs_over_kuchera": 0.68,
+       "slr_needed": 7.4,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": -0.7,
+       "temp_mae": 1.2,
+       "temp_n": 17
+      }
+     }
+    }
+   ],
+   "ens_reference": {
+    "snapshot": "2026-12-28_08.json",
+    "issued": "2026-12-28T08:58+09:00",
+    "window": "2026-12-28T15:00〜2026-12-29T08:00",
+    "station_el": 633,
+    "rows": [
+     {
+      "resort": "kagura",
+      "tier": "かぐら上部〜5ロマ",
+      "tier_el": 1700,
+      "mean": 7.79,
+      "p10": 3.09,
+      "p50": 6.94,
+      "p90": 16.71,
+      "obs_increase": 11,
+      "in_p10_p90": true,
+      "above_p90": false
+     },
+     {
+      "resort": "kagura",
+      "tier": "田代〜かぐら下部",
+      "tier_el": 1300,
+      "mean": 6.49,
+      "p10": 2.57,
+      "p50": 5.82,
+      "p90": 13.96,
+      "obs_increase": 11,
+      "in_p10_p90": true,
+      "above_p90": false
+     },
+     {
+      "resort": "kagura",
+      "tier": "みつまた",
+      "tier_el": 900,
+      "mean": 5.21,
+      "p10": 2.19,
+      "p50": 5.13,
+      "p90": 12.59,
+      "obs_increase": 11,
+      "in_p10_p90": true,
+      "above_p90": false
+     }
+    ],
+    "note": "エリア（予報の地点）と観測点は場所も標高も違う。参考として並べるだけで、検証の数字には使わない"
+   }
+  },
+  {
+   "id": "300230",
+   "name": "二居",
+   "el": 819,
+   "role": "verify",
+   "source": "powdersearch",
+   "obs": {
+    "base_time": "2026-12-28T20:00",
+    "base_cm": 13,
+    "onset": "2026-12-28T22:00",
+    "peak_time": "2026-12-29T08:00",
+    "peak_cm": 21,
+    "increase_cm": 8,
+    "depth_9am_cm": null,
+    "increase_to_9am_cm": null
+   },
+   "window": "2026-12-28T10:00〜2026-12-29T08:00",
+   "models": [
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "used": "jma_msm",
+     "upper": "jma_msm",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 3.6,
+       "snow_water_mm": 3.6,
+       "snow_lin_cm": 3.2,
+       "snow_kuchera_cm": 4.3,
+       "obs_over_lin": 2.52,
+       "obs_over_kuchera": 1.85,
+       "slr_needed": 22.2,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 2,
+       "temp_bias": 0.1,
+       "temp_mae": 0.6,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 4.7,
+       "snow_water_mm": 4.7,
+       "snow_lin_cm": 4,
+       "snow_kuchera_cm": 5.4,
+       "obs_over_lin": 2.02,
+       "obs_over_kuchera": 1.48,
+       "slr_needed": 17,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0.6,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 3.5,
+       "snow_water_mm": 3.5,
+       "snow_lin_cm": 3,
+       "snow_kuchera_cm": 4.1,
+       "obs_over_lin": 2.71,
+       "obs_over_kuchera": 1.97,
+       "slr_needed": 22.9,
+       "onset_fc": "2026-12-29T04:00",
+       "onset_shift_h": 6,
+       "temp_bias": 0.8,
+       "temp_mae": 0.8,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "used": "jma_gsm",
+     "upper": "jma_gsm",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 15.6,
+       "snow_water_mm": 15.6,
+       "snow_lin_cm": 12.5,
+       "snow_kuchera_cm": 16.1,
+       "obs_over_lin": 0.64,
+       "obs_over_kuchera": 0.5,
+       "slr_needed": 5.1,
+       "onset_fc": "2026-12-28T18:00",
+       "onset_shift_h": -4,
+       "temp_bias": 0.8,
+       "temp_mae": 0.9,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 16.5,
+       "snow_water_mm": 16.5,
+       "snow_lin_cm": 13.4,
+       "snow_kuchera_cm": 17.7,
+       "obs_over_lin": 0.6,
+       "obs_over_kuchera": 0.45,
+       "slr_needed": 4.8,
+       "onset_fc": "2026-12-28T19:00",
+       "onset_shift_h": -3,
+       "temp_bias": 0.5,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 11.4,
+       "snow_water_mm": 11.4,
+       "snow_lin_cm": 10,
+       "snow_kuchera_cm": 13.7,
+       "obs_over_lin": 0.8,
+       "obs_over_kuchera": 0.59,
+       "slr_needed": 7,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -2,
+       "temp_bias": -0.1,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "used": "ecmwf_ifs",
+     "upper": "ecmwf_ifs025",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 11.9,
+       "snow_water_mm": 11.9,
+       "snow_lin_cm": 10.5,
+       "snow_kuchera_cm": 14.4,
+       "obs_over_lin": 0.76,
+       "obs_over_kuchera": 0.55,
+       "slr_needed": 6.7,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -2,
+       "temp_bias": 0.3,
+       "temp_mae": 1,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 10.1,
+       "snow_water_mm": 10.1,
+       "snow_lin_cm": 8.8,
+       "snow_kuchera_cm": 12.1,
+       "obs_over_lin": 0.91,
+       "obs_over_kuchera": 0.66,
+       "slr_needed": 7.9,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": 0.2,
+       "temp_mae": 1.2,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 9.5,
+       "snow_water_mm": 9.5,
+       "snow_lin_cm": 8.8,
+       "snow_kuchera_cm": 12.2,
+       "obs_over_lin": 0.91,
+       "obs_over_kuchera": 0.66,
+       "slr_needed": 8.4,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": -0.2,
+       "temp_mae": 1.1,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "used": "icon_seamless",
+     "upper": "icon_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 5.3,
+       "snow_water_mm": 5.3,
+       "snow_lin_cm": 4,
+       "snow_kuchera_cm": 4.8,
+       "obs_over_lin": 2.02,
+       "obs_over_kuchera": 1.65,
+       "slr_needed": 15.1,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": 1.4,
+       "temp_mae": 1.4,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 5.8,
+       "snow_water_mm": 5.8,
+       "snow_lin_cm": 4.6,
+       "snow_kuchera_cm": 6,
+       "obs_over_lin": 1.74,
+       "obs_over_kuchera": 1.34,
+       "slr_needed": 13.8,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 2,
+       "temp_bias": 1,
+       "temp_mae": 1.1,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 4,
+       "snow_water_mm": 4,
+       "snow_lin_cm": 3.2,
+       "snow_kuchera_cm": 4.1,
+       "obs_over_lin": 2.53,
+       "obs_over_kuchera": 1.95,
+       "slr_needed": 20,
+       "onset_fc": "2026-12-29T02:00",
+       "onset_shift_h": 4,
+       "temp_bias": 0.9,
+       "temp_mae": 0.9,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "used": "gfs_seamless",
+     "upper": "gfs_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 12.6,
+       "snow_water_mm": 12.6,
+       "snow_lin_cm": 10.6,
+       "snow_kuchera_cm": 14.2,
+       "obs_over_lin": 0.76,
+       "obs_over_kuchera": 0.56,
+       "slr_needed": 6.3,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": 0.1,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 9.6,
+       "snow_water_mm": 9.6,
+       "snow_lin_cm": 8.2,
+       "snow_kuchera_cm": 11.2,
+       "obs_over_lin": 0.98,
+       "obs_over_kuchera": 0.71,
+       "slr_needed": 8.3,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": 0,
+       "temp_mae": 0.6,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 4.5,
+       "snow_water_mm": 4.5,
+       "snow_lin_cm": 4,
+       "snow_kuchera_cm": 5.5,
+       "obs_over_lin": 2,
+       "obs_over_kuchera": 1.45,
+       "slr_needed": 17.8,
+       "onset_fc": "2026-12-29T04:00",
+       "onset_shift_h": 6,
+       "temp_bias": -1,
+       "temp_mae": 1.3,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "used": "gem_seamless",
+     "upper": "gem_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 4.3,
+       "snow_water_mm": 4.3,
+       "snow_lin_cm": 3.7,
+       "snow_kuchera_cm": 4.9,
+       "obs_over_lin": 2.15,
+       "obs_over_kuchera": 1.65,
+       "slr_needed": 18.6,
+       "onset_fc": "2026-12-29T03:00",
+       "onset_shift_h": 5,
+       "temp_bias": 0.3,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 1.1,
+       "snow_water_mm": 1.1,
+       "snow_lin_cm": 1,
+       "snow_kuchera_cm": 1.2,
+       "obs_over_lin": 8,
+       "obs_over_kuchera": 6.46,
+       "slr_needed": 72.7,
+       "onset_fc": "2026-12-29T08:00",
+       "onset_shift_h": 10,
+       "temp_bias": -0.2,
+       "temp_mae": 0.8,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 1.9,
+       "snow_water_mm": 1.9,
+       "snow_lin_cm": 1.7,
+       "snow_kuchera_cm": 2.1,
+       "obs_over_lin": 4.83,
+       "obs_over_kuchera": 3.74,
+       "slr_needed": 42.1,
+       "onset_fc": "2026-12-29T04:00",
+       "onset_shift_h": 6,
+       "temp_bias": 0.1,
+       "temp_mae": 0.8,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "used": "meteofrance_seamless",
+     "upper": "meteofrance_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 11.6,
+       "snow_water_mm": 5.2,
+       "snow_lin_cm": 3.6,
+       "snow_kuchera_cm": 3.1,
+       "obs_over_lin": 2.2,
+       "obs_over_kuchera": 2.59,
+       "slr_needed": 15.4,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 2,
+       "temp_bias": 3.3,
+       "temp_mae": 3.3,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 13,
+       "snow_water_mm": 2.8,
+       "snow_lin_cm": 2,
+       "snow_kuchera_cm": 1.5,
+       "obs_over_lin": 4.03,
+       "obs_over_kuchera": 5.51,
+       "slr_needed": 28.2,
+       "onset_fc": "2026-12-29T03:00",
+       "onset_shift_h": 5,
+       "temp_bias": 3.7,
+       "temp_mae": 3.7,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 17.8,
+       "snow_water_mm": 4.3,
+       "snow_lin_cm": 3,
+       "snow_kuchera_cm": 2.2,
+       "obs_over_lin": 2.65,
+       "obs_over_kuchera": 3.57,
+       "slr_needed": 18.5,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 2,
+       "temp_bias": 3.7,
+       "temp_mae": 3.7,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "used": "ukmo_seamless",
+     "upper": "ukmo_seamless",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 3.5,
+       "snow_water_mm": 3.5,
+       "snow_lin_cm": 3.2,
+       "snow_kuchera_cm": 4.4,
+       "obs_over_lin": 2.53,
+       "obs_over_kuchera": 1.83,
+       "slr_needed": 22.9,
+       "onset_fc": "2026-12-29T05:00",
+       "onset_shift_h": 7,
+       "temp_bias": 0.3,
+       "temp_mae": 0.7,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 2.3,
+       "snow_water_mm": 2.3,
+       "snow_lin_cm": 1.9,
+       "snow_kuchera_cm": 2.6,
+       "obs_over_lin": 4.19,
+       "obs_over_kuchera": 3.09,
+       "slr_needed": 34.8,
+       "onset_fc": "2026-12-29T00:00",
+       "onset_shift_h": 2,
+       "temp_bias": -0.5,
+       "temp_mae": 1.2,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 1.7,
+       "snow_water_mm": 1.7,
+       "snow_lin_cm": 1.5,
+       "snow_kuchera_cm": 2.1,
+       "obs_over_lin": 5.42,
+       "obs_over_kuchera": 3.9,
+       "slr_needed": 47.1,
+       "onset_fc": "2026-12-29T05:00",
+       "onset_shift_h": 7,
+       "temp_bias": 0.4,
+       "temp_mae": 0.6,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "used": "ecmwf_aifs025_single",
+     "upper": "ecmwf_aifs025_single",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 5.1,
+       "snow_water_mm": 5,
+       "snow_lin_cm": 3.6,
+       "snow_kuchera_cm": 4,
+       "obs_over_lin": 2.21,
+       "obs_over_kuchera": 1.98,
+       "slr_needed": 16,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": 2,
+       "temp_mae": 2,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 4.1,
+       "snow_water_mm": 4,
+       "snow_lin_cm": 3,
+       "snow_kuchera_cm": 3.5,
+       "obs_over_lin": 2.67,
+       "obs_over_kuchera": 2.29,
+       "slr_needed": 20,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": 1.6,
+       "temp_mae": 1.6,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 4.7,
+       "snow_water_mm": 4.6,
+       "snow_lin_cm": 3.5,
+       "snow_kuchera_cm": 4.1,
+       "obs_over_lin": 2.29,
+       "obs_over_kuchera": 1.94,
+       "slr_needed": 17.4,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": 1.5,
+       "temp_mae": 1.5,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "used": "cma_grapes_global",
+     "upper": "cma_grapes_global",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 8.2,
+       "snow_water_mm": 8.2,
+       "snow_lin_cm": 6.4,
+       "snow_kuchera_cm": 8.2,
+       "obs_over_lin": 1.25,
+       "obs_over_kuchera": 0.98,
+       "slr_needed": 9.7,
+       "onset_fc": "2026-12-28T20:00",
+       "onset_shift_h": -2,
+       "temp_bias": 1.2,
+       "temp_mae": 1.2,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 6.8,
+       "snow_water_mm": 6.8,
+       "snow_lin_cm": 5.6,
+       "snow_kuchera_cm": 7.6,
+       "obs_over_lin": 1.42,
+       "obs_over_kuchera": 1.05,
+       "slr_needed": 11.7,
+       "onset_fc": "2026-12-29T01:00",
+       "onset_shift_h": 3,
+       "temp_bias": 0.6,
+       "temp_mae": 0.6,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 6.9,
+       "snow_water_mm": 6.9,
+       "snow_lin_cm": 5.4,
+       "snow_kuchera_cm": 7,
+       "obs_over_lin": 1.47,
+       "obs_over_kuchera": 1.14,
+       "slr_needed": 11.6,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": 1,
+       "temp_mae": 1,
+       "temp_n": 15
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "used": "ncep_aigfs025",
+     "upper": "ncep_aigfs025",
+     "upper_err": null,
+     "leads": {
+      "0": {
+       "precip_mm": 1.5,
+       "snow_water_mm": 1.5,
+       "snow_lin_cm": 1.3,
+       "snow_kuchera_cm": 1.8,
+       "obs_over_lin": 6.18,
+       "obs_over_kuchera": 4.55,
+       "slr_needed": 54.1,
+       "onset_fc": "2026-12-29T07:00",
+       "onset_shift_h": 9,
+       "temp_bias": 0,
+       "temp_mae": 1,
+       "temp_n": 15
+      },
+      "1": {
+       "precip_mm": 1.9,
+       "snow_water_mm": 1.9,
+       "snow_lin_cm": 1.7,
+       "snow_kuchera_cm": 2.3,
+       "obs_over_lin": 4.69,
+       "obs_over_kuchera": 3.44,
+       "slr_needed": 42.8,
+       "onset_fc": "2026-12-29T05:00",
+       "onset_shift_h": 7,
+       "temp_bias": -0.7,
+       "temp_mae": 1.3,
+       "temp_n": 15
+      },
+      "2": {
+       "precip_mm": 1.2,
+       "snow_water_mm": 1.2,
+       "snow_lin_cm": 1.1,
+       "snow_kuchera_cm": 1.6,
+       "obs_over_lin": 7.06,
+       "obs_over_kuchera": 5.14,
+       "slr_needed": 67.4,
+       "onset_fc": "2026-12-29T08:00",
+       "onset_shift_h": 10,
+       "temp_bias": -1.4,
+       "temp_mae": 1.7,
+       "temp_n": 15
+      }
+     }
+    }
+   ],
+   "ens_reference": null
+  }
+ ],
+ "reports": [
+  {
+   "date": "2026-12-28",
+   "resort": "ishiuchi",
+   "area": "中腹",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "depth_cm": 45,
+   "source_type": "official",
+   "note": "石打丸山公式トップ「12月28日 07:30更新」：積雪45cm（中腹）、気温-2℃、風 おだやか、天気はアイコンのみ。新雪・雪質の記載なし。「昨日からスキー場営業を開始」（12/27オープン）、リフト・ゴンドラ6本・8コースOPEN予定、"
+  },
+  {
+   "date": "2026-12-28",
+   "resort": "kandatsu",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "depth_cm": 25,
+   "source_type": "official",
+   "note": "神立公式トップ「2026年12月28日（月）更新」：積雪25cm、気温-3℃、天気 晴れ、雪質 湿雪。新雪の記載なし。平均か地点値かの表記なし。取得した版はリフト0/5・コース0/16（営業開始前の表示と思われる）。depthDiffは記録"
+  },
+  {
+   "date": "2026-12-29",
+   "resort": "ishiuchi",
+   "area": "中腹",
+   "elev_m": null,
+   "new_snow_cm": 0,
+   "depth_cm": 45,
+   "source_type": "official",
+   "note": "石打丸山公式トップ「12月29日 08:00更新」：積雪45cm（中腹）、新雪（昨晩からの降雪）0cm、気温0℃、風 おだやか、「今朝の天候は雪」。雪質の記載なし。リフト・ゴンドラ7本・8コース営業予定。depthDiffは記録から計算（1"
+  },
+  {
+   "date": "2026-12-29",
+   "resort": "kagura",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "depth_cm": 80,
+   "source_type": "surfsnow",
+   "note": "SURF&SNOW 12/29(火)の行：積雪深 平均80cm・積雪差0・雪質 新雪・ゲレンデ状況「一部滑走不可」。平均値。同ページでは12/26 80cm(+40)以降12/27・12/28・12/29とも80cm・差0。公式（プリンスホ"
+  },
+  {
+   "date": "2026-12-29",
+   "resort": "kandatsu",
+   "area": "全体",
+   "elev_m": null,
+   "new_snow_cm": null,
+   "depth_cm": 30,
+   "source_type": "official",
+   "note": "神立公式トップ「2026年12月29日（火）更新」：積雪30cm、気温-2.5℃、雪質 湿雪、天気はアイコン（雪）のみで文字なし。新雪の記載なし。平均か地点値かの表記なし。取得した版はリフト0/5・コース0/16。depthDiffは記録か"
+  }
+ ],
+ "notes": [
+  "正解は観測点の積雪の増加（積雪は沈むので、実際に降った量より少なく出る）。スキー場の発表・手入力（reports）は参考",
+  "予報は観測点の座標と標高で取った値（Previous Runs API）。リード 0＝最新、1＝1日前、2＝2日前の予報",
+  "上空の気温（Kuchera・暖気の判定）は予報 API の過去分で、前日時点の予報ではない",
+  "積もり始め＝前の6時間の最小より 2cm 以上積雪が増えた最初の時刻。比べる窓はその12時間前から最大の時刻まで。積もり始めのずれは、予報の雪がその窓で 1cm に達した時刻との差（負＝予報が早い）",
+  "重みや設定はこの結果で自動に書き換えない"
+ ]
+}
