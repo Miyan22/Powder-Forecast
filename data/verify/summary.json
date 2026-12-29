@@ -1,46 +1,48 @@
 {
- "updated": "2026-12-30T00:56+09:00",
+ "updated": "2026-12-30T08:45+09:00",
  "events": [
   "2026-12-20_gunma",
   "2026-12-20_niigata",
   "2026-12-26_gunma",
   "2026-12-26_niigata",
-  "2026-12-28_niigata"
+  "2026-12-28_niigata",
+  "2026-12-29_gunma",
+  "2026-12-29_niigata"
  ],
  "sides": {
   "niigata": {
    "side_name": "かぐら側（新潟・湯沢町）",
-   "events": 2,
+   "events": 3,
    "reference_only_events": 1,
-   "station_events": 4,
+   "station_events": 6,
    "models": [
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 2.42,
-       "obs_over_kuchera_median": 1.79,
-       "slr_needed_median": 21.7,
-       "onset_shift_h_median": 1,
-       "temp_bias_median": 0.2
+       "n": 6,
+       "obs_over_lin_median": 1.74,
+       "obs_over_kuchera_median": 1.27,
+       "slr_needed_median": 16.4,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": 0.1
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 2.13,
-       "obs_over_kuchera_median": 1.59,
-       "slr_needed_median": 18.2,
-       "onset_shift_h_median": 0.5,
-       "temp_bias_median": 0.5
+       "n": 6,
+       "obs_over_lin_median": 1.78,
+       "obs_over_kuchera_median": 1.33,
+       "slr_needed_median": 15.8,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": 0.6
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 2.66,
-       "obs_over_kuchera_median": 1.95,
-       "slr_needed_median": 22.9,
-       "onset_shift_h_median": 4,
-       "temp_bias_median": 0.9
+       "n": 6,
+       "obs_over_lin_median": 1.86,
+       "obs_over_kuchera_median": 1.4,
+       "slr_needed_median": 16.4,
+       "onset_shift_h_median": 0.5,
+       "temp_bias_median": 0.6
       }
      }
     },
@@ -49,28 +51,28 @@
      "name": "JMA GSM",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 1.43,
-       "obs_over_kuchera_median": 1.14,
-       "slr_needed_median": 12.7,
-       "onset_shift_h_median": -3,
-       "temp_bias_median": 0.5
+       "n": 6,
+       "obs_over_lin_median": 1.58,
+       "obs_over_kuchera_median": 1.18,
+       "slr_needed_median": 12.6,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": 0.6
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 1.43,
-       "obs_over_kuchera_median": 1.12,
-       "slr_needed_median": 12.9,
-       "onset_shift_h_median": -2,
-       "temp_bias_median": 0.4
+       "n": 6,
+       "obs_over_lin_median": 1.46,
+       "obs_over_kuchera_median": 1.1,
+       "slr_needed_median": 12.5,
+       "onset_shift_h_median": -3,
+       "temp_bias_median": 0.1
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.52,
+       "n": 6,
+       "obs_over_lin_median": 1.59,
        "obs_over_kuchera_median": 1.18,
-       "slr_needed_median": 13.6,
-       "onset_shift_h_median": -1.5,
-       "temp_bias_median": -0.1
+       "slr_needed_median": 14.1,
+       "onset_shift_h_median": -3,
+       "temp_bias_median": 0.1
       }
      }
     },
@@ -79,28 +81,28 @@
      "name": "ECMWF IFS",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 1.1,
-       "obs_over_kuchera_median": 0.86,
-       "slr_needed_median": 10,
-       "onset_shift_h_median": -1.5,
-       "temp_bias_median": 0.1
+       "n": 6,
+       "obs_over_lin_median": 1.12,
+       "obs_over_kuchera_median": 0.88,
+       "slr_needed_median": 10.8,
+       "onset_shift_h_median": -2.5,
+       "temp_bias_median": -0.2
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 1.03,
-       "obs_over_kuchera_median": 0.8,
-       "slr_needed_median": 9.4,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": 0.2
+       "n": 6,
+       "obs_over_lin_median": 1.33,
+       "obs_over_kuchera_median": 0.99,
+       "slr_needed_median": 12.9,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": 0.1
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.38,
-       "obs_over_kuchera_median": 1.09,
-       "slr_needed_median": 12.6,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": 0
+       "n": 6,
+       "obs_over_lin_median": 1.53,
+       "obs_over_kuchera_median": 1.23,
+       "slr_needed_median": 14.2,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": -0.2
       }
      }
     },
@@ -109,28 +111,28 @@
      "name": "DWD ICON",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 1.71,
-       "obs_over_kuchera_median": 1.25,
-       "slr_needed_median": 15.6,
-       "onset_shift_h_median": 0,
+       "n": 6,
+       "obs_over_lin_median": 1.98,
+       "obs_over_kuchera_median": 1.55,
+       "slr_needed_median": 16.3,
+       "onset_shift_h_median": -1.5,
        "temp_bias_median": 0.8
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 1.55,
-       "obs_over_kuchera_median": 1.14,
-       "slr_needed_median": 14.2,
-       "onset_shift_h_median": 0.5,
-       "temp_bias_median": 0.7
+       "n": 6,
+       "obs_over_lin_median": 1.76,
+       "obs_over_kuchera_median": 1.32,
+       "slr_needed_median": 15.8,
+       "onset_shift_h_median": -0.5,
+       "temp_bias_median": 0.5
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.71,
-       "obs_over_kuchera_median": 1.29,
-       "slr_needed_median": 16.2,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": 0.8
+       "n": 6,
+       "obs_over_lin_median": 2.16,
+       "obs_over_kuchera_median": 1.64,
+       "slr_needed_median": 18.5,
+       "onset_shift_h_median": 0,
+       "temp_bias_median": 0.6
       }
      }
     },
@@ -139,28 +141,28 @@
      "name": "NOAA GFS",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 0.95,
-       "obs_over_kuchera_median": 0.71,
-       "slr_needed_median": 8.7,
-       "onset_shift_h_median": -0.5,
-       "temp_bias_median": 0.2
+       "n": 6,
+       "obs_over_lin_median": 1.04,
+       "obs_over_kuchera_median": 0.77,
+       "slr_needed_median": 8.8,
+       "onset_shift_h_median": -2,
+       "temp_bias_median": 0.1
       },
       "1": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 1.15,
-       "obs_over_kuchera_median": 0.88,
-       "slr_needed_median": 11,
-       "onset_shift_h_median": -1.5,
-       "temp_bias_median": -0.5
+       "obs_over_kuchera_median": 0.85,
+       "slr_needed_median": 9.8,
+       "onset_shift_h_median": -2.5,
+       "temp_bias_median": -0.3
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.48,
-       "obs_over_kuchera_median": 1.11,
-       "slr_needed_median": 14.1,
-       "onset_shift_h_median": 2.5,
-       "temp_bias_median": -0.4
+       "n": 6,
+       "obs_over_lin_median": 1.37,
+       "obs_over_kuchera_median": 1.06,
+       "slr_needed_median": 13,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": -0.8
       }
      }
     },
@@ -169,28 +171,28 @@
      "name": "CMC GEM",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 2.6,
-       "obs_over_kuchera_median": 1.98,
-       "slr_needed_median": 23.7,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": 0.4
+       "n": 6,
+       "obs_over_lin_median": 2.89,
+       "obs_over_kuchera_median": 2.23,
+       "slr_needed_median": 24.7,
+       "onset_shift_h_median": -2,
+       "temp_bias_median": 0.5
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 5.86,
-       "obs_over_kuchera_median": 4.62,
-       "slr_needed_median": 51.6,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": 0.1
+       "n": 6,
+       "obs_over_lin_median": 4.13,
+       "obs_over_kuchera_median": 3.3,
+       "slr_needed_median": 37,
+       "onset_shift_h_median": -2,
+       "temp_bias_median": 0.5
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 4.85,
-       "obs_over_kuchera_median": 3.71,
-       "slr_needed_median": 42.4,
-       "onset_shift_h_median": 3.5,
-       "temp_bias_median": 0.4
+       "n": 6,
+       "obs_over_lin_median": 3.69,
+       "obs_over_kuchera_median": 2.81,
+       "slr_needed_median": 33.8,
+       "onset_shift_h_median": 0,
+       "temp_bias_median": 0.8
       }
      }
     },
@@ -199,28 +201,28 @@
      "name": "Météo-France",
      "leads": {
       "0": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 2.42,
        "obs_over_kuchera_median": 1.96,
        "slr_needed_median": 17,
        "onset_shift_h_median": 1,
-       "temp_bias_median": 3
+       "temp_bias_median": 3.2
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 2.4,
-       "obs_over_kuchera_median": 2.13,
-       "slr_needed_median": 17.3,
+       "n": 6,
+       "obs_over_lin_median": 3.05,
+       "obs_over_kuchera_median": 3.08,
+       "slr_needed_median": 21.3,
        "onset_shift_h_median": 3,
-       "temp_bias_median": 3.5
+       "temp_bias_median": 3.4
       },
       "2": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 2.73,
        "obs_over_kuchera_median": 2.64,
        "slr_needed_median": 19.1,
        "onset_shift_h_median": 2,
-       "temp_bias_median": 3.6
+       "temp_bias_median": 3.4
       }
      }
     },
@@ -229,28 +231,28 @@
      "name": "UKMO",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 1.17,
+       "n": 6,
+       "obs_over_lin_median": 1.21,
        "obs_over_kuchera_median": 0.9,
-       "slr_needed_median": 10.9,
-       "onset_shift_h_median": 0.5,
-       "temp_bias_median": -0.1
+       "slr_needed_median": 11.9,
+       "onset_shift_h_median": -1.5,
+       "temp_bias_median": 0
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 2.4,
-       "obs_over_kuchera_median": 1.92,
-       "slr_needed_median": 20.3,
-       "onset_shift_h_median": 0.5,
+       "n": 6,
+       "obs_over_lin_median": 2.11,
+       "obs_over_kuchera_median": 1.57,
+       "slr_needed_median": 18.5,
+       "onset_shift_h_median": -1,
        "temp_bias_median": -0.3
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 2.92,
-       "obs_over_kuchera_median": 2.29,
-       "slr_needed_median": 24.4,
-       "onset_shift_h_median": 2.5,
-       "temp_bias_median": 0.3
+       "n": 6,
+       "obs_over_lin_median": 1.95,
+       "obs_over_kuchera_median": 1.48,
+       "slr_needed_median": 17.5,
+       "onset_shift_h_median": 0,
+       "temp_bias_median": 0.2
       }
      }
     },
@@ -259,27 +261,27 @@
      "name": "ECMWF AIFS (AI)",
      "leads": {
       "0": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 2.66,
        "obs_over_kuchera_median": 2.28,
-       "slr_needed_median": 25.1,
-       "onset_shift_h_median": -0.5,
-       "temp_bias_median": -0.2
+       "slr_needed_median": 23.7,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": -0.3
       },
       "1": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 2.83,
        "obs_over_kuchera_median": 2.37,
-       "slr_needed_median": 26,
-       "onset_shift_h_median": -0.5,
+       "slr_needed_median": 25.7,
+       "onset_shift_h_median": -1,
        "temp_bias_median": -0.2
       },
       "2": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 2.65,
        "obs_over_kuchera_median": 2.21,
-       "slr_needed_median": 24.9,
-       "onset_shift_h_median": -0.5,
+       "slr_needed_median": 22.8,
+       "onset_shift_h_median": -1,
        "temp_bias_median": -0.2
       }
      }
@@ -289,28 +291,28 @@
      "name": "CMA GRAPES",
      "leads": {
       "0": {
-       "n": 4,
+       "n": 6,
        "obs_over_lin_median": 1.78,
-       "obs_over_kuchera_median": 1.4,
-       "slr_needed_median": 15.5,
-       "onset_shift_h_median": -2,
+       "obs_over_kuchera_median": 1.36,
+       "slr_needed_median": 14.8,
+       "onset_shift_h_median": -3,
        "temp_bias_median": 0.6
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 1.91,
-       "obs_over_kuchera_median": 1.45,
-       "slr_needed_median": 18,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": 0.2
+       "n": 6,
+       "obs_over_lin_median": 2.26,
+       "obs_over_kuchera_median": 1.76,
+       "slr_needed_median": 20.7,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": 0.1
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.77,
-       "obs_over_kuchera_median": 1.33,
-       "slr_needed_median": 15.5,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": 0.2
+       "n": 6,
+       "obs_over_lin_median": 1.63,
+       "obs_over_kuchera_median": 1.23,
+       "slr_needed_median": 14.3,
+       "onset_shift_h_median": -0.5,
+       "temp_bias_median": -0.2
       }
      }
     },
@@ -319,28 +321,28 @@
      "name": "NOAA AIGFS (AI)",
      "leads": {
       "0": {
-       "n": 4,
-       "obs_over_lin_median": 2.75,
-       "obs_over_kuchera_median": 2.06,
-       "slr_needed_median": 24.7,
-       "onset_shift_h_median": -0.5,
+       "n": 6,
+       "obs_over_lin_median": 1.42,
+       "obs_over_kuchera_median": 1.05,
+       "slr_needed_median": 13.2,
+       "onset_shift_h_median": -3,
        "temp_bias_median": 0.2
       },
       "1": {
-       "n": 4,
-       "obs_over_lin_median": 2.06,
-       "obs_over_kuchera_median": 1.53,
-       "slr_needed_median": 20.3,
-       "onset_shift_h_median": -1,
+       "n": 6,
+       "obs_over_lin_median": 1.35,
+       "obs_over_kuchera_median": 1,
+       "slr_needed_median": 13.2,
+       "onset_shift_h_median": -4,
        "temp_bias_median": -0.6
       },
       "2": {
-       "n": 4,
-       "obs_over_lin_median": 1.7,
-       "obs_over_kuchera_median": 1.26,
-       "slr_needed_median": 17.3,
-       "onset_shift_h_median": -1,
-       "temp_bias_median": -0.7
+       "n": 6,
+       "obs_over_lin_median": 1.27,
+       "obs_over_kuchera_median": 0.95,
+       "slr_needed_median": 12.9,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": -1
       }
      }
     }
@@ -348,37 +350,37 @@
   },
   "gunma": {
    "side_name": "川場側（群馬）",
-   "events": 1,
+   "events": 2,
    "reference_only_events": 1,
-   "station_events": 1,
+   "station_events": 2,
    "models": [
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 1.3,
-       "obs_over_kuchera_median": 0.98,
-       "slr_needed_median": 15.6,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -1.4
+       "n": 2,
+       "obs_over_lin_median": 1.72,
+       "obs_over_kuchera_median": 1.28,
+       "slr_needed_median": 20.6,
+       "onset_shift_h_median": -5.5,
+       "temp_bias_median": -1.5
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 1.16,
-       "obs_over_kuchera_median": 0.88,
-       "slr_needed_median": 14,
-       "onset_shift_h_median": -11,
+       "n": 2,
+       "obs_over_lin_median": 1.25,
+       "obs_over_kuchera_median": 0.94,
+       "slr_needed_median": 14.6,
+       "onset_shift_h_median": -7.5,
        "temp_bias_median": -1.7
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 2.1,
-       "obs_over_kuchera_median": 1.58,
-       "slr_needed_median": 23.6,
-       "onset_shift_h_median": 1,
-       "temp_bias_median": -0.9
+       "n": 2,
+       "obs_over_lin_median": 2.27,
+       "obs_over_kuchera_median": 1.69,
+       "slr_needed_median": 25.7,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": -1.5
       }
      }
     },
@@ -387,28 +389,28 @@
      "name": "JMA GSM",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 0.77,
-       "obs_over_kuchera_median": 0.57,
-       "slr_needed_median": 9.5,
-       "onset_shift_h_median": -4,
-       "temp_bias_median": -2.7
+       "n": 2,
+       "obs_over_lin_median": 0.66,
+       "obs_over_kuchera_median": 0.49,
+       "slr_needed_median": 7.8,
+       "onset_shift_h_median": -7,
+       "temp_bias_median": -2.2
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 0.81,
-       "obs_over_kuchera_median": 0.6,
-       "slr_needed_median": 10,
-       "onset_shift_h_median": -4,
-       "temp_bias_median": -2.8
+       "n": 2,
+       "obs_over_lin_median": 0.66,
+       "obs_over_kuchera_median": 0.49,
+       "slr_needed_median": 8.1,
+       "onset_shift_h_median": -7,
+       "temp_bias_median": -2.7
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 0.73,
-       "obs_over_kuchera_median": 0.54,
-       "slr_needed_median": 8.9,
-       "onset_shift_h_median": -4,
-       "temp_bias_median": -2.8
+       "n": 2,
+       "obs_over_lin_median": 0.67,
+       "obs_over_kuchera_median": 0.49,
+       "slr_needed_median": 7.9,
+       "onset_shift_h_median": -6,
+       "temp_bias_median": -2.5
       }
      }
     },
@@ -417,28 +419,28 @@
      "name": "ECMWF IFS",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 1.92,
-       "obs_over_kuchera_median": 1.47,
-       "slr_needed_median": 23,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.5
+       "n": 2,
+       "obs_over_lin_median": 2.3,
+       "obs_over_kuchera_median": 1.75,
+       "slr_needed_median": 27.2,
+       "onset_shift_h_median": -6.5,
+       "temp_bias_median": -2.3
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 2.07,
-       "obs_over_kuchera_median": 1.65,
-       "slr_needed_median": 24.1,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.5
+       "n": 2,
+       "obs_over_lin_median": 3.08,
+       "obs_over_kuchera_median": 2.4,
+       "slr_needed_median": 35.9,
+       "onset_shift_h_median": -7,
+       "temp_bias_median": -2.4
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 2.18,
-       "obs_over_kuchera_median": 1.71,
-       "slr_needed_median": 25.3,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.7
+       "n": 2,
+       "obs_over_lin_median": 3.74,
+       "obs_over_kuchera_median": 2.88,
+       "slr_needed_median": 43.9,
+       "onset_shift_h_median": -5.5,
+       "temp_bias_median": -2.8
       }
      }
     },
@@ -447,28 +449,28 @@
      "name": "DWD ICON",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 1.6,
-       "obs_over_kuchera_median": 1.19,
-       "slr_needed_median": 20.8,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": -1.3
+       "n": 2,
+       "obs_over_lin_median": 2.22,
+       "obs_over_kuchera_median": 1.64,
+       "slr_needed_median": 25.6,
+       "onset_shift_h_median": 0.5,
+       "temp_bias_median": -1
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 2.95,
-       "obs_over_kuchera_median": 2.18,
+       "n": 2,
+       "obs_over_lin_median": 3.09,
+       "obs_over_kuchera_median": 2.28,
        "slr_needed_median": 37,
-       "onset_shift_h_median": 3,
-       "temp_bias_median": -0.9
+       "onset_shift_h_median": 1,
+       "temp_bias_median": -1.3
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 2.32,
-       "obs_over_kuchera_median": 1.72,
-       "slr_needed_median": 28.5,
-       "onset_shift_h_median": 3,
-       "temp_bias_median": -0.9
+       "n": 2,
+       "obs_over_lin_median": 2.11,
+       "obs_over_kuchera_median": 1.61,
+       "slr_needed_median": 26.2,
+       "onset_shift_h_median": 0.5,
+       "temp_bias_median": -1.6
       }
      }
     },
@@ -477,28 +479,28 @@
      "name": "NOAA GFS",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 0.84,
-       "obs_over_kuchera_median": 0.63,
-       "slr_needed_median": 9.5,
-       "onset_shift_h_median": -11,
+       "n": 2,
+       "obs_over_lin_median": 0.76,
+       "obs_over_kuchera_median": 0.57,
+       "slr_needed_median": 8.7,
+       "onset_shift_h_median": -8,
        "temp_bias_median": -1.9
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 0.71,
-       "obs_over_kuchera_median": 0.55,
-       "slr_needed_median": 8.5,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -3.2
+       "n": 2,
+       "obs_over_lin_median": 0.74,
+       "obs_over_kuchera_median": 0.56,
+       "slr_needed_median": 8.7,
+       "onset_shift_h_median": -8.5,
+       "temp_bias_median": -2.7
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 0.86,
-       "obs_over_kuchera_median": 0.66,
-       "slr_needed_median": 10.2,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.7
+       "n": 2,
+       "obs_over_lin_median": 1.23,
+       "obs_over_kuchera_median": 0.94,
+       "slr_needed_median": 14.6,
+       "onset_shift_h_median": -9,
+       "temp_bias_median": -2.8
       }
      }
     },
@@ -507,28 +509,28 @@
      "name": "CMC GEM",
      "leads": {
       "0": {
-       "n": 1,
+       "n": 2,
        "obs_over_lin_median": 13.05,
        "obs_over_kuchera_median": 9.77,
        "slr_needed_median": 142.9,
        "onset_shift_h_median": 9,
-       "temp_bias_median": -1.5
+       "temp_bias_median": -1.6
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 22.43,
-       "obs_over_kuchera_median": 16.63,
+       "n": 2,
+       "obs_over_lin_median": 21.14,
+       "obs_over_kuchera_median": 15.67,
        "slr_needed_median": 285.7,
        "onset_shift_h_median": null,
-       "temp_bias_median": -1.7
+       "temp_bias_median": -1.4
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": null,
-       "obs_over_kuchera_median": 30.15,
-       "slr_needed_median": null,
+       "n": 2,
+       "obs_over_lin_median": 13.12,
+       "obs_over_kuchera_median": 19.95,
+       "slr_needed_median": 166.7,
        "onset_shift_h_median": null,
-       "temp_bias_median": -1.5
+       "temp_bias_median": -1.4
       }
      }
     },
@@ -537,28 +539,28 @@
      "name": "Météo-France",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 3.5,
-       "obs_over_kuchera_median": 2.61,
-       "slr_needed_median": 34.7,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": 0.4
+       "n": 2,
+       "obs_over_lin_median": 2.58,
+       "obs_over_kuchera_median": 1.93,
+       "slr_needed_median": 24.7,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": 1.1
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 2.85,
-       "obs_over_kuchera_median": 2.11,
-       "slr_needed_median": 26.1,
-       "onset_shift_h_median": 3,
-       "temp_bias_median": 1.3
+       "n": 2,
+       "obs_over_lin_median": 2.38,
+       "obs_over_kuchera_median": 1.81,
+       "slr_needed_median": 20.9,
+       "onset_shift_h_median": -2.5,
+       "temp_bias_median": 1.7
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 3.34,
-       "obs_over_kuchera_median": 2.46,
-       "slr_needed_median": 29.9,
-       "onset_shift_h_median": 3,
-       "temp_bias_median": 1.3
+       "n": 2,
+       "obs_over_lin_median": 2.42,
+       "obs_over_kuchera_median": 1.8,
+       "slr_needed_median": 21.3,
+       "onset_shift_h_median": -2.5,
+       "temp_bias_median": 1.5
       }
      }
     },
@@ -567,28 +569,28 @@
      "name": "UKMO",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 3.09,
-       "obs_over_kuchera_median": 2.38,
-       "slr_needed_median": 37.1,
+       "n": 2,
+       "obs_over_lin_median": 3.27,
+       "obs_over_kuchera_median": 2.46,
+       "slr_needed_median": 38.6,
        "onset_shift_h_median": 0,
-       "temp_bias_median": -2.8
+       "temp_bias_median": -2.2
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 2.25,
-       "obs_over_kuchera_median": 1.68,
-       "slr_needed_median": 30,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": -2.7
+       "n": 2,
+       "obs_over_lin_median": 2.45,
+       "obs_over_kuchera_median": 1.82,
+       "slr_needed_median": 31.2,
+       "onset_shift_h_median": 1,
+       "temp_bias_median": -2.4
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 2.95,
-       "obs_over_kuchera_median": 2.24,
-       "slr_needed_median": 35.4,
-       "onset_shift_h_median": 2,
-       "temp_bias_median": -2.2
+       "n": 2,
+       "obs_over_lin_median": 2.7,
+       "obs_over_kuchera_median": 2.02,
+       "slr_needed_median": 31.6,
+       "onset_shift_h_median": 0,
+       "temp_bias_median": -2
       }
      }
     },
@@ -597,28 +599,28 @@
      "name": "ECMWF AIFS (AI)",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 2.58,
-       "obs_over_kuchera_median": 2.03,
-       "slr_needed_median": 27.4,
-       "onset_shift_h_median": -3,
-       "temp_bias_median": -0.9
+       "n": 2,
+       "obs_over_lin_median": 2.18,
+       "obs_over_kuchera_median": 1.67,
+       "slr_needed_median": 23,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": -0.7
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 2.37,
-       "obs_over_kuchera_median": 1.82,
-       "slr_needed_median": 24.5,
-       "onset_shift_h_median": -3,
-       "temp_bias_median": -1
+       "n": 2,
+       "obs_over_lin_median": 2.16,
+       "obs_over_kuchera_median": 1.62,
+       "slr_needed_median": 22.4,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": -0.7
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 2.42,
-       "obs_over_kuchera_median": 1.85,
-       "slr_needed_median": 25,
-       "onset_shift_h_median": -3,
-       "temp_bias_median": -1
+       "n": 2,
+       "obs_over_lin_median": 2.05,
+       "obs_over_kuchera_median": 1.54,
+       "slr_needed_median": 21.4,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": -0.7
       }
      }
     },
@@ -627,27 +629,27 @@
      "name": "CMA GRAPES",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 1.09,
-       "obs_over_kuchera_median": 0.8,
-       "slr_needed_median": 13.3,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": -1.8
+       "n": 2,
+       "obs_over_lin_median": 1.04,
+       "obs_over_kuchera_median": 0.76,
+       "slr_needed_median": 12.3,
+       "onset_shift_h_median": -2,
+       "temp_bias_median": -1.7
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 0.89,
-       "obs_over_kuchera_median": 0.66,
-       "slr_needed_median": 11.7,
-       "onset_shift_h_median": 0,
-       "temp_bias_median": -2.6
+       "n": 2,
+       "obs_over_lin_median": 1.16,
+       "obs_over_kuchera_median": 0.86,
+       "slr_needed_median": 14.4,
+       "onset_shift_h_median": -1.5,
+       "temp_bias_median": -2.4
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 1.17,
-       "obs_over_kuchera_median": 0.87,
-       "slr_needed_median": 15.1,
-       "onset_shift_h_median": 2,
+       "n": 2,
+       "obs_over_lin_median": 1.01,
+       "obs_over_kuchera_median": 0.76,
+       "slr_needed_median": 12.8,
+       "onset_shift_h_median": -2,
        "temp_bias_median": -2.4
       }
      }
@@ -657,28 +659,28 @@
      "name": "NOAA AIGFS (AI)",
      "leads": {
       "0": {
-       "n": 1,
-       "obs_over_lin_median": 5.15,
-       "obs_over_kuchera_median": 3.82,
-       "slr_needed_median": 50,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.5
+       "n": 2,
+       "obs_over_lin_median": 3.75,
+       "obs_over_kuchera_median": 2.78,
+       "slr_needed_median": 38.9,
+       "onset_shift_h_median": -6,
+       "temp_bias_median": -1.7
       },
       "1": {
-       "n": 1,
-       "obs_over_lin_median": 3.98,
-       "obs_over_kuchera_median": 2.91,
-       "slr_needed_median": 40.4,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.9
+       "n": 2,
+       "obs_over_lin_median": 2.85,
+       "obs_over_kuchera_median": 2.09,
+       "slr_needed_median": 30.8,
+       "onset_shift_h_median": -6,
+       "temp_bias_median": -2.2
       },
       "2": {
-       "n": 1,
-       "obs_over_lin_median": 4.67,
-       "obs_over_kuchera_median": 3.49,
-       "slr_needed_median": 47.2,
-       "onset_shift_h_median": -11,
-       "temp_bias_median": -2.8
+       "n": 2,
+       "obs_over_lin_median": 4.11,
+       "obs_over_kuchera_median": 3.08,
+       "slr_needed_median": 46.4,
+       "onset_shift_h_median": -5.5,
+       "temp_bias_median": -2.5
       }
      }
     }
