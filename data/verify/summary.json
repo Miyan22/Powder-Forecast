@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T00:22+09:00",
+ "updated": "2026-12-30T00:56+09:00",
  "events": [
   "2026-12-20_gunma",
   "2026-12-20_niigata",
@@ -54,7 +54,7 @@
        "obs_over_kuchera_median": 1.14,
        "slr_needed_median": 12.7,
        "onset_shift_h_median": -3,
-       "temp_bias_median": 0.6
+       "temp_bias_median": 0.5
       },
       "1": {
        "n": 4,
