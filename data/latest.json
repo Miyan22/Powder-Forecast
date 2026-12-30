@@ -1,5 +1,5 @@
 {
- "issued": "2026-12-29T17:51+09:00",
+ "issued": "2026-12-30T10:22+09:00",
  "note": "朝イチ＝前日15時〜当日8時、滑走中＝8〜15時（JST）。mean＝決定論モデルの重み付き平均、median＝モデルの中央値、p10/p50/p90＝アンサンブル。パウダー判定は朝イチの中央値と降雪時の850hPa気温（候補 20cm・−3℃、本命 30cm・−6℃）。dp_hpa＝東西気圧差（38N130E−38N146E、大きいほど冬型が強い）",
  "resorts": {
   "kagura": {
@@ -10,50 +10,20 @@
      "el": 1700,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 9.3,
-        "median": 9.3,
-        "p10": 4.3,
-        "p50": 10,
-        "p90": 19.4,
-        "t850": -4.7,
-        "snow_line_m": 463,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2.6,
-        "p50": 2.7
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       },
-       "kagura_risk": {
-        "tashiro": 0,
-        "upper": 0,
-        "mitsu": 0
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 28.2,
-        "median": 24.9,
-        "p10": 5.8,
-        "p50": 15.7,
-        "p90": 28,
-        "t850": -7.3,
-        "snow_line_m": 163,
+        "mean": 33.6,
+        "median": 29.1,
+        "p10": 7.3,
+        "p50": 21,
+        "p90": 30.5,
+        "t850": -7,
+        "snow_line_m": 201,
         "complete": true
        },
        "skiing": {
-        "mean": 4.6,
-        "p50": 3
+        "mean": 5.1,
+        "p50": 2.9
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -72,17 +42,17 @@
       {
        "date": "2026-12-31",
        "morning": {
-        "mean": 0.1,
-        "median": 0,
+        "mean": 0.2,
+        "median": 0.1,
         "p10": 0,
-        "p50": 0,
-        "p90": 0.4,
-        "t850": -7.1,
+        "p50": 0.1,
+        "p90": 0.5,
+        "t850": -6.2,
         "snow_line_m": null,
         "complete": true
        },
        "skiing": {
-        "mean": 0.1,
+        "mean": 0,
         "p50": 0
        },
        "powder": null,
@@ -90,7 +60,7 @@
        "pattern_label": "その他",
        "grade": "A",
        "warn": {
-        "rain": true,
+        "rain": false,
         "plus": false
        },
        "kagura_risk": {
@@ -102,18 +72,18 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 7.7,
-        "median": 11.3,
-        "p10": 0.8,
-        "p50": 9.2,
-        "p90": 18.3,
+        "mean": 4,
+        "median": 5.4,
+        "p10": 0.7,
+        "p50": 4.9,
+        "p90": 19.1,
         "t850": 0.8,
-        "snow_line_m": 1441,
+        "snow_line_m": 1383,
         "complete": true
        },
        "skiing": {
-        "mean": 19.4,
-        "p50": 13.2
+        "mean": 21.5,
+        "p50": 13
        },
        "powder": null,
        "pattern": "winter",
@@ -132,18 +102,18 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 26.4,
-        "median": 26.3,
-        "p10": 8.6,
-        "p50": 22.1,
-        "p90": 46.8,
-        "t850": -9.6,
-        "snow_line_m": 29,
+        "mean": 23.7,
+        "median": 22.7,
+        "p10": 8.2,
+        "p50": 17.4,
+        "p90": 48.7,
+        "t850": -9.9,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 6,
-        "p50": 3
+        "mean": 7.1,
+        "p50": 4.3
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -156,6 +126,36 @@
        "kagura_risk": {
         "tashiro": 0,
         "upper": 0,
+        "mitsu": 0
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 24.8,
+        "median": 21.6,
+        "p10": 10.2,
+        "p50": 19.5,
+        "p90": 38,
+        "t850": -8,
+        "snow_line_m": 52,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 10.9,
+        "p50": 5.7
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       },
+       "kagura_risk": {
+        "tashiro": 0,
+        "upper": 1,
         "mitsu": 0
        }
       }
@@ -166,50 +166,20 @@
      "el": 1300,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 7.7,
-        "median": 8.2,
-        "p10": 3.6,
-        "p50": 8.3,
-        "p90": 15.3,
-        "t850": -4.7,
-        "snow_line_m": 450,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2.2,
-        "p50": 2.2
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       },
-       "kagura_risk": {
-        "tashiro": 0,
-        "upper": 0,
-        "mitsu": 0
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 24.1,
-        "median": 21.8,
-        "p10": 4.9,
-        "p50": 13.3,
-        "p90": 23.7,
-        "t850": -7.3,
-        "snow_line_m": 155,
+        "mean": 28.7,
+        "median": 25.1,
+        "p10": 6.2,
+        "p50": 18,
+        "p90": 25.6,
+        "t850": -7.1,
+        "snow_line_m": 190,
         "complete": true
        },
        "skiing": {
-        "mean": 4,
-        "p50": 2.5
+        "mean": 4.4,
+        "p50": 2.4
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -229,16 +199,16 @@
        "date": "2026-12-31",
        "morning": {
         "mean": 0.1,
-        "median": 0,
+        "median": 0.1,
         "p10": 0,
-        "p50": 0,
+        "p50": 0.1,
         "p90": 0.4,
-        "t850": -7.1,
+        "t850": -6.3,
         "snow_line_m": null,
         "complete": true
        },
        "skiing": {
-        "mean": 0.1,
+        "mean": 0,
         "p50": 0
        },
        "powder": null,
@@ -258,18 +228,18 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 5,
-        "median": 4.1,
-        "p10": 0.6,
-        "p50": 6.9,
-        "p90": 13.3,
+        "mean": 2.6,
+        "median": 3.4,
+        "p10": 0.5,
+        "p50": 3.9,
+        "p90": 14.1,
         "t850": 0.6,
-        "snow_line_m": 1400,
+        "snow_line_m": 1375,
         "complete": true
        },
        "skiing": {
-        "mean": 16.6,
-        "p50": 10.9
+        "mean": 18.3,
+        "p50": 11
        },
        "powder": null,
        "pattern": "winter",
@@ -288,18 +258,18 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 25.4,
-        "median": 25.3,
-        "p10": 8.4,
-        "p50": 20.2,
-        "p90": 42.1,
-        "t850": -9.6,
-        "snow_line_m": 29,
+        "mean": 22.8,
+        "median": 22.3,
+        "p10": 8.2,
+        "p50": 16.2,
+        "p90": 48,
+        "t850": -9.9,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 5.4,
-        "p50": 2.6
+        "mean": 6.2,
+        "p50": 3.7
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -314,28 +284,22 @@
         "upper": 0,
         "mitsu": 0
        }
-      }
-     ]
-    },
-    {
-     "name": "みつまた",
-     "el": 900,
-     "days": [
+      },
       {
-       "date": "2026-12-29",
+       "date": "2027-01-03",
        "morning": {
-        "mean": 6.4,
-        "median": 7.3,
-        "p10": 3.1,
-        "p50": 7.5,
-        "p90": 13.2,
-        "t850": -5,
-        "snow_line_m": 391,
+        "mean": 22.8,
+        "median": 18.6,
+        "p10": 9.7,
+        "p50": 17.6,
+        "p90": 32.3,
+        "t850": -8,
+        "snow_line_m": 46,
         "complete": true
        },
        "skiing": {
-        "mean": 1.8,
-        "p50": 2.1
+        "mean": 9.8,
+        "p50": 4.9
        },
        "powder": null,
        "pattern": "winter",
@@ -347,27 +311,33 @@
        },
        "kagura_risk": {
         "tashiro": 0,
-        "upper": 0,
+        "upper": 1,
         "mitsu": 0
        }
-      },
+      }
+     ]
+    },
+    {
+     "name": "みつまた",
+     "el": 900,
+     "days": [
       {
        "date": "2026-12-30",
        "morning": {
-        "mean": 20.2,
-        "median": 17.9,
-        "p10": 4.2,
-        "p50": 11.8,
-        "p90": 22.5,
-        "t850": -7.6,
-        "snow_line_m": 118,
+        "mean": 23.9,
+        "median": 20.3,
+        "p10": 5.3,
+        "p50": 16,
+        "p90": 23.7,
+        "t850": -7.3,
+        "snow_line_m": 144,
         "complete": true
        },
        "skiing": {
-        "mean": 3.3,
+        "mean": 3.7,
         "p50": 2.3
        },
-       "powder": null,
+       "powder": "kouho",
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "B",
@@ -385,11 +355,11 @@
        "date": "2026-12-31",
        "morning": {
         "mean": 0.1,
-        "median": 0,
+        "median": 0.1,
         "p10": 0,
-        "p50": 0,
+        "p50": 0.1,
         "p90": 0.4,
-        "t850": -7.5,
+        "t850": -6.5,
         "snow_line_m": null,
         "complete": true
        },
@@ -415,17 +385,17 @@
        "date": "2027-01-01",
        "morning": {
         "mean": 0.9,
-        "median": 1.1,
-        "p10": 0.4,
-        "p50": 4.9,
-        "p90": 13.4,
-        "t850": 0.4,
-        "snow_line_m": 1448,
+        "median": 0.1,
+        "p10": 0.5,
+        "p50": 3.6,
+        "p90": 10.4,
+        "t850": 0.7,
+        "snow_line_m": 1346,
         "complete": true
        },
        "skiing": {
-        "mean": 12.8,
-        "p50": 9.3
+        "mean": 14.4,
+        "p50": 10.2
        },
        "powder": null,
        "pattern": "winter",
@@ -444,20 +414,20 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 21.8,
-        "median": 20.9,
-        "p10": 8.3,
-        "p50": 17.7,
-        "p90": 36.5,
-        "t850": -10,
-        "snow_line_m": 29,
+        "mean": 19.7,
+        "median": 19.1,
+        "p10": 7.6,
+        "p50": 13.9,
+        "p90": 41.2,
+        "t850": -10.1,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 4.6,
-        "p50": 2.4
+        "mean": 5.2,
+        "p50": 3.3
        },
-       "powder": "kouho",
+       "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "C",
@@ -468,6 +438,36 @@
        "kagura_risk": {
         "tashiro": 0,
         "upper": 0,
+        "mitsu": 0
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 19.4,
+        "median": 15.3,
+        "p10": 8.4,
+        "p50": 14.8,
+        "p90": 30.1,
+        "t850": -8.5,
+        "snow_line_m": 29,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 8.4,
+        "p50": 4.8
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       },
+       "kagura_risk": {
+        "tashiro": 0,
+        "upper": 1,
         "mitsu": 0
        }
       }
@@ -483,45 +483,20 @@
      "el": 1000,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 10.1,
-        "median": 10.7,
-        "p10": 6.9,
-        "p50": 14.9,
-        "p90": 22.6,
-        "t850": -5.1,
-        "snow_line_m": 415,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2.1,
-        "p50": 3
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 26.3,
-        "median": 22.6,
-        "p10": 9.2,
-        "p50": 19.6,
-        "p90": 30.5,
-        "t850": -7.6,
-        "snow_line_m": 141,
+        "mean": 32,
+        "median": 21.6,
+        "p10": 9.3,
+        "p50": 21.2,
+        "p90": 31.9,
+        "t850": -7.5,
+        "snow_line_m": 157,
         "complete": true
        },
        "skiing": {
-        "mean": 4.8,
-        "p50": 3.9
+        "mean": 5.5,
+        "p50": 3.8
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -536,142 +511,11 @@
        "date": "2026-12-31",
        "morning": {
         "mean": 0.1,
-        "median": 0,
-        "p10": 0,
-        "p50": 0.1,
-        "p90": 0.8,
-        "t850": -8.1,
-        "snow_line_m": null,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0,
-        "p50": 0
-       },
-       "powder": null,
-       "pattern": "warm",
-       "pattern_label": "暖気",
-       "grade": "A",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2027-01-01",
-       "morning": {
-        "mean": 2.8,
-        "median": 2.9,
-        "p10": 0.5,
-        "p50": 5.8,
-        "p90": 15.4,
-        "t850": 0.7,
-        "snow_line_m": 1398,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 15.4,
-        "p50": 14
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2027-01-02",
-       "morning": {
-        "mean": 29.8,
-        "median": 27.4,
-        "p10": 12.4,
-        "p50": 27.1,
-        "p90": 39.2,
-        "t850": -10,
-        "snow_line_m": 27,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 8.3,
-        "p50": 4.5
-       },
-       "powder": "kouho",
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      }
-     ]
-    },
-    {
-     "name": "ミドル",
-     "el": 730,
-     "days": [
-      {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 8.3,
-        "median": 9.3,
-        "p10": 5.8,
-        "p50": 12.6,
-        "p90": 19.5,
-        "t850": -5.1,
-        "snow_line_m": 404,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 1.8,
-        "p50": 2.6
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2026-12-30",
-       "morning": {
-        "mean": 22.9,
-        "median": 19.6,
-        "p10": 8,
-        "p50": 16.8,
-        "p90": 25.7,
-        "t850": -7.6,
-        "snow_line_m": 143,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 4.1,
-        "p50": 3.2
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2026-12-31",
-       "morning": {
-        "mean": 0.1,
-        "median": 0,
+        "median": 0.1,
         "p10": 0,
         "p50": 0.1,
         "p90": 0.6,
-        "t850": -8.1,
+        "t850": -7.3,
         "snow_line_m": null,
         "complete": true
        },
@@ -691,43 +535,199 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 0.7,
-        "median": 0.3,
-        "p10": 0,
-        "p50": 3.6,
-        "p90": 12.5,
-        "t850": 0.6,
-        "snow_line_m": 1390,
+        "mean": 1.3,
+        "median": 0.5,
+        "p10": 0.2,
+        "p50": 3.5,
+        "p90": 11.8,
+        "t850": 0.9,
+        "snow_line_m": 1298,
         "complete": true
        },
        "skiing": {
-        "mean": 11.9,
-        "p50": 10.6
+        "mean": 17.5,
+        "p50": 14
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "C",
        "warn": {
-        "rain": true,
+        "rain": false,
         "plus": false
        }
       },
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 26.8,
-        "median": 24.4,
-        "p10": 11.5,
-        "p50": 23.4,
-        "p90": 35.2,
+        "mean": 27.2,
+        "median": 26.8,
+        "p10": 7,
+        "p50": 20.1,
+        "p90": 37.6,
         "t850": -10.1,
-        "snow_line_m": 25,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 7.4,
-        "p50": 3.9
+        "mean": 9.1,
+        "p50": 5.3
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 32.5,
+        "median": 23.2,
+        "p10": 14.7,
+        "p50": 29.3,
+        "p90": 49.7,
+        "t850": -8.4,
+        "snow_line_m": 36,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 14.8,
+        "p50": 6.5
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "ミドル",
+     "el": 730,
+     "days": [
+      {
+       "date": "2026-12-30",
+       "morning": {
+        "mean": 27.7,
+        "median": 19.2,
+        "p10": 8,
+        "p50": 18.4,
+        "p90": 27.5,
+        "t850": -7.5,
+        "snow_line_m": 164,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 4.7,
+        "p50": 3.3
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2026-12-31",
+       "morning": {
+        "mean": 0.1,
+        "median": 0.1,
+        "p10": 0,
+        "p50": 0.1,
+        "p90": 0.6,
+        "t850": -7.3,
+        "snow_line_m": null,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 0,
+        "p50": 0
+       },
+       "powder": null,
+       "pattern": "warm",
+       "pattern_label": "暖気",
+       "grade": "A",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-01",
+       "morning": {
+        "mean": 0.3,
+        "median": 0,
+        "p10": 0,
+        "p50": 2.1,
+        "p90": 9.6,
+        "t850": 1.1,
+        "snow_line_m": 1291,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 14,
+        "p50": 11.8
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-02",
+       "morning": {
+        "mean": 24.4,
+        "median": 23.4,
+        "p10": 6.3,
+        "p50": 17.9,
+        "p90": 33.4,
+        "t850": -10.1,
+        "snow_line_m": 2,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 8.1,
+        "p50": 4.6
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 29,
+        "median": 20.4,
+        "p10": 12.9,
+        "p50": 25.4,
+        "p90": 43.9,
+        "t850": -8.5,
+        "snow_line_m": 32,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 13.1,
+        "p50": 5.8
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -745,45 +745,20 @@
      "el": 460,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 6.2,
-        "median": 7.6,
-        "p10": 2.7,
-        "p50": 8,
-        "p90": 15.9,
-        "t850": -5.2,
-        "snow_line_m": 409,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 1.2,
-        "p50": 1.2
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": true
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 18.1,
-        "median": 16.9,
+        "mean": 21.9,
+        "median": 16.7,
         "p10": 6.8,
-        "p50": 14,
-        "p90": 21.4,
-        "t850": -7.7,
-        "snow_line_m": 146,
+        "p50": 15.7,
+        "p90": 23.3,
+        "t850": -7.5,
+        "snow_line_m": 167,
         "complete": true
        },
        "skiing": {
-        "mean": 3.2,
-        "p50": 2.7
+        "mean": 3.8,
+        "p50": 2.8
        },
        "powder": null,
        "pattern": "winter",
@@ -802,7 +777,7 @@
         "p10": 0,
         "p50": 0.1,
         "p90": 0.5,
-        "t850": -8.1,
+        "t850": -7.2,
         "snow_line_m": null,
         "complete": true
        },
@@ -825,15 +800,15 @@
         "mean": 0,
         "median": 0,
         "p10": 0,
-        "p50": 0.9,
-        "p90": 5.3,
-        "t850": null,
-        "snow_line_m": 1389,
+        "p50": 0.1,
+        "p90": 2.6,
+        "t850": 1.1,
+        "snow_line_m": 1296,
         "complete": true
        },
        "skiing": {
-        "mean": 8.2,
-        "p50": 7.5
+        "mean": 9.9,
+        "p50": 8.6
        },
        "powder": null,
        "pattern": "winter",
@@ -847,20 +822,45 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 23.2,
-        "median": 21.1,
-        "p10": 9.9,
-        "p50": 19.4,
-        "p90": 31.2,
+        "mean": 21.3,
+        "median": 20.1,
+        "p10": 5.5,
+        "p50": 15.7,
+        "p90": 29.4,
         "t850": -10.1,
-        "snow_line_m": 24,
+        "snow_line_m": 1,
         "complete": true
        },
        "skiing": {
-        "mean": 6.2,
-        "p50": 3.4
+        "mean": 6.8,
+        "p50": 3.9
        },
        "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 24.9,
+        "median": 17.7,
+        "p10": 11,
+        "p50": 21.6,
+        "p90": 38.4,
+        "t850": -8.5,
+        "snow_line_m": 32,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 11.3,
+        "p50": 5.1
+       },
+       "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "B",
@@ -881,50 +881,25 @@
      "el": 920,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 11.6,
-        "median": 12.1,
-        "p10": 10.2,
-        "p50": 15,
-        "p90": 21.7,
-        "t850": -5.3,
-        "snow_line_m": 395,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2.6,
-        "p50": 2.8
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 24,
-        "median": 20.6,
-        "p10": 10,
-        "p50": 17.9,
-        "p90": 29,
-        "t850": -7.8,
-        "snow_line_m": 152,
+        "mean": 28.7,
+        "median": 21,
+        "p10": 10.9,
+        "p50": 23.3,
+        "p90": 30.6,
+        "t850": -7.4,
+        "snow_line_m": 165,
         "complete": true
        },
        "skiing": {
-        "mean": 4.3,
-        "p50": 3.6
+        "mean": 5,
+        "p50": 3.7
        },
        "powder": "kouho",
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "A",
        "warn": {
         "rain": false,
         "plus": false
@@ -934,11 +909,11 @@
        "date": "2026-12-31",
        "morning": {
         "mean": 0.1,
-        "median": 0,
+        "median": 0.1,
         "p10": 0,
         "p50": 0.1,
-        "p90": 0.7,
-        "t850": -8.1,
+        "p90": 0.5,
+        "t850": -7.3,
         "snow_line_m": null,
         "complete": true
        },
@@ -958,18 +933,18 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 1.8,
-        "median": 0.8,
-        "p10": 0.3,
-        "p50": 5,
-        "p90": 14.6,
-        "t850": -0.2,
-        "snow_line_m": 1175,
+        "mean": 1.1,
+        "median": 0,
+        "p10": 0.6,
+        "p50": 3.6,
+        "p90": 10.4,
+        "t850": 0.9,
+        "snow_line_m": 1288,
         "complete": true
        },
        "skiing": {
-        "mean": 14.6,
-        "p50": 12.6
+        "mean": 16.7,
+        "p50": 13.3
        },
        "powder": null,
        "pattern": "winter",
@@ -983,18 +958,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 28.8,
-        "median": 27.6,
-        "p10": 11.4,
-        "p50": 22.4,
-        "p90": 38,
+        "mean": 26.3,
+        "median": 25.2,
+        "p10": 10.8,
+        "p50": 19.1,
+        "p90": 47.1,
         "t850": -10.1,
-        "snow_line_m": 23,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 8.2,
-        "p50": 5.1
+        "mean": 9.7,
+        "p50": 6.2
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 32.9,
+        "median": 23.3,
+        "p10": 12.8,
+        "p50": 22.3,
+        "p90": 46.1,
+        "t850": -8.5,
+        "snow_line_m": 27,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 15.6,
+        "p50": 7.1
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -1012,50 +1012,25 @@
      "el": 590,
      "days": [
       {
-       "date": "2026-12-29",
+       "date": "2026-12-30",
        "morning": {
-        "mean": 9.1,
-        "median": 9.8,
-        "p10": 7.9,
-        "p50": 11.4,
-        "p90": 17.5,
-        "t850": -5.3,
-        "snow_line_m": 385,
+        "mean": 22.8,
+        "median": 17.8,
+        "p10": 9,
+        "p50": 19.5,
+        "p90": 25.3,
+        "t850": -7.5,
+        "snow_line_m": 165,
         "complete": true
        },
        "skiing": {
-        "mean": 2,
-        "p50": 1.9
+        "mean": 3.9,
+        "p50": 3.1
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "A",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2026-12-30",
-       "morning": {
-        "mean": 19.1,
-        "median": 17.5,
-        "p10": 8.6,
-        "p50": 15,
-        "p90": 23.5,
-        "t850": -7.8,
-        "snow_line_m": 154,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 3.2,
-        "p50": 2.9
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
        "warn": {
         "rain": false,
         "plus": false
@@ -1068,8 +1043,8 @@
         "median": 0,
         "p10": 0,
         "p50": 0.1,
-        "p90": 0.6,
-        "t850": -8,
+        "p90": 0.4,
+        "t850": -7.2,
         "snow_line_m": null,
         "complete": true
        },
@@ -1089,45 +1064,70 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 0,
+        "mean": 0.2,
         "median": 0,
         "p10": 0,
-        "p50": 2,
-        "p90": 9.8,
-        "t850": -0.2,
-        "snow_line_m": 1165,
+        "p50": 1,
+        "p90": 4.8,
+        "t850": 1.3,
+        "snow_line_m": 1288,
         "complete": true
        },
        "skiing": {
-        "mean": 10.1,
-        "p50": 8.7
+        "mean": 12.1,
+        "p50": 9.7
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "C",
        "warn": {
-        "rain": false,
+        "rain": true,
         "plus": false
        }
       },
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 24.5,
-        "median": 23.6,
-        "p10": 10.2,
-        "p50": 18.9,
-        "p90": 33.1,
+        "mean": 22.5,
+        "median": 21.5,
+        "p10": 9.6,
+        "p50": 16.6,
+        "p90": 40.5,
         "t850": -10.1,
-        "snow_line_m": 23,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 6.8,
-        "p50": 4.3
+        "mean": 8,
+        "p50": 5.2
        },
        "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 27.8,
+        "median": 19.9,
+        "p10": 11.1,
+        "p50": 19,
+        "p90": 39.3,
+        "t850": -8.5,
+        "snow_line_m": 30,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 13.1,
+        "p50": 6
+       },
+       "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "B",
@@ -1143,64 +1143,39 @@
      "el": 260,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 3,
-        "median": 2,
-        "p10": 0.2,
-        "p50": 6.5,
-        "p90": 9.5,
-        "t850": -5.6,
-        "snow_line_m": 386,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.6,
-        "p50": 0.8
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": true,
-        "plus": true
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 13.2,
-        "median": 12,
-        "p10": 5.9,
-        "p50": 10.6,
-        "p90": 16.5,
-        "t850": -8,
-        "snow_line_m": 169,
+        "mean": 15.4,
+        "median": 11.8,
+        "p10": 6.7,
+        "p50": 13.9,
+        "p90": 18.4,
+        "t850": -7.7,
+        "snow_line_m": 178,
         "complete": true
        },
        "skiing": {
-        "mean": 2.5,
-        "p50": 2.2
+        "mean": 3.1,
+        "p50": 2.4
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "A",
        "warn": {
         "rain": false,
-        "plus": false
+        "plus": true
        }
       },
       {
        "date": "2026-12-31",
        "morning": {
-        "mean": 0,
+        "mean": 0.1,
         "median": 0,
         "p10": 0,
-        "p50": 0,
-        "p90": 0.5,
-        "t850": -8,
+        "p50": 0.1,
+        "p90": 0.4,
+        "t850": -7.1,
         "snow_line_m": null,
         "complete": true
        },
@@ -1214,7 +1189,7 @@
        "grade": "A",
        "warn": {
         "rain": false,
-        "plus": false
+        "plus": true
        }
       },
       {
@@ -1224,19 +1199,19 @@
         "median": 0,
         "p10": 0,
         "p50": 0,
-        "p90": 0.4,
+        "p90": 0.1,
         "t850": null,
-        "snow_line_m": 1161,
+        "snow_line_m": 1290,
         "complete": true
        },
        "skiing": {
-        "mean": 6,
-        "p50": 5
+        "mean": 6.8,
+        "p50": 6.4
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "C",
        "warn": {
         "rain": true,
         "plus": false
@@ -1245,18 +1220,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 19.9,
-        "median": 18.7,
-        "p10": 8.5,
-        "p50": 15.4,
-        "p90": 27.7,
+        "mean": 18.5,
+        "median": 16.1,
+        "p10": 7.9,
+        "p50": 13.6,
+        "p90": 34.3,
         "t850": -10.2,
-        "snow_line_m": 24,
+        "snow_line_m": 1,
         "complete": true
        },
        "skiing": {
-        "mean": 5.4,
-        "p50": 3.2
+        "mean": 6.4,
+        "p50": 4.1
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 22.3,
+        "median": 16.3,
+        "p10": 8.6,
+        "p50": 15.6,
+        "p90": 31.5,
+        "t850": -8.5,
+        "snow_line_m": 30,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 10.7,
+        "p50": 4.9
        },
        "powder": null,
        "pattern": "winter",
@@ -1279,50 +1279,25 @@
      "el": 920,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 11.1,
-        "median": 11.9,
-        "p10": 6.9,
-        "p50": 14.2,
-        "p90": 21.7,
-        "t850": -5.1,
-        "snow_line_m": 387,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2.5,
-        "p50": 2.9
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 24.1,
+        "mean": 28.9,
         "median": 21,
-        "p10": 8.9,
-        "p50": 17.9,
-        "p90": 29,
-        "t850": -7.5,
-        "snow_line_m": 158,
+        "p10": 10.6,
+        "p50": 23.3,
+        "p90": 30.6,
+        "t850": -7.4,
+        "snow_line_m": 179,
         "complete": true
        },
        "skiing": {
-        "mean": 4.4,
-        "p50": 3.6
+        "mean": 5,
+        "p50": 3.8
        },
        "powder": "kouho",
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "A",
        "warn": {
         "rain": false,
         "plus": false
@@ -1332,11 +1307,11 @@
        "date": "2026-12-31",
        "morning": {
         "mean": 0.1,
-        "median": 0,
+        "median": 0.1,
         "p10": 0,
         "p50": 0.1,
-        "p90": 0.7,
-        "t850": -8,
+        "p90": 0.6,
+        "t850": -7.2,
         "snow_line_m": null,
         "complete": true
        },
@@ -1356,18 +1331,18 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 1.9,
-        "median": 0.8,
-        "p10": 0.3,
-        "p50": 5,
-        "p90": 14.6,
-        "t850": 0.5,
-        "snow_line_m": 1390,
+        "mean": 1.2,
+        "median": 0,
+        "p10": 0.5,
+        "p50": 3.6,
+        "p90": 10.4,
+        "t850": 1,
+        "snow_line_m": 1293,
         "complete": true
        },
        "skiing": {
-        "mean": 14.9,
-        "p50": 12.6
+        "mean": 17,
+        "p50": 13.5
        },
        "powder": null,
        "pattern": "winter",
@@ -1381,18 +1356,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 28.2,
-        "median": 26.1,
-        "p10": 11.4,
-        "p50": 23,
-        "p90": 38,
+        "mean": 26.3,
+        "median": 24.4,
+        "p10": 10.8,
+        "p50": 19.4,
+        "p90": 47.1,
         "t850": -10.1,
-        "snow_line_m": 25,
+        "snow_line_m": 2,
         "complete": true
        },
        "skiing": {
-        "mean": 8.4,
-        "p50": 4.3
+        "mean": 9.4,
+        "p50": 5.9
+       },
+       "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 32.2,
+        "median": 23.3,
+        "p10": 13.1,
+        "p50": 22.1,
+        "p90": 46.1,
+        "t850": -8.5,
+        "snow_line_m": 32,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 15.3,
+        "p50": 6.9
        },
        "powder": "kouho",
        "pattern": "winter",
@@ -1410,50 +1410,25 @@
      "el": 590,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 8.7,
-        "median": 9.2,
-        "p10": 5.1,
-        "p50": 10.9,
-        "p90": 17.5,
-        "t850": -5.2,
-        "snow_line_m": 389,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 2,
-        "p50": 2.1
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "B",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 19.4,
-        "median": 17.7,
-        "p10": 7.4,
-        "p50": 15,
-        "p90": 23.5,
-        "t850": -7.6,
-        "snow_line_m": 158,
+        "mean": 23.2,
+        "median": 17.9,
+        "p10": 8.7,
+        "p50": 19.5,
+        "p90": 25.3,
+        "t850": -7.4,
+        "snow_line_m": 178,
         "complete": true
        },
        "skiing": {
-        "mean": 3.4,
-        "p50": 2.9
+        "mean": 3.9,
+        "p50": 3.1
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "A",
        "warn": {
         "rain": false,
         "plus": false
@@ -1462,12 +1437,12 @@
       {
        "date": "2026-12-31",
        "morning": {
-        "mean": 0,
+        "mean": 0.1,
         "median": 0,
         "p10": 0,
         "p50": 0.1,
-        "p90": 0.6,
-        "t850": -7.9,
+        "p90": 0.5,
+        "t850": -7.1,
         "snow_line_m": null,
         "complete": true
        },
@@ -1490,42 +1465,67 @@
         "mean": 0.1,
         "median": 0,
         "p10": 0,
-        "p50": 2,
-        "p90": 9.8,
-        "t850": 0.9,
-        "snow_line_m": 1382,
+        "p50": 1,
+        "p90": 4.8,
+        "t850": 1.2,
+        "snow_line_m": 1296,
         "complete": true
        },
        "skiing": {
-        "mean": 10.4,
-        "p50": 8.7
+        "mean": 12.4,
+        "p50": 10
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "C",
        "warn": {
-        "rain": false,
+        "rain": true,
         "plus": false
        }
       },
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 24,
-        "median": 22.3,
-        "p10": 10.1,
-        "p50": 19.5,
-        "p90": 33.1,
+        "mean": 22.5,
+        "median": 21.3,
+        "p10": 9.6,
+        "p50": 16.7,
+        "p90": 40.5,
         "t850": -10.1,
-        "snow_line_m": 24,
+        "snow_line_m": 1,
         "complete": true
        },
        "skiing": {
-        "mean": 7,
-        "p50": 3.6
+        "mean": 7.8,
+        "p50": 5
        },
        "powder": "kouho",
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 27.3,
+        "median": 19.9,
+        "p10": 11,
+        "p50": 18.9,
+        "p90": 39.3,
+        "t850": -8.5,
+        "snow_line_m": 32,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 12.9,
+        "p50": 5.7
+       },
+       "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
        "grade": "B",
@@ -1541,45 +1541,20 @@
      "el": 256,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 2.7,
-        "median": 2,
-        "p10": 0,
-        "p50": 4.9,
-        "p90": 9.5,
-        "t850": -5.5,
-        "snow_line_m": 394,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.6,
-        "p50": 0.3
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": true,
-        "plus": true
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 13.4,
-        "median": 12.6,
-        "p10": 5.3,
-        "p50": 10.6,
-        "p90": 16.5,
-        "t850": -7.8,
-        "snow_line_m": 162,
+        "mean": 15.7,
+        "median": 11.7,
+        "p10": 5.6,
+        "p50": 13.7,
+        "p90": 18.4,
+        "t850": -7.7,
+        "snow_line_m": 176,
         "complete": true
        },
        "skiing": {
-        "mean": 2.6,
-        "p50": 2.1
+        "mean": 3,
+        "p50": 2.2
        },
        "powder": null,
        "pattern": "winter",
@@ -1587,18 +1562,18 @@
        "grade": "B",
        "warn": {
         "rain": false,
-        "plus": false
+        "plus": true
        }
       },
       {
        "date": "2026-12-31",
        "morning": {
-        "mean": 0,
+        "mean": 0.1,
         "median": 0,
         "p10": 0,
-        "p50": 0,
-        "p90": 0.5,
-        "t850": -8,
+        "p50": 0.1,
+        "p90": 0.4,
+        "t850": -7.1,
         "snow_line_m": null,
         "complete": true
        },
@@ -1612,7 +1587,7 @@
        "grade": "A",
        "warn": {
         "rain": false,
-        "plus": false
+        "plus": true
        }
       },
       {
@@ -1622,19 +1597,19 @@
         "median": 0,
         "p10": 0,
         "p50": 0,
-        "p90": 0.4,
+        "p90": 0.1,
         "t850": null,
-        "snow_line_m": 1380,
+        "snow_line_m": 1295,
         "complete": true
        },
        "skiing": {
-        "mean": 6.1,
-        "p50": 4.7
+        "mean": 6.9,
+        "p50": 6.4
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "C",
        "warn": {
         "rain": true,
         "plus": false
@@ -1643,18 +1618,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 19.4,
-        "median": 18,
-        "p10": 8.5,
-        "p50": 15.4,
-        "p90": 27.6,
+        "mean": 18.5,
+        "median": 16.8,
+        "p10": 8.1,
+        "p50": 14,
+        "p90": 34.2,
         "t850": -10.2,
-        "snow_line_m": 24,
+        "snow_line_m": 1,
         "complete": true
        },
        "skiing": {
-        "mean": 5.6,
-        "p50": 2.7
+        "mean": 6.2,
+        "p50": 3.9
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "B",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 21.9,
+        "median": 16.3,
+        "p10": 8.9,
+        "p50": 15.1,
+        "p90": 31.5,
+        "t850": -8.5,
+        "snow_line_m": 30,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 10.6,
+        "p50": 4.7
        },
        "powder": null,
        "pattern": "winter",
@@ -1677,175 +1677,19 @@
      "el": 1870,
      "days": [
       {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 2.9,
-        "median": 2.6,
-        "p10": 0,
-        "p50": 1.9,
-        "p90": 18.2,
-        "t850": -4.3,
-        "snow_line_m": 495,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.8,
-        "p50": 0.8
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
        "date": "2026-12-30",
        "morning": {
-        "mean": 11.5,
-        "median": 11.7,
-        "p10": 1.2,
-        "p50": 5.7,
-        "p90": 23.6,
-        "t850": -7.2,
-        "snow_line_m": 151,
+        "mean": 13.7,
+        "median": 13.7,
+        "p10": 2.2,
+        "p50": 6.2,
+        "p90": 23.3,
+        "t850": -7.1,
+        "snow_line_m": 158,
         "complete": true
        },
        "skiing": {
-        "mean": 0.9,
-        "p50": 0.7
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2026-12-31",
-       "morning": {
-        "mean": 0.1,
-        "median": 0,
-        "p10": 0,
-        "p50": 0,
-        "p90": 0,
-        "t850": -4.9,
-        "snow_line_m": null,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0,
-        "p50": 0
-       },
-       "powder": null,
-       "pattern": "warm",
-       "pattern_label": "暖気",
-       "grade": "A",
-       "warn": {
-        "rain": true,
-        "plus": false
-       }
-      },
-      {
-       "date": "2027-01-01",
-       "morning": {
-        "mean": 9.9,
-        "median": 11.5,
-        "p10": 0.6,
-        "p50": 7.7,
-        "p90": 18,
-        "t850": 1.3,
-        "snow_line_m": 1473,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 10.5,
-        "p50": 5.3
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2027-01-02",
-       "morning": {
-        "mean": 17.4,
-        "median": 19.9,
-        "p10": 5.9,
-        "p50": 13.1,
-        "p90": 34,
-        "t850": -9.6,
-        "snow_line_m": 33,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 3.4,
-        "p50": 0.9
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      }
-     ]
-    },
-    {
-     "name": "白鳥山頂",
-     "el": 1620,
-     "days": [
-      {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 2.6,
-        "median": 2.3,
-        "p10": 0,
-        "p50": 1.7,
-        "p90": 16.4,
-        "t850": -4.3,
-        "snow_line_m": 492,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.7,
-        "p50": 0.7
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
-      {
-       "date": "2026-12-30",
-       "morning": {
-        "mean": 10.7,
-        "median": 10.7,
-        "p10": 1.1,
-        "p50": 5.2,
-        "p90": 21.4,
-        "t850": -7.3,
-        "snow_line_m": 149,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.9,
+        "mean": 1.1,
         "p50": 0.6
        },
        "powder": null,
@@ -1864,7 +1708,7 @@
         "median": 0,
         "p10": 0,
         "p50": 0,
-        "p90": 0,
+        "p90": 0.5,
         "t850": -4.9,
         "snow_line_m": null,
         "complete": true
@@ -1874,8 +1718,8 @@
         "p50": 0
        },
        "powder": null,
-       "pattern": "warm",
-       "pattern_label": "暖気",
+       "pattern": "other",
+       "pattern_label": "その他",
        "grade": "A",
        "warn": {
         "rain": true,
@@ -1885,23 +1729,23 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 7.7,
-        "median": 4.9,
-        "p10": 0.6,
-        "p50": 6.7,
-        "p90": 15.7,
-        "t850": 1.2,
-        "snow_line_m": 1480,
+        "mean": 8.6,
+        "median": 9.4,
+        "p10": 0.9,
+        "p50": 5.8,
+        "p90": 18.6,
+        "t850": 1,
+        "snow_line_m": 1366,
         "complete": true
        },
        "skiing": {
-        "mean": 9.5,
-        "p50": 4.8
+        "mean": 10.7,
+        "p50": 5.7
        },
        "powder": null,
        "pattern": "winter",
        "pattern_label": "冬型",
-       "grade": "B",
+       "grade": "C",
        "warn": {
         "rain": false,
         "plus": false
@@ -1910,18 +1754,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 17.2,
-        "median": 19.3,
-        "p10": 5.9,
-        "p50": 12.9,
-        "p90": 34,
-        "t850": -9.6,
-        "snow_line_m": 32,
+        "mean": 16.6,
+        "median": 18.8,
+        "p10": 3.7,
+        "p50": 9.9,
+        "p90": 37,
+        "t850": -9.9,
+        "snow_line_m": 5,
         "complete": true
        },
        "skiing": {
-        "mean": 3.2,
-        "p50": 0.9
+        "mean": 4.7,
+        "p50": 1.7
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 12.7,
+        "median": 14.9,
+        "p10": 3.3,
+        "p50": 7,
+        "p90": 18.1,
+        "t850": -8.1,
+        "snow_line_m": 39,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 5.4,
+        "p50": 2.2
        },
        "powder": null,
        "pattern": "winter",
@@ -1935,48 +1804,23 @@
      ]
     },
     {
-     "name": "山麓",
-     "el": 1250,
+     "name": "白鳥山頂",
+     "el": 1620,
      "days": [
-      {
-       "date": "2026-12-29",
-       "morning": {
-        "mean": 2.4,
-        "median": 2.1,
-        "p10": 0,
-        "p50": 1.4,
-        "p90": 15.9,
-        "t850": -3.9,
-        "snow_line_m": 585,
-        "complete": true
-       },
-       "skiing": {
-        "mean": 0.6,
-        "p50": 0.5
-       },
-       "powder": null,
-       "pattern": "winter",
-       "pattern_label": "冬型",
-       "grade": "C",
-       "warn": {
-        "rain": false,
-        "plus": false
-       }
-      },
       {
        "date": "2026-12-30",
        "morning": {
-        "mean": 9,
-        "median": 8.8,
-        "p10": 0.9,
-        "p50": 4.4,
-        "p90": 18.5,
-        "t850": -6.9,
-        "snow_line_m": 234,
+        "mean": 12.6,
+        "median": 12.6,
+        "p10": 2,
+        "p50": 5.7,
+        "p90": 21.3,
+        "t850": -7.1,
+        "snow_line_m": 157,
         "complete": true
        },
        "skiing": {
-        "mean": 0.7,
+        "mean": 1,
         "p50": 0.5
        },
        "powder": null,
@@ -1995,7 +1839,138 @@
         "median": 0,
         "p10": 0,
         "p50": 0,
-        "p90": 0,
+        "p90": 0.4,
+        "t850": -4.9,
+        "snow_line_m": null,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 0,
+        "p50": 0
+       },
+       "powder": null,
+       "pattern": "other",
+       "pattern_label": "その他",
+       "grade": "A",
+       "warn": {
+        "rain": true,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-01",
+       "morning": {
+        "mean": 7.1,
+        "median": 7.5,
+        "p10": 0.8,
+        "p50": 5,
+        "p90": 16.3,
+        "t850": 1,
+        "snow_line_m": 1373,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 9.8,
+        "p50": 5.1
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-02",
+       "morning": {
+        "mean": 16.4,
+        "median": 18.7,
+        "p10": 3.7,
+        "p50": 9.6,
+        "p90": 37,
+        "t850": -9.9,
+        "snow_line_m": 5,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 4.4,
+        "p50": 1.6
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 12.4,
+        "median": 14.5,
+        "p10": 3.2,
+        "p50": 6.9,
+        "p90": 17,
+        "t850": -8.1,
+        "snow_line_m": 38,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 5.3,
+        "p50": 2.1
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "山麓",
+     "el": 1250,
+     "days": [
+      {
+       "date": "2026-12-30",
+       "morning": {
+        "mean": 10.7,
+        "median": 10.9,
+        "p10": 1.6,
+        "p50": 4.9,
+        "p90": 18.1,
+        "t850": -6.8,
+        "snow_line_m": 209,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 0.8,
+        "p50": 0.4
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2026-12-31",
+       "morning": {
+        "mean": 0.1,
+        "median": 0,
+        "p10": 0,
+        "p50": 0,
+        "p90": 0.4,
         "t850": -4.6,
         "snow_line_m": null,
         "complete": true
@@ -2016,18 +1991,18 @@
       {
        "date": "2027-01-01",
        "morning": {
-        "mean": 1.9,
+        "mean": 2.6,
         "median": 1.9,
-        "p10": 0.4,
-        "p50": 4.3,
-        "p90": 14.1,
+        "p10": 0.6,
+        "p50": 3.3,
+        "p90": 14.3,
         "t850": 0.8,
-        "snow_line_m": 1634,
+        "snow_line_m": 1521,
         "complete": true
        },
        "skiing": {
-        "mean": 7.5,
-        "p50": 3.5
+        "mean": 7.8,
+        "p50": 4.2
        },
        "powder": null,
        "pattern": "winter",
@@ -2041,18 +2016,43 @@
       {
        "date": "2027-01-02",
        "morning": {
-        "mean": 16,
-        "median": 16.7,
-        "p10": 5.5,
-        "p50": 11.6,
-        "p90": 28.9,
-        "t850": -9.5,
-        "snow_line_m": 40,
+        "mean": 15.3,
+        "median": 17.1,
+        "p10": 3.4,
+        "p50": 9,
+        "p90": 33.7,
+        "t850": -9.7,
+        "snow_line_m": 13,
         "complete": true
        },
        "skiing": {
-        "mean": 2.7,
-        "p50": 0.8
+        "mean": 3.6,
+        "p50": 1.4
+       },
+       "powder": null,
+       "pattern": "winter",
+       "pattern_label": "冬型",
+       "grade": "C",
+       "warn": {
+        "rain": false,
+        "plus": false
+       }
+      },
+      {
+       "date": "2027-01-03",
+       "morning": {
+        "mean": 10.9,
+        "median": 12.6,
+        "p10": 3,
+        "p50": 6.4,
+        "p90": 15.9,
+        "t850": -7.9,
+        "snow_line_m": 52,
+        "complete": true
+       },
+       "skiing": {
+        "mean": 4.4,
+        "p50": 1.8
        },
        "powder": null,
        "pattern": "winter",
@@ -2070,146 +2070,146 @@
  },
  "synoptic": [
   {
-   "time": "2026-12-29T21:00+09:00",
-   "dp_hpa": 11.6,
-   "z500_m": 5339,
-   "dz500_72h_m": 123,
-   "siberia_hpa": 1024.1
-  },
-  {
-   "time": "2026-12-30T03:00+09:00",
-   "dp_hpa": 13.6,
-   "z500_m": 5368,
-   "dz500_72h_m": 161,
-   "siberia_hpa": 1025.5
-  },
-  {
-   "time": "2026-12-30T09:00+09:00",
-   "dp_hpa": 7.7,
-   "z500_m": 5416,
-   "dz500_72h_m": 187,
-   "siberia_hpa": 1023.5
-  },
-  {
    "time": "2026-12-30T15:00+09:00",
-   "dp_hpa": 2.4,
-   "z500_m": 5469,
-   "dz500_72h_m": 187,
-   "siberia_hpa": 1019.2
+   "dp_hpa": 2.5,
+   "z500_m": 5467,
+   "dz500_72h_m": 185,
+   "siberia_hpa": 1019.4
   },
   {
    "time": "2026-12-30T21:00+09:00",
-   "dp_hpa": -3.9,
-   "z500_m": 5514,
-   "dz500_72h_m": 167,
-   "siberia_hpa": 1017.8
+   "dp_hpa": -3.1,
+   "z500_m": 5508,
+   "dz500_72h_m": 161,
+   "siberia_hpa": 1016.9
   },
   {
    "time": "2026-12-31T03:00+09:00",
-   "dp_hpa": -6.4,
-   "z500_m": 5507,
-   "dz500_72h_m": 152,
-   "siberia_hpa": 1016.5
+   "dp_hpa": -6.8,
+   "z500_m": 5496,
+   "dz500_72h_m": 141,
+   "siberia_hpa": 1015.5
   },
   {
    "time": "2026-12-31T09:00+09:00",
-   "dp_hpa": -9.9,
-   "z500_m": 5523,
-   "dz500_72h_m": 154,
-   "siberia_hpa": 1015.9
+   "dp_hpa": -10,
+   "z500_m": 5520,
+   "dz500_72h_m": 151,
+   "siberia_hpa": 1015.2
   },
   {
    "time": "2026-12-31T15:00+09:00",
-   "dp_hpa": -9.7,
-   "z500_m": 5505,
-   "dz500_72h_m": 132,
-   "siberia_hpa": 1014.8
+   "dp_hpa": -10.2,
+   "z500_m": 5503,
+   "dz500_72h_m": 130,
+   "siberia_hpa": 1014.4
   },
   {
    "time": "2026-12-31T21:00+09:00",
-   "dp_hpa": -2.5,
-   "z500_m": 5465,
-   "dz500_72h_m": 83,
-   "siberia_hpa": 1016.6
+   "dp_hpa": -1.8,
+   "z500_m": 5456,
+   "dz500_72h_m": 74,
+   "siberia_hpa": 1016.1
   },
   {
    "time": "2027-01-01T03:00+09:00",
-   "dp_hpa": 11.3,
-   "z500_m": 5380,
-   "dz500_72h_m": 24,
-   "siberia_hpa": 1016.5
+   "dp_hpa": 12.7,
+   "z500_m": 5369,
+   "dz500_72h_m": 13,
+   "siberia_hpa": 1016.1
   },
   {
    "time": "2027-01-01T09:00+09:00",
-   "dp_hpa": 29.7,
-   "z500_m": 5246,
-   "dz500_72h_m": -105,
-   "siberia_hpa": 1017.8
+   "dp_hpa": 30.4,
+   "z500_m": 5236,
+   "dz500_72h_m": -115,
+   "siberia_hpa": 1016.8
   },
   {
    "time": "2027-01-01T15:00+09:00",
-   "dp_hpa": 32.3,
-   "z500_m": 5159,
-   "dz500_72h_m": -182,
-   "siberia_hpa": 1016.5
+   "dp_hpa": 31.8,
+   "z500_m": 5153,
+   "dz500_72h_m": -188,
+   "siberia_hpa": 1015.3
   },
   {
    "time": "2027-01-01T21:00+09:00",
-   "dp_hpa": 24.4,
-   "z500_m": 5214,
-   "dz500_72h_m": -125,
-   "siberia_hpa": 1019.7
+   "dp_hpa": 22.4,
+   "z500_m": 5208,
+   "dz500_72h_m": -132,
+   "siberia_hpa": 1017.9
   },
   {
    "time": "2027-01-02T03:00+09:00",
-   "dp_hpa": 16.6,
-   "z500_m": 5255,
-   "dz500_72h_m": -113,
-   "siberia_hpa": 1020.2
+   "dp_hpa": 16,
+   "z500_m": 5226,
+   "dz500_72h_m": -142,
+   "siberia_hpa": 1018.4
   },
   {
    "time": "2027-01-02T09:00+09:00",
-   "dp_hpa": 9.9,
-   "z500_m": 5267,
-   "dz500_72h_m": -149,
-   "siberia_hpa": 1021.8
+   "dp_hpa": 11.4,
+   "z500_m": 5233,
+   "dz500_72h_m": -188,
+   "siberia_hpa": 1020.3
   },
   {
    "time": "2027-01-02T15:00+09:00",
-   "dp_hpa": 9,
-   "z500_m": 5262,
-   "dz500_72h_m": -207,
-   "siberia_hpa": 1021.1
+   "dp_hpa": 12.1,
+   "z500_m": 5238,
+   "dz500_72h_m": -229,
+   "siberia_hpa": 1020.1
   },
   {
    "time": "2027-01-02T21:00+09:00",
-   "dp_hpa": 13.4,
-   "z500_m": 5251,
-   "dz500_72h_m": -263,
-   "siberia_hpa": 1023.3
+   "dp_hpa": 13.7,
+   "z500_m": 5224,
+   "dz500_72h_m": -284,
+   "siberia_hpa": 1022.9
   },
   {
    "time": "2027-01-03T03:00+09:00",
-   "dp_hpa": 17.7,
-   "z500_m": 5231,
-   "dz500_72h_m": -276,
-   "siberia_hpa": 1023.9
+   "dp_hpa": 18.9,
+   "z500_m": 5203,
+   "dz500_72h_m": -293,
+   "siberia_hpa": 1023.7
   },
   {
    "time": "2027-01-03T09:00+09:00",
-   "dp_hpa": 16.5,
-   "z500_m": 5268,
-   "dz500_72h_m": -255,
+   "dp_hpa": 17.4,
+   "z500_m": 5254,
+   "dz500_72h_m": -266,
    "siberia_hpa": 1024.9
   },
   {
    "time": "2027-01-03T15:00+09:00",
-   "dp_hpa": 12,
-   "z500_m": 5314,
-   "dz500_72h_m": -191,
-   "siberia_hpa": 1022.4
+   "dp_hpa": 14.5,
+   "z500_m": 5306,
+   "dz500_72h_m": -197,
+   "siberia_hpa": 1023.6
+  },
+  {
+   "time": "2027-01-03T21:00+09:00",
+   "dp_hpa": 8.6,
+   "z500_m": 5354,
+   "dz500_72h_m": -102,
+   "siberia_hpa": 1025.4
+  },
+  {
+   "time": "2027-01-04T03:00+09:00",
+   "dp_hpa": 5.1,
+   "z500_m": 5374,
+   "dz500_72h_m": 5,
+   "siberia_hpa": 1025.7
+  },
+  {
+   "time": "2027-01-04T09:00+09:00",
+   "dp_hpa": 2.7,
+   "z500_m": 5389,
+   "dz500_72h_m": 153,
+   "siberia_hpa": 1026.4
   }
  ],
  "failed": [],
- "snapshot": "data/forecast/snapshots/2026-12-29_17.json"
+ "snapshot": "data/forecast/snapshots/2026-12-30_10.json"
 }
