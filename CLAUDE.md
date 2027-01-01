@@ -28,7 +28,7 @@
 - 実績の `assumed_cm`（source_type `model`）は観測ではなくモデルの値（Mi が現地とほぼ同じと判断した MSM など）。検証で MSM 自身を評価するときは使わない（循環になる）。
 - かぐら運休リスク：各エリアは自分の標高の風、営業 8〜17時のみ、南寄り（135°〜247.5°）で基準切替。数字は根拠なしの仮。
 - 信頼度 A/B/C：ばらつき（標準偏差÷(平均+1)：≤0.35 A、≤0.7 B）。予報時間・モデル数による格下げは**入れない**（ユーザー指示）。
-- 実績の正解に **ERA5 等の再解析を使わない**（山の降雪を過小に出す）。自動の検証の正解は観測点（三俣・二居・武尊高原、参考に浅貝・アメダス）の積雪の増加。スキー場発表・Mi の手入力は参考。エリアの予報と観測点を直接比べず、予報は観測点の座標・標高で取る。
+- 実績の正解に **ERA5 等の再解析を使わない**（山の降雪を過小に出す）。自動の検証の正解は観測点（三俣・二居・武尊高原、参考に浅貝・アメダス）の積雪の増加。スキー場発表・Mi の手入力は参考。エリアの予報と観測点を直接比べず、予報は観測点の座標・標高で取る。欠測を「降雪なし」と数えない。正解の観測点がすべて欠測・記録が途中の事例は件数に入れない（2027-01-01 Mi）。
 - まだやらない（次の冬型が2〜3回たまってから Mi と相談）：雪水比の初期値を Kuchera に、重みの変更、標高補正。
 
 ## データの書き手（HANDOFF §5.3, §6）
@@ -59,9 +59,10 @@ capture.html               … スマホのブラウザで実 API の応答を�
 tools/snapshot.mjs         … 予報の保存（Actions の snapshot.yml から1日2回。data/forecast/snapshots/ と data/latest.json）
 tools/amedas.mjs           … アメダスの毎時値（積雪深など7地点）を data/obs/amedas/<地点>/YYYY-MM.csv へ（obs.yml から毎朝）
 tools/obs-daily.mjs        … 記録アーティファクトの obs/lift/liftcheck（db_list の as_file 出力）→ data/obs/daily/YYYY-MM-DD.json。--station で観測点の1時間値 → data/obs/station/<ID>_<名前>/YYYY-MM.csv
-src/stations.js            … 観測点（検証の正解。三俣・二居・浅貝・武尊高原とアメダス）の座標・標高・側（かぐら側／川場側）・用途。スキー場のエリアとは別
+src/stations.js            … 観測点（検証の正解。三俣・二居・浅貝・武尊高原・永井・三国とアメダス。長岡・柏崎は風向の変化を見る用）の座標・標高・側（かぐら側／川場側）・用途。スキー場のエリアとは別
 tools/obs-all.mjs          … data/obs/daily → data/obs/all.csv（obs.yml）
-tools/verify.mjs           … 検証（verify.yml、15:37 JST）。観測点の積雪の増加と、Previous Runs API で観測点の座標・標高について取った予報を比べ、data/verify/ に書く
+tools/verify.mjs           … 検証（verify.yml、15:37 JST）。観測点の積雪の増加と、Previous Runs API で観測点の座標・標高について取った予報を比べ、data/verify/ に書く。事例（events/）と、降らなかった日も入れた毎朝8時区切りの24時間（daily/）
+tools/verify-obs.mjs       … 検証の観測側（欠測の扱い・事例・24時間・風向の変化）。境目は OBS_RULE にまとめてあり仮
 tools/capture-openmeteo.mjs … 旧版を実 API につないで応答を保存（npm run capture）
 tools/import-capture.mjs   … capture.html で保存したファイルを取り込む
 tools/fixture-io.mjs       … 応答を tests/fixtures の形で書き出す共通部分
@@ -82,7 +83,7 @@ tests/golden/legacy/<元>/<設定>.json … 旧版の計算結果（synthetic �
 - `npm run capture:synthetic` … 合成応答を `tests/fixtures/openmeteo/synthetic/` に書き出す（確認用。git には入れない）
 - `npm run golden:legacy` … 正解値をすべて作り直す（旧版は凍結なので、新しい元を足したときだけ）
 - `node tools/snapshot.mjs --out <dir>` … 予報を取ってスナップショットを書く（実 API・約6分）。`--fixture <名前|synthetic>` で保存した応答から
-- `node tools/verify.mjs --from 2026-12-25 --to 2026-12-27` … 検証（実 API。このクラウド環境の IP は日次上限にかかりやすいので、ふだんは Actions の verify.yml を手動実行）
+- `node tools/verify.mjs --from 2026-12-25 --to 2026-12-27` … 検証（実 API。このクラウド環境の IP は日次上限にかかりやすいので、ふだんは Actions の verify.yml を手動実行）。まとめて作り直すときは --from 2026-12-14（ここと Actions の既定は過去7日）
 
 ## 回帰テストの考え方
 

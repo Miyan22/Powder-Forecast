@@ -14,7 +14,7 @@ on:
         description: 探し始める日（JST、YYYY-MM-DD。空なら7日前）
         default: ''
       to:
-        description: 探し終わる日（JST、YYYY-MM-DD。空なら今の6時間前まで）
+        description: 探し終わる日（JST、YYYY-MM-DD。この日を含む。空なら今まで）
         default: ''
 
 permissions:
