@@ -4,12 +4,12 @@
  "side_name": "川場側（群馬）",
  "start": "2027-01-01T12:00",
  "end": "2027-01-01T21:00",
- "counted": false,
+ "counted": true,
  "truth": [
   {
    "id": "200071",
    "name": "武尊高原",
-   "status": "incomplete"
+   "status": "ok"
   }
  ],
  "wind": [
@@ -72,8 +72,8 @@
    "quality": {
     "onset_gap_h": 0,
     "missing_h": 0,
-    "ended": false,
-    "usable": false
+    "ended": true,
+    "usable": true
    },
    "water": null,
    "window": "2027-01-01T00:00〜2027-01-01T19:00",
