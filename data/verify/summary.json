@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:52+09:00",
+ "updated": "2027-01-01T19:05+09:00",
  "events": [
   "2026-12-20_gunma",
   "2026-12-20_niigata",
@@ -7,15 +7,51 @@
   "2026-12-26_niigata",
   "2026-12-28_niigata",
   "2026-12-29_gunma",
-  "2026-12-29_niigata"
+  "2026-12-29_niigata",
+  "2027-01-01_gunma",
+  "2027-01-01_niigata"
  ],
  "sides": {
   "niigata": {
    "side_name": "かぐら側（新潟・湯沢町）",
    "events": 3,
-   "reference_only_events": 1,
    "station_events": 6,
+   "not_counted": {
+    "missing": 2,
+    "incomplete": 0,
+    "small": 0
+   },
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 6,
+       "obs_over_lin_median": 1.5,
+       "obs_over_kuchera_median": 1.17,
+       "slr_needed_median": 13.6,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": null
+      },
+      "1": {
+       "n": 6,
+       "obs_over_lin_median": 1.65,
+       "obs_over_kuchera_median": 1.28,
+       "slr_needed_median": 14.5,
+       "onset_shift_h_median": -1,
+       "temp_bias_median": null
+      },
+      "2": {
+       "n": 6,
+       "obs_over_lin_median": 1.86,
+       "obs_over_kuchera_median": 1.47,
+       "slr_needed_median": 16.2,
+       "onset_shift_h_median": 0,
+       "temp_bias_median": null
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -25,7 +61,7 @@
        "obs_over_lin_median": 1.74,
        "obs_over_kuchera_median": 1.27,
        "slr_needed_median": 16.4,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": 0.1
       },
       "1": {
@@ -33,7 +69,7 @@
        "obs_over_lin_median": 1.75,
        "obs_over_kuchera_median": 1.31,
        "slr_needed_median": 15.8,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": 0.6
       },
       "2": {
@@ -41,7 +77,7 @@
        "obs_over_lin_median": 2.07,
        "obs_over_kuchera_median": 1.55,
        "slr_needed_median": 18,
-       "onset_shift_h_median": 0.5,
+       "onset_shift_h_median": 2,
        "temp_bias_median": 0.6
       }
      }
@@ -71,7 +107,7 @@
        "obs_over_lin_median": 1.67,
        "obs_over_kuchera_median": 1.24,
        "slr_needed_median": 15.9,
-       "onset_shift_h_median": -3,
+       "onset_shift_h_median": -2,
        "temp_bias_median": -0.1
       }
      }
@@ -85,7 +121,7 @@
        "obs_over_lin_median": 1.32,
        "obs_over_kuchera_median": 1.02,
        "slr_needed_median": 12.7,
-       "onset_shift_h_median": -2.5,
+       "onset_shift_h_median": -2,
        "temp_bias_median": -0.2
       },
       "1": {
@@ -93,7 +129,7 @@
        "obs_over_lin_median": 1.36,
        "obs_over_kuchera_median": 1,
        "slr_needed_median": 13,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": 0.1
       },
       "2": {
@@ -101,7 +137,7 @@
        "obs_over_lin_median": 1.61,
        "obs_over_kuchera_median": 1.27,
        "slr_needed_median": 15.2,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": -0.2
       }
      }
@@ -115,7 +151,7 @@
        "obs_over_lin_median": 1.98,
        "obs_over_kuchera_median": 1.55,
        "slr_needed_median": 16.3,
-       "onset_shift_h_median": -1.5,
+       "onset_shift_h_median": -1,
        "temp_bias_median": 0.7
       },
       "1": {
@@ -123,7 +159,7 @@
        "obs_over_lin_median": 1.76,
        "obs_over_kuchera_median": 1.32,
        "slr_needed_median": 15.8,
-       "onset_shift_h_median": -0.5,
+       "onset_shift_h_median": 0,
        "temp_bias_median": 0.5
       },
       "2": {
@@ -131,7 +167,7 @@
        "obs_over_lin_median": 2.16,
        "obs_over_kuchera_median": 1.64,
        "slr_needed_median": 18.5,
-       "onset_shift_h_median": 0,
+       "onset_shift_h_median": 1,
        "temp_bias_median": 0.6
       }
      }
@@ -145,7 +181,7 @@
        "obs_over_lin_median": 1.12,
        "obs_over_kuchera_median": 0.83,
        "slr_needed_median": 10.3,
-       "onset_shift_h_median": -2,
+       "onset_shift_h_median": -1,
        "temp_bias_median": 0.1
       },
       "1": {
@@ -153,7 +189,7 @@
        "obs_over_lin_median": 1.27,
        "obs_over_kuchera_median": 0.98,
        "slr_needed_median": 11.9,
-       "onset_shift_h_median": -2.5,
+       "onset_shift_h_median": -2,
        "temp_bias_median": -0.3
       },
       "2": {
@@ -161,7 +197,7 @@
        "obs_over_lin_median": 1.73,
        "obs_over_kuchera_median": 1.3,
        "slr_needed_median": 15.3,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": -0.8
       }
      }
@@ -175,7 +211,7 @@
        "obs_over_lin_median": 3.32,
        "obs_over_kuchera_median": 2.53,
        "slr_needed_median": 27.7,
-       "onset_shift_h_median": -2,
+       "onset_shift_h_median": -1,
        "temp_bias_median": 0.4
       },
       "1": {
@@ -183,7 +219,7 @@
        "obs_over_lin_median": 4.37,
        "obs_over_kuchera_median": 3.4,
        "slr_needed_median": 37.5,
-       "onset_shift_h_median": -2,
+       "onset_shift_h_median": -4,
        "temp_bias_median": 0.5
       },
       "2": {
@@ -191,7 +227,7 @@
        "obs_over_lin_median": 4.02,
        "obs_over_kuchera_median": 3.03,
        "slr_needed_median": 34.5,
-       "onset_shift_h_median": 0,
+       "onset_shift_h_median": 1,
        "temp_bias_median": 0.6
       }
      }
@@ -235,7 +271,7 @@
        "obs_over_lin_median": 1.17,
        "obs_over_kuchera_median": 0.9,
        "slr_needed_median": 11.5,
-       "onset_shift_h_median": -1.5,
+       "onset_shift_h_median": -1,
        "temp_bias_median": -0.3
       },
       "1": {
@@ -243,7 +279,7 @@
        "obs_over_lin_median": 1.74,
        "obs_over_kuchera_median": 1.3,
        "slr_needed_median": 16.8,
-       "onset_shift_h_median": -1,
+       "onset_shift_h_median": 0,
        "temp_bias_median": -0.4
       },
       "2": {
@@ -251,7 +287,7 @@
        "obs_over_lin_median": 1.91,
        "obs_over_kuchera_median": 1.42,
        "slr_needed_median": 17.9,
-       "onset_shift_h_median": 0,
+       "onset_shift_h_median": 1,
        "temp_bias_median": 0
       }
      }
@@ -295,7 +331,7 @@
        "obs_over_lin_median": 2.47,
        "obs_over_kuchera_median": 1.83,
        "slr_needed_median": 21.6,
-       "onset_shift_h_median": -3,
+       "onset_shift_h_median": -2,
        "temp_bias_median": 0.6
       },
       "1": {
@@ -311,7 +347,7 @@
        "obs_over_lin_median": 2.15,
        "obs_over_kuchera_median": 1.63,
        "slr_needed_median": 19.4,
-       "onset_shift_h_median": -0.5,
+       "onset_shift_h_median": 0,
        "temp_bias_median": -0.2
       }
      }
@@ -325,7 +361,7 @@
        "obs_over_lin_median": 1.86,
        "obs_over_kuchera_median": 1.36,
        "slr_needed_median": 17.3,
-       "onset_shift_h_median": -3,
+       "onset_shift_h_median": -2,
        "temp_bias_median": 0.2
       },
       "1": {
@@ -333,7 +369,7 @@
        "obs_over_lin_median": 1.6,
        "obs_over_kuchera_median": 1.19,
        "slr_needed_median": 15.8,
-       "onset_shift_h_median": -4,
+       "onset_shift_h_median": -3,
        "temp_bias_median": -0.6
       },
       "2": {
@@ -341,7 +377,7 @@
        "obs_over_lin_median": 1.63,
        "obs_over_kuchera_median": 1.21,
        "slr_needed_median": 16.6,
-       "onset_shift_h_median": -4,
+       "onset_shift_h_median": -3,
        "temp_bias_median": -1
       }
      }
@@ -351,9 +387,43 @@
   "gunma": {
    "side_name": "川場側（群馬）",
    "events": 2,
-   "reference_only_events": 1,
    "station_events": 2,
+   "not_counted": {
+    "missing": 1,
+    "incomplete": 1,
+    "small": 0
+   },
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 2,
+       "obs_over_lin_median": 1.95,
+       "obs_over_kuchera_median": 1.45,
+       "slr_needed_median": 22.9,
+       "onset_shift_h_median": -3.5,
+       "temp_bias_median": null
+      },
+      "1": {
+       "n": 2,
+       "obs_over_lin_median": 2.01,
+       "obs_over_kuchera_median": 1.5,
+       "slr_needed_median": 23.5,
+       "onset_shift_h_median": -8,
+       "temp_bias_median": null
+      },
+      "2": {
+       "n": 2,
+       "obs_over_lin_median": 2.72,
+       "obs_over_kuchera_median": 2.04,
+       "slr_needed_median": 31.6,
+       "onset_shift_h_median": -4,
+       "temp_bias_median": null
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -686,5 +756,3633 @@
     }
    ]
   }
- }
+ },
+ "daily": [
+  {
+   "id": "300229",
+   "name": "三俣",
+   "el": 633,
+   "side": "niigata",
+   "role": "verify",
+   "days": 4,
+   "days_missing": 4,
+   "none": 1,
+   "weak": 0,
+   "strong": 3,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 57,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 56.5,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 53.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 59.1,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 60.3,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 52.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 46.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 44.8,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 43.7,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 57,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 57.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 55.2,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 43.9,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 50.3,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 45.3,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 72.5,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 70.5,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 59.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 27.7,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 21.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 24,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 35,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 34.8,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 81.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 60.7,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 56.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 39,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 41.1,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 41.1,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 42.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 35.7,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 38.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 134.6,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "1": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 152.4,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      },
+      "2": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 126.2,
+       "obs_net_cm": 73,
+       "obs_gain_cm": 92
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "300230",
+   "name": "二居",
+   "el": 819,
+   "side": "niigata",
+   "role": "verify",
+   "days": 4,
+   "days_missing": 4,
+   "none": 1,
+   "weak": 0,
+   "strong": 3,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 53.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 50.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 48.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 64.2,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 60.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 64.1,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 52.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 50.7,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 49.4,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 61.7,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 60.1,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 58.9,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 34.9,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 68.7,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 61.5,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 50.4,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 30.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 25.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 28.6,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 47.5,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 51.8,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 53.8,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 2,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 81.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 63,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 57.8,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 16.2,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 17,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 17.9,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 37,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 28.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 35,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 22.5,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 32.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33.3,
+       "obs_net_cm": 58,
+       "obs_gain_cm": 73
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "300232",
+   "name": "浅貝",
+   "el": 998,
+   "side": "niigata",
+   "role": "ref",
+   "days": 4,
+   "days_missing": 4,
+   "none": 1,
+   "weak": 1,
+   "strong": 2,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 41.3,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 37.3,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 37.2,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 56.3,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 47.9,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 47.6,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 59.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 56.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 54.7,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 45.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 44.3,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 45.8,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 17.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 14.7,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 19.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 37.8,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 26.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 26.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 6.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 7.8,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 11.9,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 22.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 25.8,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 29.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 2,
+       "fc_lin_cm": 48.6,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 2,
+       "fc_lin_cm": 39.7,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 36.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 18.5,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 19.2,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 20.1,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 2,
+       "fc_lin_cm": 42.4,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 2,
+       "fc_lin_cm": 32.2,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 39,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 4,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 29.7,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "1": {
+       "n": 4,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 1,
+       "fc_lin_cm": 40.8,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      },
+      "2": {
+       "n": 4,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 4,
+       "over_on_weak": 0,
+       "fc_lin_cm": 38.7,
+       "obs_net_cm": 51,
+       "obs_gain_cm": 58
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "200071",
+   "name": "武尊高原",
+   "el": 1371,
+   "side": "gunma",
+   "role": "verify",
+   "days": 8,
+   "days_missing": 0,
+   "none": 4,
+   "weak": 2,
+   "strong": 2,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 43.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 45.6,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 37.7,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 48.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 53.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 28.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 5,
+       "under": 0,
+       "over_ku": 6,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 4,
+       "fc_lin_cm": 106.8,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 5,
+       "under": 0,
+       "over_ku": 7,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 4,
+       "fc_lin_cm": 106,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 7,
+       "under": 0,
+       "over_ku": 8,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 6,
+       "fc_lin_cm": 103.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 31.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 28.7,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 32.1,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 20.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 25.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 2,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 63.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 2,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 67.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 2,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 57.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 12.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 15.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 2,
+       "under": 3,
+       "over_ku": 2,
+       "under_ku": 3,
+       "n_ku": 8,
+       "over_on_weak": 2,
+       "fc_lin_cm": 22.1,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 21.8,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 29,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 36.1,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 23.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 27.5,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 24.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 32.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 0,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 30.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 32.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 2,
+       "under": 1,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 2,
+       "fc_lin_cm": 51.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 6,
+       "under": 1,
+       "over_ku": 6,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 5,
+       "fc_lin_cm": 69.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 4,
+       "under": 1,
+       "over_ku": 5,
+       "under_ku": 0,
+       "n_ku": 8,
+       "over_on_weak": 3,
+       "fc_lin_cm": 71.3,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 8,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 1,
+       "fc_lin_cm": 23.8,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "1": {
+       "n": 8,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 28.9,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      },
+      "2": {
+       "n": 8,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 8,
+       "over_on_weak": 0,
+       "fc_lin_cm": 21.4,
+       "obs_net_cm": 43,
+       "obs_gain_cm": 57
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "54841",
+   "name": "湯沢",
+   "el": 332,
+   "side": "niigata",
+   "role": "ref",
+   "days": 19,
+   "days_missing": 0,
+   "none": 13,
+   "weak": 2,
+   "strong": 4,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 61.3,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 56.3,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 57,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 68.8,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 52,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 53.5,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 41.6,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 42.2,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 3,
+       "over_ku": 2,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 42.7,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 59.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 59,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 59.2,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 56.6,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 2,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 65,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 50.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 70.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 0,
+       "over_ku": 1,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 70.2,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 3,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 57,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 3,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 83.6,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 3,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 86.8,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 4,
+       "under": 0,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 96.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 12.5,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 8.8,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 8.5,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 3,
+       "under": 0,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 85.2,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 65.9,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 62.9,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 53,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 51,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 50.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 33.5,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 37.3,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 32.4,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 2,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 112.2,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "1": {
+       "n": 19,
+       "over": 3,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 136.6,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      },
+      "2": {
+       "n": 19,
+       "over": 3,
+       "under": 1,
+       "over_ku": 4,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 120.3,
+       "obs_net_cm": 61,
+       "obs_gain_cm": 89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "42046",
+   "name": "藤原",
+   "el": 700,
+   "side": "gunma",
+   "role": "ref",
+   "days": 19,
+   "days_missing": 0,
+   "none": 14,
+   "weak": 3,
+   "strong": 2,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 41.9,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 39.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 32.4,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 48,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 40.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 23.8,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 3,
+       "under": 2,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 3,
+       "fc_lin_cm": 76.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 4,
+       "under": 2,
+       "over_ku": 5,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 4,
+       "fc_lin_cm": 75.7,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 7,
+       "under": 2,
+       "over_ku": 7,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 7,
+       "fc_lin_cm": 74.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 32.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 30.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 27.8,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 39.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 3,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 3,
+       "fc_lin_cm": 38.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 34.4,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 41.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 44.4,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 27.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 3,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 3,
+       "fc_lin_cm": 62.8,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 3,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 3,
+       "fc_lin_cm": 53.3,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 4,
+       "under": 2,
+       "over_ku": 4,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 4,
+       "fc_lin_cm": 66.3,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 13.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 15.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 3,
+       "over_ku": 0,
+       "under_ku": 3,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 18.3,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 51.1,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 55.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 47.3,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 26.8,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 24.7,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 23.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 41.7,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 2,
+       "under": 2,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 19,
+       "over_on_weak": 2,
+       "fc_lin_cm": 44.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 2,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 41.6,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 19,
+       "over": 1,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 1,
+       "fc_lin_cm": 17.5,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "1": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 1,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 17,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      },
+      "2": {
+       "n": 19,
+       "over": 0,
+       "under": 2,
+       "over_ku": 0,
+       "under_ku": 2,
+       "n_ku": 19,
+       "over_on_weak": 0,
+       "fc_lin_cm": 9,
+       "obs_net_cm": 54,
+       "obs_gain_cm": 72
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "42091",
+   "name": "みなかみ",
+   "el": 524,
+   "side": "gunma",
+   "role": "ref",
+   "days": 18,
+   "days_missing": 1,
+   "none": 16,
+   "weak": 2,
+   "strong": 0,
+   "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 15.5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 14.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 15,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "jma_msm",
+     "name": "JMA MSM 5km",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 13.5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 9.3,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 14.4,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "jma_gsm",
+     "name": "JMA GSM",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 4,
+       "under": 0,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 4,
+       "fc_lin_cm": 45.4,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 4,
+       "under": 0,
+       "over_ku": 4,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 4,
+       "fc_lin_cm": 42.9,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 5,
+       "under": 0,
+       "over_ku": 5,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 5,
+       "fc_lin_cm": 40.5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "ecmwf_ifs025",
+     "name": "ECMWF IFS",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 15.8,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 18.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 14,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "icon_seamless",
+     "name": "DWD ICON",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 10.6,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 11.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 9.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "gfs_seamless",
+     "name": "NOAA GFS",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 10.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 8.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 0,
+       "fc_lin_cm": 5.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "gem_seamless",
+     "name": "CMC GEM",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 7.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 18.3,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "meteofrance_seamless",
+     "name": "Météo-France",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 0,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 0,
+       "fc_lin_cm": 4.4,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 0,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 7.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 7.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "ukmo_seamless",
+     "name": "UKMO",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 15.7,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 0,
+       "over_ku": 2,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 16.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 2,
+       "under": 1,
+       "over_ku": 2,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 2,
+       "fc_lin_cm": 17.2,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "ecmwf_aifs025_single",
+     "name": "ECMWF AIFS (AI)",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 17.2,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 15.6,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 14.5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "cma_grapes_global",
+     "name": "CMA GRAPES",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 3,
+       "under": 1,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 3,
+       "fc_lin_cm": 23.4,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 3,
+       "under": 0,
+       "over_ku": 5,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 3,
+       "fc_lin_cm": 30.4,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 3,
+       "under": 0,
+       "over_ku": 3,
+       "under_ku": 0,
+       "n_ku": 18,
+       "over_on_weak": 3,
+       "fc_lin_cm": 22.1,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    },
+    {
+     "id": "ncep_aigfs025",
+     "name": "NOAA AIGFS (AI)",
+     "leads": {
+      "0": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 10.9,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "1": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 9.5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      },
+      "2": {
+       "n": 18,
+       "over": 1,
+       "under": 1,
+       "over_ku": 1,
+       "under_ku": 1,
+       "n_ku": 18,
+       "over_on_weak": 1,
+       "fc_lin_cm": 5,
+       "obs_net_cm": 8,
+       "obs_gain_cm": 11
+      }
+     }
+    }
+   ]
+  }
+ ]
 }

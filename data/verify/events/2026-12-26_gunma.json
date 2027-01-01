@@ -4,6 +4,52 @@
  "side_name": "川場側（群馬）",
  "start": "2026-12-26T02:00",
  "end": "2026-12-26T14:00",
+ "counted": true,
+ "truth": [
+  {
+   "id": "200071",
+   "name": "武尊高原",
+   "status": "ok"
+  }
+ ],
+ "wind": [
+  {
+   "id": "54841",
+   "name": "湯沢",
+   "turn": {
+    "time": "2026-12-26T02:00",
+    "dir": "北北西",
+    "ms": 8.5,
+    "temp": 2.7,
+    "before": "北北東",
+    "missing_before_h": 0
+   }
+  },
+  {
+   "id": "54501",
+   "name": "長岡",
+   "turn": {
+    "time": "2026-12-26T01:00",
+    "dir": "北西",
+    "ms": 5,
+    "temp": 6.3,
+    "before": "西南西",
+    "missing_before_h": 0
+   }
+  },
+  {
+   "id": "54541",
+   "name": "柏崎",
+   "turn": {
+    "time": "2026-12-26T01:00",
+    "dir": "北西",
+    "ms": 8.1,
+    "temp": 6,
+    "before": "西南西",
+    "missing_before_h": 0
+   }
+  }
+ ],
  "stations": [
   {
    "id": "200071",
@@ -18,11 +64,80 @@
     "peak_time": "2026-12-26T14:00",
     "peak_cm": 22,
     "increase_cm": 20,
+    "hourly_gain_cm": 20,
+    "gap_gain_cm": 0,
     "depth_9am_cm": 14,
     "increase_to_9am_cm": 12
    },
+   "quality": {
+    "onset_gap_h": 0,
+    "missing_h": 0,
+    "ended": true,
+    "usable": true
+   },
+   "water": null,
    "window": "2026-12-25T14:00〜2026-12-26T14:00",
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "precip_mm": 12,
+       "snow_water_mm": 11,
+       "snow_lin_cm": 13.1,
+       "snow_kuchera_cm": 17.3,
+       "obs_over_lin": 1.53,
+       "obs_over_kuchera": 1.15,
+       "slr_needed": 18.1,
+       "onset_fc": "2026-12-25T23:00",
+       "onset_shift_h": -3,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 9,
+       "to9_kuchera_cm": 11.8,
+       "to9_obs_over_lin": 1.34,
+       "to9_obs_over_kuchera": 1.01
+      },
+      "1": {
+       "precip_mm": 13.5,
+       "snow_water_mm": 11.6,
+       "snow_lin_cm": 13.8,
+       "snow_kuchera_cm": 18.3,
+       "obs_over_lin": 1.45,
+       "obs_over_kuchera": 1.1,
+       "slr_needed": 17.2,
+       "onset_fc": "2026-12-25T15:00",
+       "onset_shift_h": -11,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 9.7,
+       "to9_kuchera_cm": 12.7,
+       "to9_obs_over_lin": 1.24,
+       "to9_obs_over_kuchera": 0.94
+      },
+      "2": {
+       "precip_mm": 11.4,
+       "snow_water_mm": 9.4,
+       "snow_lin_cm": 10.9,
+       "snow_kuchera_cm": 14.4,
+       "obs_over_lin": 1.84,
+       "obs_over_kuchera": 1.39,
+       "slr_needed": 21.2,
+       "onset_fc": "2026-12-25T23:00",
+       "onset_shift_h": -3,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 7.6,
+       "to9_kuchera_cm": 9.9,
+       "to9_obs_over_lin": 1.59,
+       "to9_obs_over_kuchera": 1.21
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -776,11 +891,127 @@
     "peak_time": "2026-12-26T13:00",
     "peak_cm": 22,
     "increase_cm": 22,
+    "hourly_gain_cm": 22,
+    "gap_gain_cm": 0,
     "depth_9am_cm": 19,
     "increase_to_9am_cm": 19
    },
+   "quality": {
+    "onset_gap_h": 0,
+    "missing_h": 0,
+    "ended": true,
+    "usable": true
+   },
+   "water": {
+    "window": "2026-12-26T02:00〜2026-12-26T13:00",
+    "usable": true,
+    "ongoing": false,
+    "precip_mm": 12,
+    "missing_h": 0,
+    "cm10_per_mm": 18.3,
+    "cm10_per_mm_gain": 18.3
+   },
    "window": "2026-12-25T15:00〜2026-12-26T13:00",
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "precip_mm": 13.7,
+       "snow_water_mm": 12.2,
+       "snow_lin_cm": 10.9,
+       "snow_kuchera_cm": 14.6,
+       "obs_over_lin": 2.01,
+       "obs_over_kuchera": 1.5,
+       "slr_needed": 18.1,
+       "onset_fc": "2026-12-26T03:00",
+       "onset_shift_h": 0,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 7.6,
+       "to9_kuchera_cm": 10,
+       "to9_obs_over_lin": 2.5,
+       "to9_obs_over_kuchera": 1.89,
+       "split": {
+        "precip_mm": 11.6,
+        "snow_lin_cm": 10.5,
+        "snow_kuchera_cm": 14.2,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.1,
+        "water": 1.04,
+        "water_wide": 1.05,
+        "slr_lin": 2.02,
+        "slr_kuchera": 1.49,
+        "slr_lin_gain": 2.02,
+        "total_lin": 2.09
+       }
+      },
+      "1": {
+       "precip_mm": 14.8,
+       "snow_water_mm": 12.6,
+       "snow_lin_cm": 11.6,
+       "snow_kuchera_cm": 15.3,
+       "obs_over_lin": 1.9,
+       "obs_over_kuchera": 1.44,
+       "slr_needed": 17.4,
+       "onset_fc": "2026-12-26T04:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 8,
+       "to9_kuchera_cm": 10.5,
+       "to9_obs_over_lin": 2.36,
+       "to9_obs_over_kuchera": 1.8,
+       "split": {
+        "precip_mm": 12.3,
+        "snow_lin_cm": 11.3,
+        "snow_kuchera_cm": 15,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.2,
+        "water": 0.97,
+        "water_wide": 0.96,
+        "slr_lin": 1.99,
+        "slr_kuchera": 1.5,
+        "slr_lin_gain": 1.99,
+        "total_lin": 1.94
+       }
+      },
+      "2": {
+       "precip_mm": 13,
+       "snow_water_mm": 9.9,
+       "snow_lin_cm": 8.9,
+       "snow_kuchera_cm": 11.6,
+       "obs_over_lin": 2.48,
+       "obs_over_kuchera": 1.89,
+       "slr_needed": 22.1,
+       "onset_fc": "2026-12-26T05:00",
+       "onset_shift_h": 2,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 5.9,
+       "to9_kuchera_cm": 7.6,
+       "to9_obs_over_lin": 3.22,
+       "to9_obs_over_kuchera": 2.5,
+       "split": {
+        "precip_mm": 10.2,
+        "snow_lin_cm": 8.7,
+        "snow_kuchera_cm": 11.5,
+        "snow_frac": 0.96,
+        "cm10_per_mm_lin": 8.6,
+        "water": 1.18,
+        "water_wide": 1.12,
+        "slr_lin": 2.14,
+        "slr_kuchera": 1.62,
+        "slr_lin_gain": 2.14,
+        "total_lin": 2.53
+       }
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -804,7 +1035,20 @@
        "to9_lin_cm": 8.2,
        "to9_kuchera_cm": 11.1,
        "to9_obs_over_lin": 2.33,
-       "to9_obs_over_kuchera": 1.71
+       "to9_obs_over_kuchera": 1.71,
+       "split": {
+        "precip_mm": 13.2,
+        "snow_lin_cm": 12,
+        "snow_kuchera_cm": 16.4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.1,
+        "water": 0.91,
+        "water_wide": 0.93,
+        "slr_lin": 2.02,
+        "slr_kuchera": 1.47,
+        "slr_lin_gain": 2.02,
+        "total_lin": 1.84
+       }
       },
       "1": {
        "precip_mm": 16.5,
@@ -822,7 +1066,20 @@
        "to9_lin_cm": 9.3,
        "to9_kuchera_cm": 12.3,
        "to9_obs_over_lin": 2.03,
-       "to9_obs_over_kuchera": 1.55
+       "to9_obs_over_kuchera": 1.55,
+       "split": {
+        "precip_mm": 14.9,
+        "snow_lin_cm": 13.3,
+        "snow_kuchera_cm": 17.7,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.9,
+        "water": 0.81,
+        "water_wide": 0.85,
+        "slr_lin": 2.06,
+        "slr_kuchera": 1.54,
+        "slr_lin_gain": 2.06,
+        "total_lin": 1.66
+       }
       },
       "2": {
        "precip_mm": 10.5,
@@ -840,7 +1097,20 @@
        "to9_lin_cm": 4,
        "to9_kuchera_cm": 5,
        "to9_obs_over_lin": 4.81,
-       "to9_obs_over_kuchera": 3.83
+       "to9_obs_over_kuchera": 3.83,
+       "split": {
+        "precip_mm": 9.2,
+        "snow_lin_cm": 7.1,
+        "snow_kuchera_cm": 9.4,
+        "snow_frac": 0.89,
+        "cm10_per_mm_lin": 7.8,
+        "water": 1.3,
+        "water_wide": 1.34,
+        "slr_lin": 2.36,
+        "slr_kuchera": 1.8,
+        "slr_lin_gain": 2.36,
+        "total_lin": 3.08
+       }
       }
      }
     },
@@ -867,7 +1137,20 @@
        "to9_lin_cm": 11.5,
        "to9_kuchera_cm": 15.3,
        "to9_obs_over_lin": 1.65,
-       "to9_obs_over_kuchera": 1.24
+       "to9_obs_over_kuchera": 1.24,
+       "split": {
+        "precip_mm": 15.7,
+        "snow_lin_cm": 14.8,
+        "snow_kuchera_cm": 20.1,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.4,
+        "water": 0.77,
+        "water_wide": 0.73,
+        "slr_lin": 1.94,
+        "slr_kuchera": 1.42,
+        "slr_lin_gain": 1.94,
+        "total_lin": 1.49
+       }
       },
       "1": {
        "precip_mm": 19,
@@ -885,7 +1168,20 @@
        "to9_lin_cm": 11.4,
        "to9_kuchera_cm": 15.2,
        "to9_obs_over_lin": 1.66,
-       "to9_obs_over_kuchera": 1.25
+       "to9_obs_over_kuchera": 1.25,
+       "split": {
+        "precip_mm": 15.2,
+        "snow_lin_cm": 14.6,
+        "snow_kuchera_cm": 19.8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.6,
+        "water": 0.79,
+        "water_wide": 0.77,
+        "slr_lin": 1.91,
+        "slr_kuchera": 1.41,
+        "slr_lin_gain": 1.91,
+        "total_lin": 1.51
+       }
       },
       "2": {
        "precip_mm": 21.7,
@@ -903,7 +1199,20 @@
        "to9_lin_cm": 11.6,
        "to9_kuchera_cm": 15,
        "to9_obs_over_lin": 1.64,
-       "to9_obs_over_kuchera": 1.26
+       "to9_obs_over_kuchera": 1.26,
+       "split": {
+        "precip_mm": 16.2,
+        "snow_lin_cm": 15.1,
+        "snow_kuchera_cm": 20.4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.3,
+        "water": 0.74,
+        "water_wide": 0.7,
+        "slr_lin": 1.96,
+        "slr_kuchera": 1.45,
+        "slr_lin_gain": 1.96,
+        "total_lin": 1.46
+       }
       }
      }
     },
@@ -930,7 +1239,20 @@
        "to9_lin_cm": 4.4,
        "to9_kuchera_cm": 5.6,
        "to9_obs_over_lin": 4.33,
-       "to9_obs_over_kuchera": 3.37
+       "to9_obs_over_kuchera": 3.37,
+       "split": {
+        "precip_mm": 6.5,
+        "snow_lin_cm": 5.6,
+        "snow_kuchera_cm": 7.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.6,
+        "water": 1.85,
+        "water_wide": 1.74,
+        "slr_lin": 2.14,
+        "slr_kuchera": 1.6,
+        "slr_lin_gain": 2.14,
+        "total_lin": 3.95
+       }
       },
       "1": {
        "precip_mm": 10,
@@ -948,7 +1270,20 @@
        "to9_lin_cm": 4.8,
        "to9_kuchera_cm": 6.4,
        "to9_obs_over_lin": 3.94,
-       "to9_obs_over_kuchera": 2.95
+       "to9_obs_over_kuchera": 2.95,
+       "split": {
+        "precip_mm": 8.4,
+        "snow_lin_cm": 7.4,
+        "snow_kuchera_cm": 9.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.8,
+        "water": 1.43,
+        "water_wide": 1.26,
+        "slr_lin": 2.09,
+        "slr_kuchera": 1.55,
+        "slr_lin_gain": 2.09,
+        "total_lin": 2.99
+       }
       },
       "2": {
        "precip_mm": 10.5,
@@ -966,7 +1301,20 @@
        "to9_lin_cm": 3.8,
        "to9_kuchera_cm": 4.8,
        "to9_obs_over_lin": 4.96,
-       "to9_obs_over_kuchera": 3.93
+       "to9_obs_over_kuchera": 3.93,
+       "split": {
+        "precip_mm": 7.2,
+        "snow_lin_cm": 6.1,
+        "snow_kuchera_cm": 8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.5,
+        "water": 1.67,
+        "water_wide": 1.22,
+        "slr_lin": 2.16,
+        "slr_kuchera": 1.65,
+        "slr_lin_gain": 2.16,
+        "total_lin": 3.6
+       }
       }
      }
     },
@@ -993,7 +1341,20 @@
        "to9_lin_cm": 11.7,
        "to9_kuchera_cm": 15.9,
        "to9_obs_over_lin": 1.62,
-       "to9_obs_over_kuchera": 1.19
+       "to9_obs_over_kuchera": 1.19,
+       "split": {
+        "precip_mm": 18.2,
+        "snow_lin_cm": 17,
+        "snow_kuchera_cm": 23.3,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.3,
+        "water": 0.66,
+        "water_wide": 0.93,
+        "slr_lin": 1.96,
+        "slr_kuchera": 1.43,
+        "slr_lin_gain": 1.96,
+        "total_lin": 1.29
+       }
       },
       "1": {
        "precip_mm": 14.6,
@@ -1011,7 +1372,20 @@
        "to9_lin_cm": 8.6,
        "to9_kuchera_cm": 11.6,
        "to9_obs_over_lin": 2.22,
-       "to9_obs_over_kuchera": 1.64
+       "to9_obs_over_kuchera": 1.64,
+       "split": {
+        "precip_mm": 14.2,
+        "snow_lin_cm": 13.1,
+        "snow_kuchera_cm": 17.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.2,
+        "water": 0.85,
+        "water_wide": 1.02,
+        "slr_lin": 1.99,
+        "slr_kuchera": 1.46,
+        "slr_lin_gain": 1.99,
+        "total_lin": 1.68
+       }
       },
       "2": {
        "precip_mm": 17.8,
@@ -1029,7 +1403,20 @@
        "to9_lin_cm": 10,
        "to9_kuchera_cm": 13.6,
        "to9_obs_over_lin": 1.91,
-       "to9_obs_over_kuchera": 1.39
+       "to9_obs_over_kuchera": 1.39,
+       "split": {
+        "precip_mm": 15.3,
+        "snow_lin_cm": 13.9,
+        "snow_kuchera_cm": 19,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.1,
+        "water": 0.78,
+        "water_wide": 0.9,
+        "slr_lin": 2.02,
+        "slr_kuchera": 1.47,
+        "slr_lin_gain": 2.02,
+        "total_lin": 1.59
+       }
       }
      }
     },
@@ -1056,7 +1443,20 @@
        "to9_lin_cm": 11.8,
        "to9_kuchera_cm": 15.5,
        "to9_obs_over_lin": 1.61,
-       "to9_obs_over_kuchera": 1.22
+       "to9_obs_over_kuchera": 1.22,
+       "split": {
+        "precip_mm": 14.3,
+        "snow_lin_cm": 13.1,
+        "snow_kuchera_cm": 17.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.2,
+        "water": 0.84,
+        "water_wide": 0.88,
+        "slr_lin": 2,
+        "slr_kuchera": 1.46,
+        "slr_lin_gain": 2,
+        "total_lin": 1.68
+       }
       },
       "1": {
        "precip_mm": 20.4,
@@ -1074,7 +1474,20 @@
        "to9_lin_cm": 12.2,
        "to9_kuchera_cm": 16.1,
        "to9_obs_over_lin": 1.56,
-       "to9_obs_over_kuchera": 1.18
+       "to9_obs_over_kuchera": 1.18,
+       "split": {
+        "precip_mm": 14.6,
+        "snow_lin_cm": 14.8,
+        "snow_kuchera_cm": 19.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 10.1,
+        "water": 0.82,
+        "water_wide": 0.7,
+        "slr_lin": 1.81,
+        "slr_kuchera": 1.35,
+        "slr_lin_gain": 1.81,
+        "total_lin": 1.49
+       }
       },
       "2": {
        "precip_mm": 18.3,
@@ -1092,7 +1505,20 @@
        "to9_lin_cm": 10.3,
        "to9_kuchera_cm": 13.6,
        "to9_obs_over_lin": 1.84,
-       "to9_obs_over_kuchera": 1.4
+       "to9_obs_over_kuchera": 1.4,
+       "split": {
+        "precip_mm": 15.6,
+        "snow_lin_cm": 13.2,
+        "snow_kuchera_cm": 17.5,
+        "snow_frac": 0.92,
+        "cm10_per_mm_lin": 8.4,
+        "water": 0.77,
+        "water_wide": 0.85,
+        "slr_lin": 2.17,
+        "slr_kuchera": 1.63,
+        "slr_lin_gain": 2.17,
+        "total_lin": 1.67
+       }
       }
      }
     },
@@ -1119,7 +1545,20 @@
        "to9_lin_cm": 14.4,
        "to9_kuchera_cm": 18.3,
        "to9_obs_over_lin": 1.32,
-       "to9_obs_over_kuchera": 1.04
+       "to9_obs_over_kuchera": 1.04,
+       "split": {
+        "precip_mm": 24.2,
+        "snow_lin_cm": 21.6,
+        "snow_kuchera_cm": 29.1,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.9,
+        "water": 0.5,
+        "water_wide": 0.48,
+        "slr_lin": 2.06,
+        "slr_kuchera": 1.52,
+        "slr_lin_gain": 2.06,
+        "total_lin": 1.02
+       }
       },
       "1": {
        "precip_mm": 24.1,
@@ -1137,7 +1576,20 @@
        "to9_lin_cm": 11,
        "to9_kuchera_cm": 14.2,
        "to9_obs_over_lin": 1.73,
-       "to9_obs_over_kuchera": 1.34
+       "to9_obs_over_kuchera": 1.34,
+       "split": {
+        "precip_mm": 18.2,
+        "snow_lin_cm": 16.6,
+        "snow_kuchera_cm": 22.1,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.1,
+        "water": 0.66,
+        "water_wide": 0.69,
+        "slr_lin": 2.01,
+        "slr_kuchera": 1.51,
+        "slr_lin_gain": 2.01,
+        "total_lin": 1.33
+       }
       },
       "2": {
        "precip_mm": 26.2,
@@ -1155,7 +1607,20 @@
        "to9_lin_cm": 10.7,
        "to9_kuchera_cm": 13.5,
        "to9_obs_over_lin": 1.78,
-       "to9_obs_over_kuchera": 1.4
+       "to9_obs_over_kuchera": 1.4,
+       "split": {
+        "precip_mm": 19.4,
+        "snow_lin_cm": 15.9,
+        "snow_kuchera_cm": 20.6,
+        "snow_frac": 0.94,
+        "cm10_per_mm_lin": 8.2,
+        "water": 0.62,
+        "water_wide": 0.68,
+        "slr_lin": 2.24,
+        "slr_kuchera": 1.73,
+        "slr_lin_gain": 2.24,
+        "total_lin": 1.39
+       }
       }
      }
     },
@@ -1182,7 +1647,20 @@
        "to9_lin_cm": 2.1,
        "to9_kuchera_cm": 2.2,
        "to9_obs_over_lin": 9.2,
-       "to9_obs_over_kuchera": 8.57
+       "to9_obs_over_kuchera": 8.57,
+       "split": {
+        "precip_mm": 4.7,
+        "snow_lin_cm": 3.3,
+        "snow_kuchera_cm": 3.4,
+        "snow_frac": 0.98,
+        "cm10_per_mm_lin": 6.9,
+        "water": 2.55,
+        "water_wide": 2.13,
+        "slr_lin": 2.65,
+        "slr_kuchera": 2.5,
+        "slr_lin_gain": 2.65,
+        "total_lin": 6.76
+       }
       },
       "1": {
        "precip_mm": 8.7,
@@ -1200,7 +1678,20 @@
        "to9_lin_cm": 2.6,
        "to9_kuchera_cm": 2.1,
        "to9_obs_over_lin": 7.27,
-       "to9_obs_over_kuchera": 8.92
+       "to9_obs_over_kuchera": 8.92,
+       "split": {
+        "precip_mm": 6.5,
+        "snow_lin_cm": 4,
+        "snow_kuchera_cm": 3.1,
+        "snow_frac": 0.88,
+        "cm10_per_mm_lin": 6.2,
+        "water": 1.85,
+        "water_wide": 1.42,
+        "slr_lin": 2.97,
+        "slr_kuchera": 3.86,
+        "slr_lin_gain": 2.97,
+        "total_lin": 5.48
+       }
       },
       "2": {
        "precip_mm": 8.6,
@@ -1218,7 +1709,20 @@
        "to9_lin_cm": 1.8,
        "to9_kuchera_cm": 1.4,
        "to9_obs_over_lin": 10.61,
-       "to9_obs_over_kuchera": 13.62
+       "to9_obs_over_kuchera": 13.62,
+       "split": {
+        "precip_mm": 5.5,
+        "snow_lin_cm": 3.1,
+        "snow_kuchera_cm": 2.2,
+        "snow_frac": 0.79,
+        "cm10_per_mm_lin": 5.5,
+        "water": 2.18,
+        "water_wide": 1.48,
+        "slr_lin": 3.31,
+        "slr_kuchera": 4.56,
+        "slr_lin_gain": 3.31,
+        "total_lin": 7.21
+       }
       }
      }
     },
@@ -1245,7 +1749,20 @@
        "to9_lin_cm": 9.6,
        "to9_kuchera_cm": 12.9,
        "to9_obs_over_lin": 1.98,
-       "to9_obs_over_kuchera": 1.47
+       "to9_obs_over_kuchera": 1.47,
+       "split": {
+        "precip_mm": 13.8,
+        "snow_lin_cm": 14.3,
+        "snow_kuchera_cm": 19.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 10.4,
+        "water": 0.87,
+        "water_wide": 0.88,
+        "slr_lin": 1.77,
+        "slr_kuchera": 1.3,
+        "slr_lin_gain": 1.77,
+        "total_lin": 1.54
+       }
       },
       "1": {
        "precip_mm": 18.3,
@@ -1263,7 +1780,20 @@
        "to9_lin_cm": 11.8,
        "to9_kuchera_cm": 16.1,
        "to9_obs_over_lin": 1.61,
-       "to9_obs_over_kuchera": 1.18
+       "to9_obs_over_kuchera": 1.18,
+       "split": {
+        "precip_mm": 16.7,
+        "snow_lin_cm": 17.8,
+        "snow_kuchera_cm": 23.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 10.6,
+        "water": 0.72,
+        "water_wide": 0.89,
+        "slr_lin": 1.72,
+        "slr_kuchera": 1.28,
+        "slr_lin_gain": 1.72,
+        "total_lin": 1.24
+       }
       },
       "2": {
        "precip_mm": 16.2,
@@ -1281,7 +1811,20 @@
        "to9_lin_cm": 7.9,
        "to9_kuchera_cm": 10.3,
        "to9_obs_over_lin": 2.42,
-       "to9_obs_over_kuchera": 1.84
+       "to9_obs_over_kuchera": 1.84,
+       "split": {
+        "precip_mm": 13.8,
+        "snow_lin_cm": 13.5,
+        "snow_kuchera_cm": 18,
+        "snow_frac": 0.97,
+        "cm10_per_mm_lin": 9.8,
+        "water": 0.87,
+        "water_wide": 0.91,
+        "slr_lin": 1.87,
+        "slr_kuchera": 1.41,
+        "slr_lin_gain": 1.87,
+        "total_lin": 1.63
+       }
       }
      }
     },
@@ -1308,7 +1851,20 @@
        "to9_lin_cm": 2.4,
        "to9_kuchera_cm": 2.6,
        "to9_obs_over_lin": 7.81,
-       "to9_obs_over_kuchera": 7.17
+       "to9_obs_over_kuchera": 7.17,
+       "split": {
+        "precip_mm": 4.6,
+        "snow_lin_cm": 3.5,
+        "snow_kuchera_cm": 4.1,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.5,
+        "water": 2.6,
+        "water_wide": 1.97,
+        "slr_lin": 2.45,
+        "slr_kuchera": 2.06,
+        "slr_lin_gain": 2.45,
+        "total_lin": 6.35
+       }
       },
       "1": {
        "precip_mm": 8.5,
@@ -1326,7 +1882,20 @@
        "to9_lin_cm": 3.2,
        "to9_kuchera_cm": 3.7,
        "to9_obs_over_lin": 6.01,
-       "to9_obs_over_kuchera": 5.15
+       "to9_obs_over_kuchera": 5.15,
+       "split": {
+        "precip_mm": 5.4,
+        "snow_lin_cm": 4.4,
+        "snow_kuchera_cm": 5.6,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.2,
+        "water": 2.23,
+        "water_wide": 1.71,
+        "slr_lin": 2.24,
+        "slr_kuchera": 1.76,
+        "slr_lin_gain": 2.24,
+        "total_lin": 5
+       }
       },
       "2": {
        "precip_mm": 8.5,
@@ -1344,7 +1913,20 @@
        "to9_lin_cm": 3.3,
        "to9_kuchera_cm": 3.8,
        "to9_obs_over_lin": 5.81,
-       "to9_obs_over_kuchera": 4.97
+       "to9_obs_over_kuchera": 4.97,
+       "split": {
+        "precip_mm": 5.3,
+        "snow_lin_cm": 4.3,
+        "snow_kuchera_cm": 5.4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.1,
+        "water": 2.24,
+        "water_wide": 1.71,
+        "slr_lin": 2.28,
+        "slr_kuchera": 1.81,
+        "slr_lin_gain": 2.28,
+        "total_lin": 5.11
+       }
       }
      }
     },
@@ -1371,7 +1953,20 @@
        "to9_lin_cm": 8.2,
        "to9_kuchera_cm": 10.8,
        "to9_obs_over_lin": 2.33,
-       "to9_obs_over_kuchera": 1.76
+       "to9_obs_over_kuchera": 1.76,
+       "split": {
+        "precip_mm": 12.5,
+        "snow_lin_cm": 11.3,
+        "snow_kuchera_cm": 15.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.1,
+        "water": 0.96,
+        "water_wide": 0.99,
+        "slr_lin": 2.02,
+        "slr_kuchera": 1.47,
+        "slr_lin_gain": 2.02,
+        "total_lin": 1.94
+       }
       },
       "1": {
        "precip_mm": 23.2,
@@ -1389,7 +1984,20 @@
        "to9_lin_cm": 11.3,
        "to9_kuchera_cm": 15.3,
        "to9_obs_over_lin": 1.68,
-       "to9_obs_over_kuchera": 1.24
+       "to9_obs_over_kuchera": 1.24,
+       "split": {
+        "precip_mm": 14.9,
+        "snow_lin_cm": 14.9,
+        "snow_kuchera_cm": 19.7,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 10,
+        "water": 0.81,
+        "water_wide": 0.67,
+        "slr_lin": 1.83,
+        "slr_kuchera": 1.38,
+        "slr_lin_gain": 1.83,
+        "total_lin": 1.48
+       }
       },
       "2": {
        "precip_mm": 17.3,
@@ -1407,7 +2015,20 @@
        "to9_lin_cm": 10,
        "to9_kuchera_cm": 13.5,
        "to9_obs_over_lin": 1.91,
-       "to9_obs_over_kuchera": 1.41
+       "to9_obs_over_kuchera": 1.41,
+       "split": {
+        "precip_mm": 14.8,
+        "snow_lin_cm": 13.6,
+        "snow_kuchera_cm": 18.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.2,
+        "water": 0.81,
+        "water_wide": 0.89,
+        "slr_lin": 1.99,
+        "slr_kuchera": 1.47,
+        "slr_lin_gain": 1.99,
+        "total_lin": 1.61
+       }
       }
      }
     },
@@ -1434,7 +2055,20 @@
        "to9_lin_cm": 1.2,
        "to9_kuchera_cm": 1.6,
        "to9_obs_over_lin": 16.07,
-       "to9_obs_over_kuchera": 12.04
+       "to9_obs_over_kuchera": 12.04,
+       "split": {
+        "precip_mm": 1.2,
+        "snow_lin_cm": 1,
+        "snow_kuchera_cm": 1.4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9,
+        "water": 10.43,
+        "water_wide": 4.53,
+        "slr_lin": 2.03,
+        "slr_kuchera": 1.48,
+        "slr_lin_gain": 2.03,
+        "total_lin": 21.2
+       }
       },
       "1": {
        "precip_mm": 2.3,
@@ -1452,7 +2086,20 @@
        "to9_lin_cm": 1.4,
        "to9_kuchera_cm": 1.9,
        "to9_obs_over_lin": 13.7,
-       "to9_obs_over_kuchera": 10.03
+       "to9_obs_over_kuchera": 10.03,
+       "split": {
+        "precip_mm": 1.5,
+        "snow_lin_cm": 1.4,
+        "snow_kuchera_cm": 2,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.5,
+        "water": 7.95,
+        "water_wide": 3.68,
+        "slr_lin": 1.94,
+        "slr_kuchera": 1.4,
+        "slr_lin_gain": 1.94,
+        "total_lin": 15.41
+       }
       },
       "2": {
        "precip_mm": 2.4,
@@ -1470,7 +2117,20 @@
        "to9_lin_cm": 1.5,
        "to9_kuchera_cm": 2,
        "to9_obs_over_lin": 12.97,
-       "to9_obs_over_kuchera": 9.46
+       "to9_obs_over_kuchera": 9.46,
+       "split": {
+        "precip_mm": 1.4,
+        "snow_lin_cm": 1.3,
+        "snow_kuchera_cm": 1.8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.6,
+        "water": 8.76,
+        "water_wide": 4.14,
+        "slr_lin": 1.92,
+        "slr_kuchera": 1.39,
+        "slr_lin_gain": 1.92,
+        "total_lin": 16.81
+       }
       }
      }
     }
@@ -1534,11 +2194,127 @@
     "peak_time": "2026-12-26T10:00",
     "peak_cm": 11,
     "increase_cm": 11,
+    "hourly_gain_cm": 6,
+    "gap_gain_cm": 5,
     "depth_9am_cm": 10,
     "increase_to_9am_cm": 10
    },
+   "quality": {
+    "onset_gap_h": 0,
+    "missing_h": 1,
+    "ended": true,
+    "usable": true
+   },
+   "water": {
+    "window": "2026-12-26T04:00〜2026-12-26T10:00",
+    "usable": true,
+    "ongoing": false,
+    "precip_mm": 5.5,
+    "missing_h": 0,
+    "cm10_per_mm": 20,
+    "cm10_per_mm_gain": 20
+   },
    "window": "2026-12-25T18:00〜2026-12-26T10:00",
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "precip_mm": 6.4,
+       "snow_water_mm": 5.5,
+       "snow_lin_cm": 4.3,
+       "snow_kuchera_cm": 5.1,
+       "obs_over_lin": 2.57,
+       "obs_over_kuchera": 2.17,
+       "slr_needed": 19.8,
+       "onset_fc": "2026-12-26T04:00",
+       "onset_shift_h": -2,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 3.9,
+       "to9_kuchera_cm": 4.6,
+       "to9_obs_over_lin": 2.57,
+       "to9_obs_over_kuchera": 2.19,
+       "split": {
+        "precip_mm": 3.9,
+        "snow_lin_cm": 3.1,
+        "snow_kuchera_cm": 3.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8,
+        "water": 1.42,
+        "water_wide": 1.14,
+        "slr_lin": 2.51,
+        "slr_kuchera": 1.98,
+        "slr_lin_gain": 2.51,
+        "total_lin": 3.57
+       }
+      },
+      "1": {
+       "precip_mm": 6.8,
+       "snow_water_mm": 5.8,
+       "snow_lin_cm": 4.6,
+       "snow_kuchera_cm": 5.3,
+       "obs_over_lin": 2.4,
+       "obs_over_kuchera": 2.06,
+       "slr_needed": 18.8,
+       "onset_fc": "2026-12-26T05:00",
+       "onset_shift_h": -1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 4.2,
+       "to9_kuchera_cm": 4.8,
+       "to9_obs_over_lin": 2.39,
+       "to9_obs_over_kuchera": 2.07,
+       "split": {
+        "precip_mm": 4.7,
+        "snow_lin_cm": 3.7,
+        "snow_kuchera_cm": 4.5,
+        "snow_frac": 0.97,
+        "cm10_per_mm_lin": 7.8,
+        "water": 1.16,
+        "water_wide": 1.09,
+        "slr_lin": 2.57,
+        "slr_kuchera": 2.1,
+        "slr_lin_gain": 2.57,
+        "total_lin": 2.97
+       }
+      },
+      "2": {
+       "precip_mm": 6.1,
+       "snow_water_mm": 5,
+       "snow_lin_cm": 3.9,
+       "snow_kuchera_cm": 4.6,
+       "obs_over_lin": 2.82,
+       "obs_over_kuchera": 2.4,
+       "slr_needed": 21.9,
+       "onset_fc": "2026-12-26T06:00",
+       "onset_shift_h": 0,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0,
+       "to9_lin_cm": 3.4,
+       "to9_kuchera_cm": 4,
+       "to9_obs_over_lin": 2.93,
+       "to9_obs_over_kuchera": 2.52,
+       "split": {
+        "precip_mm": 4.6,
+        "snow_lin_cm": 3.5,
+        "snow_kuchera_cm": 4.2,
+        "snow_frac": 0.97,
+        "cm10_per_mm_lin": 7.6,
+        "water": 1.19,
+        "water_wide": 1.11,
+        "slr_lin": 2.62,
+        "slr_kuchera": 2.18,
+        "slr_lin_gain": 2.62,
+        "total_lin": 3.12
+       }
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -1562,7 +2338,20 @@
        "to9_lin_cm": 3.9,
        "to9_kuchera_cm": 4.6,
        "to9_obs_over_lin": 2.57,
-       "to9_obs_over_kuchera": 2.17
+       "to9_obs_over_kuchera": 2.17,
+       "split": {
+        "precip_mm": 4.4,
+        "snow_lin_cm": 3.4,
+        "snow_kuchera_cm": 4.3,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.7,
+        "water": 1.25,
+        "water_wide": 1.23,
+        "slr_lin": 2.6,
+        "slr_kuchera": 2.05,
+        "slr_lin_gain": 2.6,
+        "total_lin": 3.25
+       }
       },
       "1": {
        "precip_mm": 6.5,
@@ -1580,7 +2369,20 @@
        "to9_lin_cm": 4.3,
        "to9_kuchera_cm": 4.8,
        "to9_obs_over_lin": 2.31,
-       "to9_obs_over_kuchera": 2.1
+       "to9_obs_over_kuchera": 2.1,
+       "split": {
+        "precip_mm": 5.1,
+        "snow_lin_cm": 3.9,
+        "snow_kuchera_cm": 4.7,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.6,
+        "water": 1.08,
+        "water_wide": 1.2,
+        "slr_lin": 2.65,
+        "slr_kuchera": 2.19,
+        "slr_lin_gain": 2.65,
+        "total_lin": 2.85
+       }
       },
       "2": {
        "precip_mm": 5.1,
@@ -1598,7 +2400,20 @@
        "to9_lin_cm": 3,
        "to9_kuchera_cm": 3.3,
        "to9_obs_over_lin": 3.33,
-       "to9_obs_over_kuchera": 3.07
+       "to9_obs_over_kuchera": 3.07,
+       "split": {
+        "precip_mm": 4.9,
+        "snow_lin_cm": 3.5,
+        "snow_kuchera_cm": 3.9,
+        "snow_frac": 0.99,
+        "cm10_per_mm_lin": 7.2,
+        "water": 1.12,
+        "water_wide": 1.27,
+        "slr_lin": 2.76,
+        "slr_kuchera": 2.49,
+        "slr_lin_gain": 2.76,
+        "total_lin": 3.1
+       }
       }
      }
     },
@@ -1625,7 +2440,20 @@
        "to9_lin_cm": 9.5,
        "to9_kuchera_cm": 12.3,
        "to9_obs_over_lin": 1.05,
-       "to9_obs_over_kuchera": 0.81
+       "to9_obs_over_kuchera": 0.81,
+       "split": {
+        "precip_mm": 9.9,
+        "snow_lin_cm": 8.5,
+        "snow_kuchera_cm": 11.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.6,
+        "water": 0.55,
+        "water_wide": 0.44,
+        "slr_lin": 2.33,
+        "slr_kuchera": 1.72,
+        "slr_lin_gain": 2.33,
+        "total_lin": 1.29
+       }
       },
       "1": {
        "precip_mm": 16,
@@ -1643,7 +2471,20 @@
        "to9_lin_cm": 9.4,
        "to9_kuchera_cm": 12.2,
        "to9_obs_over_lin": 1.06,
-       "to9_obs_over_kuchera": 0.82
+       "to9_obs_over_kuchera": 0.82,
+       "split": {
+        "precip_mm": 9.9,
+        "snow_lin_cm": 8.6,
+        "snow_kuchera_cm": 11.6,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.7,
+        "water": 0.55,
+        "water_wide": 0.47,
+        "slr_lin": 2.31,
+        "slr_kuchera": 1.71,
+        "slr_lin_gain": 2.31,
+        "total_lin": 1.28
+       }
       },
       "2": {
        "precip_mm": 17.6,
@@ -1661,7 +2502,20 @@
        "to9_lin_cm": 9.2,
        "to9_kuchera_cm": 11.5,
        "to9_obs_over_lin": 1.09,
-       "to9_obs_over_kuchera": 0.87
+       "to9_obs_over_kuchera": 0.87,
+       "split": {
+        "precip_mm": 9.9,
+        "snow_lin_cm": 8.4,
+        "snow_kuchera_cm": 11.2,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.5,
+        "water": 0.56,
+        "water_wide": 0.41,
+        "slr_lin": 2.36,
+        "slr_kuchera": 1.76,
+        "slr_lin_gain": 2.36,
+        "total_lin": 1.31
+       }
       }
      }
     },
@@ -1688,7 +2542,20 @@
        "to9_lin_cm": 2.8,
        "to9_kuchera_cm": 2.4,
        "to9_obs_over_lin": 3.61,
-       "to9_obs_over_kuchera": 4.14
+       "to9_obs_over_kuchera": 4.14,
+       "split": {
+        "precip_mm": 2.3,
+        "snow_lin_cm": 1.7,
+        "snow_kuchera_cm": 1.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.2,
+        "water": 2.39,
+        "water_wide": 1.54,
+        "slr_lin": 2.76,
+        "slr_kuchera": 2.45,
+        "slr_lin_gain": 2.76,
+        "total_lin": 6.61
+       }
       },
       "1": {
        "precip_mm": 5.4,
@@ -1706,7 +2573,20 @@
        "to9_lin_cm": 3.4,
        "to9_kuchera_cm": 2.9,
        "to9_obs_over_lin": 2.91,
-       "to9_obs_over_kuchera": 3.44
+       "to9_obs_over_kuchera": 3.44,
+       "split": {
+        "precip_mm": 3.9,
+        "snow_lin_cm": 2.7,
+        "snow_kuchera_cm": 2.6,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7,
+        "water": 1.41,
+        "water_wide": 1.28,
+        "slr_lin": 2.85,
+        "slr_kuchera": 3,
+        "slr_lin_gain": 2.85,
+        "total_lin": 4.02
+       }
       },
       "2": {
        "precip_mm": 3.9,
@@ -1724,7 +2604,20 @@
        "to9_lin_cm": 2.3,
        "to9_kuchera_cm": 2.1,
        "to9_obs_over_lin": 4.34,
-       "to9_obs_over_kuchera": 4.74
+       "to9_obs_over_kuchera": 4.74,
+       "split": {
+        "precip_mm": 3.6,
+        "snow_lin_cm": 2.5,
+        "snow_kuchera_cm": 2.3,
+        "snow_frac": 0.99,
+        "cm10_per_mm_lin": 7,
+        "water": 1.53,
+        "water_wide": 1.41,
+        "slr_lin": 2.87,
+        "slr_kuchera": 3.06,
+        "slr_lin_gain": 2.87,
+        "total_lin": 4.38
+       }
       }
      }
     },
@@ -1751,7 +2644,20 @@
        "to9_lin_cm": 3.7,
        "to9_kuchera_cm": 4.6,
        "to9_obs_over_lin": 2.69,
-       "to9_obs_over_kuchera": 2.16
+       "to9_obs_over_kuchera": 2.16,
+       "split": {
+        "precip_mm": 3.6,
+        "snow_lin_cm": 2.9,
+        "snow_kuchera_cm": 3.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.2,
+        "water": 1.53,
+        "water_wide": 1.41,
+        "slr_lin": 2.45,
+        "slr_kuchera": 1.83,
+        "slr_lin_gain": 2.45,
+        "total_lin": 3.74
+       }
       },
       "1": {
        "precip_mm": 3.4,
@@ -1769,7 +2675,20 @@
        "to9_lin_cm": 2.2,
        "to9_kuchera_cm": 2.7,
        "to9_obs_over_lin": 4.52,
-       "to9_obs_over_kuchera": 3.77
+       "to9_obs_over_kuchera": 3.77,
+       "split": {
+        "precip_mm": 3.1,
+        "snow_lin_cm": 2.4,
+        "snow_kuchera_cm": 3,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.8,
+        "water": 1.77,
+        "water_wide": 2.17,
+        "slr_lin": 2.57,
+        "slr_kuchera": 2.03,
+        "slr_lin_gain": 2.57,
+        "total_lin": 4.56
+       }
       },
       "2": {
        "precip_mm": 5,
@@ -1787,7 +2706,20 @@
        "to9_lin_cm": 3.5,
        "to9_kuchera_cm": 4.2,
        "to9_obs_over_lin": 2.89,
-       "to9_obs_over_kuchera": 2.38
+       "to9_obs_over_kuchera": 2.38,
+       "split": {
+        "precip_mm": 4.9,
+        "snow_lin_cm": 3.7,
+        "snow_kuchera_cm": 4.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.5,
+        "water": 1.12,
+        "water_wide": 1.64,
+        "slr_lin": 2.65,
+        "slr_kuchera": 2.16,
+        "slr_lin_gain": 2.65,
+        "total_lin": 2.97
+       }
       }
      }
     },
@@ -1814,7 +2746,20 @@
        "to9_lin_cm": 4.6,
        "to9_kuchera_cm": 5.7,
        "to9_obs_over_lin": 2.16,
-       "to9_obs_over_kuchera": 1.76
+       "to9_obs_over_kuchera": 1.76,
+       "split": {
+        "precip_mm": 3.7,
+        "snow_lin_cm": 3,
+        "snow_kuchera_cm": 4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.2,
+        "water": 1.49,
+        "water_wide": 1.27,
+        "slr_lin": 2.44,
+        "slr_kuchera": 1.85,
+        "slr_lin_gain": 2.44,
+        "total_lin": 3.63
+       }
       },
       "1": {
        "precip_mm": 5.1,
@@ -1832,7 +2777,20 @@
        "to9_lin_cm": 3.4,
        "to9_kuchera_cm": 4.4,
        "to9_obs_over_lin": 2.97,
-       "to9_obs_over_kuchera": 2.3
+       "to9_obs_over_kuchera": 2.3,
+       "split": {
+        "precip_mm": 2.3,
+        "snow_lin_cm": 2.1,
+        "snow_kuchera_cm": 2.9,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.2,
+        "water": 2.39,
+        "water_wide": 1.67,
+        "slr_lin": 2.18,
+        "slr_kuchera": 1.6,
+        "slr_lin_gain": 2.18,
+        "total_lin": 5.22
+       }
       },
       "2": {
        "precip_mm": 5,
@@ -1850,7 +2808,20 @@
        "to9_lin_cm": 3.1,
        "to9_kuchera_cm": 4.1,
        "to9_obs_over_lin": 3.21,
-       "to9_obs_over_kuchera": 2.47
+       "to9_obs_over_kuchera": 2.47,
+       "split": {
+        "precip_mm": 3.5,
+        "snow_lin_cm": 2.9,
+        "snow_kuchera_cm": 4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.4,
+        "water": 1.57,
+        "water_wide": 1.47,
+        "slr_lin": 2.39,
+        "slr_kuchera": 1.76,
+        "slr_lin_gain": 2.39,
+        "total_lin": 3.75
+       }
       }
      }
     },
@@ -1877,7 +2848,8 @@
        "to9_lin_cm": 0.2,
        "to9_kuchera_cm": 0.2,
        "to9_obs_over_lin": null,
-       "to9_obs_over_kuchera": null
+       "to9_obs_over_kuchera": null,
+       "split": null
       },
       "1": {
        "precip_mm": 2.5,
@@ -1895,7 +2867,20 @@
        "to9_lin_cm": 1.3,
        "to9_kuchera_cm": 1.5,
        "to9_obs_over_lin": 7.61,
-       "to9_obs_over_kuchera": 6.53
+       "to9_obs_over_kuchera": 6.53,
+       "split": {
+        "precip_mm": 1.5,
+        "snow_lin_cm": 1.1,
+        "snow_kuchera_cm": 1.4,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.6,
+        "water": 3.67,
+        "water_wide": 3.45,
+        "slr_lin": 2.65,
+        "slr_kuchera": 2.14,
+        "slr_lin_gain": 2.65,
+        "total_lin": 9.7
+       }
       },
       "2": {
        "precip_mm": 2,
@@ -1913,7 +2898,20 @@
        "to9_lin_cm": 1.1,
        "to9_kuchera_cm": 1.2,
        "to9_obs_over_lin": 9.15,
-       "to9_obs_over_kuchera": 8.31
+       "to9_obs_over_kuchera": 8.31,
+       "split": {
+        "precip_mm": 1.4,
+        "snow_lin_cm": 1,
+        "snow_kuchera_cm": 1.2,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.4,
+        "water": 3.93,
+        "water_wide": 3.45,
+        "slr_lin": 2.7,
+        "slr_kuchera": 2.26,
+        "slr_lin_gain": 2.7,
+        "total_lin": 10.62
+       }
       }
      }
     },
@@ -1940,7 +2938,20 @@
        "to9_lin_cm": 1.8,
        "to9_kuchera_cm": 1.5,
        "to9_obs_over_lin": 5.54,
-       "to9_obs_over_kuchera": 6.8
+       "to9_obs_over_kuchera": 6.8,
+       "split": {
+        "precip_mm": 2.5,
+        "snow_lin_cm": 1.7,
+        "snow_kuchera_cm": 1.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7,
+        "water": 2.2,
+        "water_wide": 1.69,
+        "slr_lin": 2.86,
+        "slr_kuchera": 3.39,
+        "slr_lin_gain": 2.86,
+        "total_lin": 6.29
+       }
       },
       "1": {
        "precip_mm": 5.6,
@@ -1958,7 +2969,20 @@
        "to9_lin_cm": 1.5,
        "to9_kuchera_cm": 0.9,
        "to9_obs_over_lin": 6.73,
-       "to9_obs_over_kuchera": 11.75
+       "to9_obs_over_kuchera": 11.75,
+       "split": {
+        "precip_mm": 4.5,
+        "snow_lin_cm": 1.8,
+        "snow_kuchera_cm": 1,
+        "snow_frac": 0.58,
+        "cm10_per_mm_lin": 4.1,
+        "water": 1.22,
+        "water_wide": 1.1,
+        "slr_lin": 4.93,
+        "slr_kuchera": 8.61,
+        "slr_lin_gain": 4.93,
+        "total_lin": 6.03
+       }
       },
       "2": {
        "precip_mm": 4.8,
@@ -1976,7 +3000,15 @@
        "to9_lin_cm": 0.7,
        "to9_kuchera_cm": 0.4,
        "to9_obs_over_lin": 13.68,
-       "to9_obs_over_kuchera": null
+       "to9_obs_over_kuchera": null,
+       "split": {
+        "precip_mm": 3.4,
+        "snow_lin_cm": 0.9,
+        "snow_frac": 0.39,
+        "water": 1.62,
+        "water_wide": 1.05,
+        "rain_forecast": true
+       }
       }
      }
     },
@@ -2003,7 +3035,20 @@
        "to9_lin_cm": 5.6,
        "to9_kuchera_cm": 7.3,
        "to9_obs_over_lin": 1.77,
-       "to9_obs_over_kuchera": 1.36
+       "to9_obs_over_kuchera": 1.36,
+       "split": {
+        "precip_mm": 3.2,
+        "snow_lin_cm": 3,
+        "snow_kuchera_cm": 4.1,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.3,
+        "water": 1.72,
+        "water_wide": 0.96,
+        "slr_lin": 2.15,
+        "slr_kuchera": 1.56,
+        "slr_lin_gain": 2.15,
+        "total_lin": 3.7
+       }
       },
       "1": {
        "precip_mm": 8.8,
@@ -2021,7 +3066,20 @@
        "to9_lin_cm": 7.1,
        "to9_kuchera_cm": 9.6,
        "to9_obs_over_lin": 1.41,
-       "to9_obs_over_kuchera": 1.04
+       "to9_obs_over_kuchera": 1.04,
+       "split": {
+        "precip_mm": 6.5,
+        "snow_lin_cm": 6.1,
+        "snow_kuchera_cm": 8.5,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9.5,
+        "water": 0.85,
+        "water_wide": 0.88,
+        "slr_lin": 2.12,
+        "slr_kuchera": 1.53,
+        "slr_lin_gain": 2.12,
+        "total_lin": 1.79
+       }
       },
       "2": {
        "precip_mm": 7.8,
@@ -2039,7 +3097,20 @@
        "to9_lin_cm": 4.8,
        "to9_kuchera_cm": 6.5,
        "to9_obs_over_lin": 2.07,
-       "to9_obs_over_kuchera": 1.55
+       "to9_obs_over_kuchera": 1.55,
+       "split": {
+        "precip_mm": 6.6,
+        "snow_lin_cm": 5.9,
+        "snow_kuchera_cm": 8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.9,
+        "water": 0.83,
+        "water_wide": 0.94,
+        "slr_lin": 2.24,
+        "slr_kuchera": 1.66,
+        "slr_lin_gain": 2.24,
+        "total_lin": 1.86
+       }
       }
      }
     },
@@ -2066,7 +3137,20 @@
        "to9_lin_cm": 2.2,
        "to9_kuchera_cm": 1.8,
        "to9_obs_over_lin": 4.62,
-       "to9_obs_over_kuchera": 5.62
+       "to9_obs_over_kuchera": 5.62,
+       "split": {
+        "precip_mm": 2.7,
+        "snow_lin_cm": 1.9,
+        "snow_kuchera_cm": 1.8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7,
+        "water": 2.01,
+        "water_wide": 1.3,
+        "slr_lin": 2.86,
+        "slr_kuchera": 3.07,
+        "slr_lin_gain": 2.86,
+        "total_lin": 5.76
+       }
       },
       "1": {
        "precip_mm": 6.6,
@@ -2084,7 +3168,20 @@
        "to9_lin_cm": 2.7,
        "to9_kuchera_cm": 2.7,
        "to9_obs_over_lin": 3.75,
-       "to9_obs_over_kuchera": 3.74
+       "to9_obs_over_kuchera": 3.74,
+       "split": {
+        "precip_mm": 3.2,
+        "snow_lin_cm": 2.4,
+        "snow_kuchera_cm": 2.8,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.4,
+        "water": 1.69,
+        "water_wide": 1.09,
+        "slr_lin": 2.69,
+        "slr_kuchera": 2.35,
+        "slr_lin_gain": 2.69,
+        "total_lin": 4.56
+       }
       },
       "2": {
        "precip_mm": 6.7,
@@ -2102,7 +3199,20 @@
        "to9_lin_cm": 2.8,
        "to9_kuchera_cm": 2.7,
        "to9_obs_over_lin": 3.6,
-       "to9_obs_over_kuchera": 3.65
+       "to9_obs_over_kuchera": 3.65,
+       "split": {
+        "precip_mm": 3.4,
+        "snow_lin_cm": 2.5,
+        "snow_kuchera_cm": 2.7,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 7.3,
+        "water": 1.64,
+        "water_wide": 1.1,
+        "slr_lin": 2.73,
+        "slr_kuchera": 2.44,
+        "slr_lin_gain": 2.73,
+        "total_lin": 4.48
+       }
       }
      }
     },
@@ -2129,7 +3239,20 @@
        "to9_lin_cm": 6.7,
        "to9_kuchera_cm": 8.8,
        "to9_obs_over_lin": 1.5,
-       "to9_obs_over_kuchera": 1.14
+       "to9_obs_over_kuchera": 1.14,
+       "split": {
+        "precip_mm": 7.6,
+        "snow_lin_cm": 6.4,
+        "snow_kuchera_cm": 8.7,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.4,
+        "water": 0.73,
+        "water_wide": 0.61,
+        "slr_lin": 2.37,
+        "slr_kuchera": 1.74,
+        "slr_lin_gain": 2.37,
+        "total_lin": 1.72
+       }
       },
       "1": {
        "precip_mm": 13.4,
@@ -2147,7 +3270,20 @@
        "to9_lin_cm": 9.9,
        "to9_kuchera_cm": 12.9,
        "to9_obs_over_lin": 1.01,
-       "to9_obs_over_kuchera": 0.77
+       "to9_obs_over_kuchera": 0.77,
+       "split": {
+        "precip_mm": 10.2,
+        "snow_lin_cm": 9.2,
+        "snow_kuchera_cm": 12.2,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 9,
+        "water": 0.54,
+        "water_wide": 0.45,
+        "slr_lin": 2.21,
+        "slr_kuchera": 1.67,
+        "slr_lin_gain": 2.21,
+        "total_lin": 1.2
+       }
       },
       "2": {
        "precip_mm": 12.4,
@@ -2165,7 +3301,20 @@
        "to9_lin_cm": 9,
        "to9_kuchera_cm": 11.5,
        "to9_obs_over_lin": 1.12,
-       "to9_obs_over_kuchera": 0.87
+       "to9_obs_over_kuchera": 0.87,
+       "split": {
+        "precip_mm": 10.3,
+        "snow_lin_cm": 8.7,
+        "snow_kuchera_cm": 11.6,
+        "snow_frac": 1,
+        "cm10_per_mm_lin": 8.4,
+        "water": 0.54,
+        "water_wide": 0.58,
+        "slr_lin": 2.37,
+        "slr_kuchera": 1.77,
+        "slr_lin_gain": 2.37,
+        "total_lin": 1.27
+       }
       }
      }
     },
@@ -2192,7 +3341,8 @@
        "to9_lin_cm": 0.9,
        "to9_kuchera_cm": 1.2,
        "to9_obs_over_lin": 10.66,
-       "to9_obs_over_kuchera": 8.28
+       "to9_obs_over_kuchera": 8.28,
+       "split": null
       },
       "1": {
        "precip_mm": 2.1,
@@ -2210,7 +3360,8 @@
        "to9_lin_cm": 1.2,
        "to9_kuchera_cm": 1.6,
        "to9_obs_over_lin": 8.42,
-       "to9_obs_over_kuchera": 6.32
+       "to9_obs_over_kuchera": 6.32,
+       "split": null
       },
       "2": {
        "precip_mm": 2.2,
@@ -2228,7 +3379,8 @@
        "to9_lin_cm": 1.3,
        "to9_kuchera_cm": 1.7,
        "to9_obs_over_lin": 7.86,
-       "to9_obs_over_kuchera": 6.02
+       "to9_obs_over_kuchera": 6.02,
+       "split": null
       }
      }
     }
@@ -2283,9 +3435,11 @@
  "reports": [],
  "notes": [
   "正解は観測点の積雪の増加（積雪は沈むので、実際に降った量より少なく出る）。スキー場の発表・手入力（reports）は参考",
-  "予報は観測点の座標と標高で取った値（Previous Runs API）。リード 0＝最新、1＝1日前、2＝2日前の予報",
+  "予報は観測点の座標と標高で取った値（Previous Runs API）。リード 0＝最新、1＝1日前、2＝2日前の予報。mean は今の重みをかけた平均",
   "上空の気温（Kuchera・暖気の判定）は予報 API の過去分で、前日時点の予報ではない",
   "積もり始め＝前の6時間の最小より 2cm 以上積雪が増えた最初の時刻。比べる窓はその12時間前から最大の時刻まで。積もり始めのずれは、予報の雪がその窓で 1cm に達した時刻との差（負＝予報が早い）",
+  "split：water＝実測の降水÷予報の降水、slr_*＝雪cm÷降水mm の実測÷予報（1 より大きいほど予報が足りない。積は total_lin）。雨量計の取りこぼしは water を小さく、積雪の沈みは slr を小さく見せる",
+  "counted=false：正解の観測点が欠測・記録が途中・増加 5cm 未満（truth）。件数と集計に入れない",
   "重みや設定はこの結果で自動に書き換えない"
  ]
 }

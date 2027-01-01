@@ -4,6 +4,43 @@
  "side_name": "かぐら側（新潟・湯沢町）",
  "start": "2026-12-28T21:00",
  "end": "2026-12-29T09:00",
+ "counted": true,
+ "truth": [
+  {
+   "id": "300229",
+   "name": "三俣",
+   "status": "ok"
+  },
+  {
+   "id": "300230",
+   "name": "二居",
+   "status": "ok"
+  }
+ ],
+ "wind": [
+  {
+   "id": "54841",
+   "name": "湯沢",
+   "turn": {
+    "time": "2026-12-28T14:00",
+    "dir": "北西",
+    "ms": 2.2,
+    "temp": 3.2,
+    "before": "西北西",
+    "missing_before_h": 0
+   }
+  },
+  {
+   "id": "54501",
+   "name": "長岡",
+   "turn": null
+  },
+  {
+   "id": "54541",
+   "name": "柏崎",
+   "turn": null
+  }
+ ],
  "stations": [
   {
    "id": "300229",
@@ -18,11 +55,68 @@
     "peak_time": "2026-12-29T08:00",
     "peak_cm": 35,
     "increase_cm": 12,
+    "hourly_gain_cm": 12,
+    "gap_gain_cm": 0,
     "depth_9am_cm": null,
     "increase_to_9am_cm": null
    },
+   "quality": {
+    "onset_gap_h": 0,
+    "missing_h": 0,
+    "ended": true,
+    "usable": true
+   },
+   "water": null,
    "window": "2026-12-28T09:00〜2026-12-29T08:00",
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "precip_mm": 11.7,
+       "snow_water_mm": 10.6,
+       "snow_lin_cm": 8.3,
+       "snow_kuchera_cm": 10.1,
+       "obs_over_lin": 1.44,
+       "obs_over_kuchera": 1.19,
+       "slr_needed": 11.3,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      },
+      "1": {
+       "precip_mm": 11.2,
+       "snow_water_mm": 10,
+       "snow_lin_cm": 7.8,
+       "snow_kuchera_cm": 9.5,
+       "obs_over_lin": 1.53,
+       "obs_over_kuchera": 1.26,
+       "slr_needed": 12,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      },
+      "2": {
+       "precip_mm": 9.3,
+       "snow_water_mm": 8.2,
+       "snow_lin_cm": 6.7,
+       "snow_kuchera_cm": 8.2,
+       "obs_over_lin": 1.78,
+       "obs_over_kuchera": 1.46,
+       "slr_needed": 14.6,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -644,11 +738,68 @@
     "peak_time": "2026-12-29T09:00",
     "peak_cm": 22,
     "increase_cm": 9,
+    "hourly_gain_cm": 10,
+    "gap_gain_cm": 0,
     "depth_9am_cm": null,
     "increase_to_9am_cm": null
    },
+   "quality": {
+    "onset_gap_h": 0,
+    "missing_h": 0,
+    "ended": true,
+    "usable": true
+   },
+   "water": null,
    "window": "2026-12-28T10:00〜2026-12-29T09:00",
    "models": [
+    {
+     "id": "mean",
+     "name": "重み付き平均",
+     "leads": {
+      "0": {
+       "precip_mm": 7.7,
+       "snow_water_mm": 7.2,
+       "snow_lin_cm": 6,
+       "snow_kuchera_cm": 7.8,
+       "obs_over_lin": 1.51,
+       "obs_over_kuchera": 1.16,
+       "slr_needed": 12.5,
+       "onset_fc": "2026-12-28T22:00",
+       "onset_shift_h": 0,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      },
+      "1": {
+       "precip_mm": 7.6,
+       "snow_water_mm": 6.8,
+       "snow_lin_cm": 5.6,
+       "snow_kuchera_cm": 7.4,
+       "obs_over_lin": 1.6,
+       "obs_over_kuchera": 1.22,
+       "slr_needed": 13.3,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      },
+      "2": {
+       "precip_mm": 6.5,
+       "snow_water_mm": 5.8,
+       "snow_lin_cm": 5,
+       "snow_kuchera_cm": 6.6,
+       "obs_over_lin": 1.81,
+       "obs_over_kuchera": 1.36,
+       "slr_needed": 15.5,
+       "onset_fc": "2026-12-28T23:00",
+       "onset_shift_h": 1,
+       "temp_bias": null,
+       "temp_mae": null,
+       "temp_n": 0
+      }
+     }
+    },
     {
      "id": "jma_msm",
      "name": "JMA MSM 5km",
@@ -1268,9 +1419,11 @@
  ],
  "notes": [
   "正解は観測点の積雪の増加（積雪は沈むので、実際に降った量より少なく出る）。スキー場の発表・手入力（reports）は参考",
-  "予報は観測点の座標と標高で取った値（Previous Runs API）。リード 0＝最新、1＝1日前、2＝2日前の予報",
+  "予報は観測点の座標と標高で取った値（Previous Runs API）。リード 0＝最新、1＝1日前、2＝2日前の予報。mean は今の重みをかけた平均",
   "上空の気温（Kuchera・暖気の判定）は予報 API の過去分で、前日時点の予報ではない",
   "積もり始め＝前の6時間の最小より 2cm 以上積雪が増えた最初の時刻。比べる窓はその12時間前から最大の時刻まで。積もり始めのずれは、予報の雪がその窓で 1cm に達した時刻との差（負＝予報が早い）",
+  "split：water＝実測の降水÷予報の降水、slr_*＝雪cm÷降水mm の実測÷予報（1 より大きいほど予報が足りない。積は total_lin）。雨量計の取りこぼしは water を小さく、積雪の沈みは slr を小さく見せる",
+  "counted=false：正解の観測点が欠測・記録が途中・増加 5cm 未満（truth）。件数と集計に入れない",
   "重みや設定はこの結果で自動に書き換えない"
  ]
 }
