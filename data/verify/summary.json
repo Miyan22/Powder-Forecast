@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T14:52+09:00",
+ "updated": "2027-01-02T17:52+09:00",
  "events": [
   "2026-12-20_gunma",
   "2026-12-20_niigata",
@@ -3274,7 +3274,7 @@
        "under_ku": 0,
        "n_ku": 3,
        "over_on_weak": 0,
-       "fc_lin_cm": 17.8,
+       "fc_lin_cm": 17.7,
        "obs_net_cm": 16,
        "obs_gain_cm": 23
       },
@@ -4310,7 +4310,7 @@
        "under_ku": 3,
        "n_ku": 20,
        "over_on_weak": 0,
-       "fc_lin_cm": 49.2,
+       "fc_lin_cm": 49.1,
        "obs_net_cm": 76,
        "obs_gain_cm": 112
       },
